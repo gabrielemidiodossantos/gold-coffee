@@ -1,5 +1,5 @@
 // Caderno de Preparos: guarda o app no aparelho para funcionar sem internet.
-const CACHE = 'caderno-preparos-v2';
+const CACHE = 'caderno-preparos-v3';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png'];
 
 self.addEventListener('install', e => {
