@@ -68,12 +68,12 @@ main{padding:4px 16px calc(96px + env(safe-area-inset-bottom))}
 /* bottom tabs */
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--paper);border-top:1px solid var(--line);
   padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
-.tabs-in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr 1fr 1fr;align-items:center}
+.tabs-in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:1fr 1.35fr 1fr 1fr 1fr;align-items:center}
 .tab{display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;color:var(--ink3);font-size:12px;padding:6px 0;min-height:48px;justify-content:center}
 .tab svg{width:24px;height:24px}
 .tab[aria-current="page"]{color:var(--ink);font-weight:600}
 .tab.new{color:var(--on-cherry)}
-.tab.new span.pill{background:var(--cherry);border-radius:20px;padding:8px 18px;display:flex;align-items:center;gap:6px;font-size:14px;font-weight:650}
+.tab.new span.pill{background:var(--cherry);border-radius:20px;padding:8px 14px;display:flex;align-items:center;gap:5px;font-size:14px;font-weight:650}
 .tab.new svg{width:20px;height:20px}
 
 /* text */
@@ -319,6 +319,132 @@ hr{border:0;border-top:1px solid var(--line);margin:24px 0}
   padding:10px 16px;border-radius:12px;font-size:15px;max-width:calc(100% - 32px);opacity:0;pointer-events:none;transition:opacity .2s}
 .toast.on{opacity:1}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ===== v4: busca, desfazer, receitas, provas, fila, experimentos, gráficos ===== */
+.snack{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));z-index:71;background:var(--ink);color:var(--paper);
+  padding:6px 6px 6px 16px;border-radius:12px;font-size:15px;width:max-content;max-width:calc(100% - 32px);display:none;align-items:center;gap:12px}
+.snack.on{display:flex}
+.snack button{border:0;background:none;color:var(--paper);font-weight:700;text-decoration:underline;text-underline-offset:3px;min-height:40px;padding:0 10px;cursor:pointer}
+.linkbtn{border:0;background:none;color:var(--cherry);font-weight:600;padding:6px 0;cursor:pointer;font-size:inherit;text-decoration:underline;text-underline-offset:3px}
+.lsearch{margin:6px 0 4px}
+.lsearch input[type=search]{width:100%;background:var(--sheet);border:1px solid var(--line);border-radius:12px;padding:11px 14px;min-height:46px;font-size:16px}
+.lfilt{margin:6px 0 0}
+.lfilt summary{cursor:pointer;color:var(--ink2);font-size:14px;min-height:40px;display:flex;align-items:center}
+.lfilt[open] summary{margin-bottom:6px}
+.lfilt .field{margin-bottom:8px}
+.lcount{font-size:13px;color:var(--ink3);margin:8px 0 0}
+.banner.cold{border-left-color:var(--s2)}
+.banner b{font-weight:650}
+.lcd-rm .banner{border-color:var(--lcd-btn);border-left-color:var(--lcd-dim);color:var(--lcd-ink);margin:12px 0 0;text-align:left}
+.lcd-rm .banner button{color:var(--lcd-ink);text-decoration:underline}
+.lcd .linkbtn{color:var(--lcd-dim);display:block;margin:6px auto 0;font-weight:500;font-size:14px}
+.lcd #tNext{font-variant-numeric:tabular-nums;color:var(--lcd-ink)}
+/* janela de descanso */
+.rw{display:inline-block;font-size:12px;line-height:1.3;border-radius:6px;padding:2px 7px;border:1px solid var(--line);color:var(--ink2);vertical-align:1px;white-space:nowrap}
+.rw::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;vertical-align:0;border:1.5px solid currentColor}
+.rw.ponto,.rw.fim{border-color:var(--leaf);color:var(--leaf)} .rw.ponto::before,.rw.fim::before{background:currentColor}
+.rw.fim{border-color:var(--honey);color:var(--honey)}
+.rw.passou{border-color:var(--roast);color:var(--roast)} .rw.passou::before{background:currentColor;border-radius:1px}
+.rw.fz{border-style:dashed}
+.restbar{margin:12px 0 4px}
+.restbar svg{display:block;width:100%;max-width:420px;height:auto}
+.rb-track{stroke:var(--line);stroke-width:2}
+.rb-band{fill:var(--leaf);opacity:.28}
+.rb-m{fill:var(--ink);stroke:var(--paper);stroke-width:2}
+.rb-t{font-size:12px;fill:var(--ink3);font-variant-numeric:tabular-nums}
+.rb-l{font-size:13px;fill:var(--ink);font-weight:600}
+.restbar .rcap{text-align:left;padding:0}
+.hl{border:1px solid var(--line);border-radius:14px;background:var(--sheet);margin:8px 0 6px;overflow:hidden}
+.hl > *{display:block;padding:10px 14px;border-top:1px solid var(--line2);font-size:14px;text-decoration:none}
+.hl > :first-child{border-top:0}
+.hl .lab{display:block;font-size:12px;color:var(--ink3);margin-bottom:2px}
+.hl-r a{font-weight:600;text-decoration:none}
+.hl-r .rw{margin-left:4px}
+/* fila */
+.queue{list-style:none;margin:10px 0 0;padding:0;counter-reset:q}
+.qi{border:1px solid var(--line);border-radius:14px;background:var(--sheet);padding:10px 12px 6px;margin:0 0 10px;position:relative}
+.qi.now{border-color:var(--leaf);box-shadow:inset 3px 0 0 var(--leaf)}
+.qi.joined{margin-top:-6px;border-top-left-radius:4px;border-top-right-radius:4px}
+.qh{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.qt{font-weight:650;font-size:16px;text-decoration:none}
+.qdate{font-size:13px;color:var(--ink2);white-space:nowrap;font-variant-numeric:tabular-nums}
+.qd{font-size:14px;color:var(--ink2);margin-top:3px}
+.qwarn{color:var(--cherry);font-weight:600}
+.qc{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:2px}
+.qc .check{min-height:40px;font-size:14px;color:var(--ink2)}
+.qc .check input{width:20px;height:20px}
+.qbtns{display:flex;gap:2px}
+.qbtns button{width:40px;height:40px;border:0;background:none;border-radius:10px;font-size:18px;color:var(--ink2);cursor:pointer}
+.qbtns button[disabled]{opacity:.3;cursor:default}
+.jrow{display:grid;grid-template-columns:minmax(0,1fr) 86px auto 86px;gap:8px;align-items:center;margin:0 0 8px;font-size:15px}
+.jrow .unit input{min-height:42px;padding:8px 26px 8px 10px;text-align:right}
+/* experimentos */
+.xf{border:1px solid var(--line);border-radius:14px;background:var(--sheet);padding:10px 12px 12px;margin:0 0 12px}
+.xf-h{display:flex;gap:8px;align-items:flex-end;margin-bottom:10px}
+.xf .x{border:0;background:none;font-size:24px;color:var(--ink3);width:44px;height:46px;cursor:pointer}
+.xf .seg button{font-size:14px;padding:8px 12px;min-height:40px}
+.xsum{font-size:15px;margin:14px 0 6px}
+.xcells,.xorder{list-style:none;margin:8px 0 0;padding:0}
+.xcells li{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line2)}
+.xcells .xl small{display:block;color:var(--ink3);font-size:12px}
+.xcells .ok{color:var(--leaf);font-weight:700;font-size:18px;padding:0 10px}
+.code{font-variant-numeric:tabular-nums;font-weight:700;font-size:20px;letter-spacing:.06em;border:2px solid var(--ink);border-radius:10px;padding:4px 10px;min-width:64px;text-align:center;display:inline-block}
+.btn.sm{min-height:40px;padding:6px 14px;font-size:15px}
+.xorder{counter-reset:xo}
+.xorder li{counter-increment:xo;display:grid;grid-template-columns:28px 1fr;align-items:center;margin:0 0 8px}
+.xorder li::before{content:counter(xo);color:var(--ink3);font-variant-numeric:tabular-nums;font-size:15px}
+.xo{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--line);background:var(--sheet);border-radius:14px;padding:8px 14px 8px 8px;text-decoration:none;min-height:56px}
+.xo span:last-child{color:var(--cherry);font-weight:650}
+.xo.done span:last-child{color:var(--leaf)}
+.xo.done .code{border-color:var(--leaf)}
+.xo.off{opacity:.55} .xo.off span:last-child{color:var(--ink3);font-weight:400}
+.verdict{border:1px solid var(--line);border-left:3px solid var(--ink3);border-radius:12px;padding:10px 14px;margin:12px 0;background:var(--sheet)}
+.verdict.dif{border-left-color:var(--leaf)} .verdict.mix{border-left-color:var(--honey)}
+.verdict .lab{font-size:12px;color:var(--ink3)}
+.verdict p{margin:2px 0 6px;font-weight:600}
+.lvls{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--ink2)}
+.lvls b{color:var(--ink);font-variant-numeric:tabular-nums}
+/* etiquetas de sabor */
+.tagsel{display:flex;flex-wrap:wrap;gap:6px;min-height:34px;align-items:center;margin-bottom:6px}
+.tagcats{padding-bottom:6px}
+.tagcats .chip b{font-weight:700;margin-left:2px}
+.tagcats .chip[aria-pressed="true"]{background:transparent;color:var(--ink);border:2px solid var(--ink);font-weight:650}
+.tagopts{display:flex;flex-wrap:wrap;gap:6px}
+.ftag{border:1px solid var(--line);background:var(--sheet);border-radius:999px;padding:7px 12px;font-size:14px;cursor:pointer;min-height:38px}
+.ftag[aria-pressed="true"],.ftag.on{background:var(--press-bg);color:var(--press-ink);border-color:var(--press-bg)}
+.ftag.sm{font-size:13px;padding:3px 9px;min-height:0;cursor:default;display:inline-block}
+.tagl{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}
+.tbars{margin:6px 0 8px}
+.tb{display:grid;grid-template-columns:minmax(0,9.5em) 1fr 2.2em;gap:10px;align-items:center;font-size:14px;padding:3px 0}
+.tb-l{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tb-b{height:8px;background:var(--line2);border-radius:4px;overflow:hidden}
+.tb-b i{display:block;height:100%;background:var(--s2);border-radius:4px}
+.tb-n{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink2)}
+/* gráficos */
+.gfilters{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:6px 0 4px}
+.gfilters .field{margin:0}
+.gfilters select{padding:9px 28px 9px 10px;font-size:14px;min-height:42px;background-position:calc(100% - 14px) 50%,calc(100% - 9px) 50%}
+.cbox{margin:18px 0 6px}
+.cbox h3{margin:0 0 6px}
+.cbox.sub{margin-top:8px}
+.cbox.sub h3{font-size:14px;color:var(--ink2);font-weight:600}
+.chart{display:block;width:100%;height:auto;max-width:480px;overflow:visible}
+.cg{stroke:var(--line2);stroke-width:1}
+.ca{stroke:var(--line);stroke-width:1}
+.ct{font-size:11px;fill:var(--ink3);font-variant-numeric:tabular-nums}
+.cat{font-size:12px;fill:var(--ink2)}
+.rd-m.m4{fill:none;stroke:var(--ink3);stroke-width:2}
+.chart .hit{fill:transparent;cursor:pointer}
+.chart .hit:focus{outline:none;stroke:var(--ink);stroke-width:1.5}
+.cbox .rleg{justify-content:flex-start;padding-left:0}
+.cbox .rcap{text-align:left;padding:2px 0 0}
+.heat{border-collapse:separate;border-spacing:2px;font-size:13px;font-variant-numeric:tabular-nums}
+.heat th{font-weight:500;color:var(--ink2);text-align:left;padding:4px 6px 4px 0;vertical-align:bottom}
+.heat thead th span{display:block;writing-mode:vertical-rl;transform:rotate(180deg);max-height:120px;font-size:12px}
+.heat tbody th{white-space:nowrap;vertical-align:middle}
+.heat tbody th a{font-weight:600;text-decoration:none;color:var(--ink)}
+.heat tbody th small{display:block;color:var(--ink3);font-size:11px}
+.heat td{min-width:38px;height:36px;text-align:center;border-radius:6px;background:color-mix(in srgb,var(--s2) var(--p),var(--sheet));color:var(--ink)}
 </style>
 </head>
 <body>
@@ -340,12 +466,15 @@ hr{border:0;border-top:1px solid var(--line);margin:24px 0}
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Novo</span></a>
     <a class="tab" href="#/cafes" data-tab="cafes">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><ellipse cx="12" cy="12" rx="6" ry="9" transform="rotate(30 12 12)"/><path d="M9.5 4.8c3.6 3-2.4 9.4 5 14.4"/></svg>Cafés</a>
+    <a class="tab" href="#/analise" data-tab="analise">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 4v16h16"/><circle cx="9" cy="14" r="1.6" fill="currentColor" stroke="none"/><circle cx="13" cy="10" r="1.6" fill="currentColor" stroke="none"/><circle cx="18" cy="7" r="1.6" fill="currentColor" stroke="none"/><circle cx="16" cy="13" r="1.6" fill="currentColor" stroke="none"/></svg>Análise</a>
     <a class="tab" href="#/mais" data-tab="mais">
       <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="6" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="18" cy="12" r="1.7"/></svg>Mais</a>
   </div>
 </nav>
 <div id="cmpbar"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="snack" id="snack" role="status" aria-live="polite"></div>
 <div class="tip" id="tip" role="tooltip" hidden></div>
 <div id="sheetRoot"></div>
 <input type="file" id="fileIn" accept="application/json,.json" class="sr" tabindex="-1" aria-hidden="true">
@@ -407,6 +536,7 @@ function defaultLists(){ return {
   filtros:['Hario V60 branco','Cafec Abaca+','Timemore 155','Kalita Wave 155','AeroPress papel','Sem filtro'],
   aguas:[],
   sessoes:[],
+  notas:[],
 }; }
 const TORRAS=['Clara','Média-clara','Média','Média-escura','Escura'];
 const PROCESSOS=['Natural','Lavado','Cereja descascado','Honey','Fermentado','Natural fermentado','Fermentação anaeróbica'];
@@ -419,15 +549,38 @@ const XLAB={'-2':'Muito sub','-1':'Sub','0':'No ponto','1':'Sobre','2':'Muito so
 /* A ordem é a do radar, em sentido horário a partir do topo: os rótulos longos caem nas diagonais. */
 const ATTR=[['aroma','Aroma'],['docura','Doçura'],['acidez','Acidez'],['corpo','Corpo'],['clareza','Clareza'],['finalizacao','Finalização'],['amargor','Amargor'],['adstringencia','Adstringência']];
 const ATTR_HINT={aroma:'intensidade e qualidade do cheiro, no pó e na xícara',docura:'açúcar percebido: mel, caramelo, fruta madura',acidez:'brilho e vivacidade, sem confundir com azedo',corpo:'peso e textura na boca, do chá ao xarope',clareza:'quanto as notas aparecem separadas e limpas',finalizacao:'duração e qualidade do gosto que fica',amargor:'amargo de fundo; em excesso indica sobre-extração',adstringencia:'secura e aspereza na língua, como chá passado'};
+/* roda de sabores (base SCA/WCR), adaptada ao vocabulário usado no Brasil */
+const RODA=[
+  ['Frutado',['Frutado','Frutas vermelhas','Morango','Framboesa','Amora','Mirtilo','Cereja','Frutas amarelas','Pêssego','Damasco','Manga','Maracujá','Abacaxi','Frutas tropicais','Maçã','Pera','Uva','Melão','Coco','Uva-passa','Ameixa seca','Figo','Tâmara']],
+  ['Cítrico',['Cítrico','Laranja','Limão','Lima','Tangerina','Toranja','Bergamota']],
+  ['Floral',['Floral','Jasmim','Rosa','Flor de laranjeira','Camomila','Hibisco','Lavanda','Chá preto']],
+  ['Doce',['Doce','Mel','Caramelo','Rapadura','Melaço','Açúcar mascavo','Baunilha','Doce de leite','Xarope de bordo','Marshmallow']],
+  ['Chocolate e castanhas',['Achocolatado','Chocolate ao leite','Chocolate amargo','Cacau','Avelã','Amêndoa','Amendoim','Castanha','Nozes']],
+  ['Especiarias',['Especiarias','Canela','Cravo','Noz-moscada','Anis','Pimenta','Cardamomo','Gengibre']],
+  ['Fermentado',['Vinho','Licor','Rum','Whisky','Fermentado','Fruta madura','Iogurte','Kombucha']],
+  ['Torrado e cereais',['Cereal','Malte','Pão','Biscoito','Torrado','Defumado','Tabaco']],
+  ['Verde e herbal',['Herbal','Chá verde','Capim-limão','Hortelã','Vegetal','Ervilha','Feno','Oliva']],
+  ['Defeitos',['Papel','Terroso','Mofo','Madeira','Borracha','Medicinal','Queimado','Azedo']],
+];
+const nrm=v=>String(v??'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
+const TAGCAT=new Map(); RODA.forEach(([c,ns])=>ns.forEach(n=>TAGCAT.set(nrm(n),[c,n])));
+function canonTag(t){ t=String(t||'').trim().replace(/\s+/g,' ').replace(/[.]+$/,''); if(!t) return ''; const hit=TAGCAT.get(nrm(t)); return hit?hit[1]:t.charAt(0).toUpperCase()+t.slice(1); }
+function tagCategory(t){ const hit=TAGCAT.get(nrm(t)); return hit?hit[0]:'Outras'; }
+function parseTags(txt){ return [...new Set(String(txt||'').split(/[,;\/\n]+/).map(canonTag).filter(Boolean))]; }
+const tagsOf=e=>Array.isArray(e.tags)&&e.tags.length?e.tags:parseTags(e.percebidas);
 const AJUSTES=['Moer mais fino','Moer mais grosso','Subir temperatura','Baixar temperatura','Mais agitação','Menos agitação','Aumentar dose','Diminuir dose','Mudar proporção','Manter a receita'];
 
+const PREFS0={theme:'auto',lastBackup:null,changes:0,gDia:30,som:true,lembretes:true,telaProvas:true,provas:[5,12,20],janelas:null};
 function seed(){
-  return {v:1, beans:[], brews:[], evals:[], lists:defaultLists(), prefs:{theme:'auto',lastBackup:null,changes:0}};
+  return {v:1, beans:[], brews:[], evals:[], recipes:[], exps:[], queue:[], lists:defaultLists(), prefs:clone(PREFS0)};
 }
 function migrate(d){
-  d.beans=Array.isArray(d.beans)?d.beans:[]; d.brews=Array.isArray(d.brews)?d.brews:[]; d.evals=Array.isArray(d.evals)?d.evals:[];
+  const arr=k=>{ d[k]=Array.isArray(d[k])?d[k]:[]; };
+  ['beans','brews','evals','recipes','exps','queue'].forEach(arr);
   const L=defaultLists(); d.lists=Object.assign(L,d.lists||{});
-  d.prefs=Object.assign({theme:'auto',lastBackup:null,changes:0},d.prefs||{}); d.v=1; return d;
+  d.prefs=Object.assign(clone(PREFS0),d.prefs||{}); d.v=1;
+  d.queue=d.queue.filter(q=>q&&q.beanId);
+  return d;
 }
 function load(){ const raw=lsGet(KEY); if(raw){ try{ return migrate(JSON.parse(raw)); }catch(e){} } return seed(); }
 let db=load();
@@ -469,6 +622,22 @@ function pourStats(br){
 const fmtFlow=v=>v==null||!isFinite(v)?'':Number(v).toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1})+' ml/s';
 const tempsText=st=>st.tempsVary?st.temps.map(v=>fmt(v)).join(' → ')+' °C':'';
 const beanOf=br=>beanById(br.beanId)||br.bean||{};
+const recipeById=id=>id?db.recipes.find(r=>r.id===id)||null:null;
+function recipeSummary(r){ const ratio=ratioOf(num(r.cafe),num(r.aguaG)); return [r.metodo, r.cafe&&r.aguaG?`${fmt(num(r.cafe))} g para ${fmt(num(r.aguaG),0)} g`:'', ratio?'1:'+fmt(ratio):'', r.temp?fmt(num(r.temp))+' °C':'', (r.pours||[]).length?`${r.pours.length} ${plural(r.pours.length,'despejo')}`:'', r.tempoAlvo!=null?'cerca de '+fmtT(r.tempoAlvo):''].filter(Boolean).join(', '); }
+function recipePlanText(r){ return (r.pours||[]).map(p=>`${p.t!=null?fmtT(p.t):'?'} ${p.g!=null?fmt(p.g)+' g':''}`.trim()).join(', '); }
+function applyRecipe(d,r){
+  ['metodo','filtro','temp','cafe','aguaG','agitacao'].forEach(k=>{ if(r[k]!=null&&r[k]!=='') d[k]=String(r[k]); });
+  d.recipeId=r.id; d.plan=(r.pours||[]).map(p=>({t:p.t??null,te:p.te??null,g:p.g??null,temp:p.temp??null})); d.tempoAlvo=r.tempoAlvo??null;
+  d.pours=d.plan.map(p=>({t:null,te:null,g:p.g,temp:p.temp}));
+}
+const sgn=(d,unit)=>d==null?'':(Math.abs(d)<0.5?'no alvo':(d>0?'+':'−')+(unit==='s'&&Math.abs(d)>=60?fmtT(Math.abs(d)):fmt(Math.abs(d),0)+' '+unit));
+function planInfo(b){
+  const P=b.plan||[], R=b.pours||[]; if(!P.length) return null;
+  const rows=P.map((p,i)=>{ const r=R[i]||{}; const d=(a,c)=>a!=null&&c!=null?a-c:null; return {p,r,dt:i?d(r.t,p.t):null,dte:d(r.te,p.te),dg:d(r.g,p.g)}; });
+  const st=rows.filter(x=>x.dt!=null), meanStart=st.length?st.reduce((s,x)=>s+x.dt,0)/st.length:null;
+  const lastP=P[P.length-1], lastR=R[R.length-1]||{};
+  return {rows, meanStart, gPlan:lastP.g, gReal:lastR.g, tPlan:b.tempoAlvo, tReal:b.tempoTotal, extra:R.length-P.length};
+}
 function usedBy(beanId){ return db.brews.filter(b=>b.beanId===beanId).reduce((s,b)=>s+(num(b.cafe)||0),0); }
 function suggest(list,field){ const s=new Set(db.lists[list]||[]); db.brews.forEach(b=>{ if(b[field]) s.add(b[field]); }); return [...s]; }
 function ey(br){ const t=num(br.tds), c=num(br.cafe); if(!t||!c) return null; let bev=num(br.bebida), est=false; if(!bev){ const a=num(br.aguaG); if(!a) return null; bev=a-2*c; est=true; } return {v:t*bev/c, est}; }
@@ -486,22 +655,149 @@ function blankDraft(){
 }
 function draftFrom(b,mode){
   const d=clone(b); d.mode=mode; d.timer={start:null,end:null};
-  if(mode==='new'){ delete d.id; delete d.criadoEm; delete d.bean; d.editId=null; d.pours=(b.pours||[]).map(p=>({t:null,te:null,g:p.g??null,temp:p.temp??null})); { const ae=autoEstado(beanById(d.beanId)); if(ae) d.estadoGrao=ae; } d.tempoTotal=null; d.bebida=''; d.tds=''; d.notas=''; d.codigo=''; d.when=''; }
+  if(mode==='new'){ delete d.id; delete d.criadoEm; delete d.bean; delete d.editadoEm; d.editId=null; d.expId=null; d.cellId=null; d.pours=(b.pours||[]).map(p=>({t:null,te:null,g:p.g??null,temp:p.temp??null}));
+    { const rc=recipeById(d.recipeId); if(rc){ d.plan=clone(rc.pours||[]); d.tempoAlvo=rc.tempoAlvo??null; d.pours=d.plan.map(p=>({t:null,te:null,g:p.g,temp:p.temp})); } else { d.recipeId=''; d.plan=null; d.tempoAlvo=null; } } { const ae=autoEstado(beanById(d.beanId)); if(ae) d.estadoGrao=ae; } d.tempoTotal=null; d.bebida=''; d.tds=''; d.notas=''; d.codigo=''; d.when=''; }
   else { d.editId=b.id; d.when=toLocalInput(b.criadoEm); if(b.tempoTotal!=null) d.timer={start:1,end:1}; }
   return d;
 }
 function newDraft(){ const last=[...db.brews].sort((a,b)=>b.criadoEm-a.criadoEm)[0]; return last?draftFrom(last,'new'):blankDraft(); }
 function hasProgress(d){ return d && (d.timer&&d.timer.start || (d.pours||[]).some(p=>p.t!=null) || d.tempoTotal!=null); }
 
+/* ================= janela de descanso e fila de consumo ================= */
+const JANELAS0={'Clara':[14,42],'Média-clara':[10,35],'Média':[7,28],'Média-escura':[5,21],'Escura':[4,14]};
+function janelas(){ return Object.assign({},JANELAS0,db.prefs.janelas||{}); }
+function restWindow(b){ const a=num(b.janelaMin), z=num(b.janelaMax); if(a!=null&&z!=null&&z>a) return [a,z]; return janelas()[b.torra]||null; }
+function restState(b,at=Date.now()){
+  const ri=restInfo(b,at), w=restWindow(b); if(!ri||!w) return null;
+  const [a,z]=w, p=ri.pad, rate=ri.frozenNow?1/FREEZE_RATIO:1;
+  const st=p<a?'cedo':p<=z?(z-p<Math.max(2,(z-a)*0.15)?'fim':'ponto'):'passou';
+  return {ri,a,z,p,st,frozen:ri.frozenNow,daysToEnter:p<a?Math.ceil((a-p)/rate):0,daysLeft:p<=z?Math.floor((z-p)/rate):null,daysPast:p>z?Math.floor(p-z):0};
+}
+function restLabel(rs,long){
+  if(rs.frozen){ const k=Math.max(1,Math.round(rs.a-rs.p)); return rs.st==='cedo'?`Congelado, a ${k} ${plural(k,'dia')} padr. do ponto`:rs.st==='passou'?'Congelado, já fora da janela':'Congelado dentro da janela'; }
+  if(rs.st==='cedo') return `Descansando: no ponto em ${rs.daysToEnter} ${plural(rs.daysToEnter,'dia')}`;
+  if(rs.st==='ponto') return long?`No ponto por mais ${rs.daysLeft} dias`:'No ponto';
+  if(rs.st==='fim') return rs.daysLeft<=0?'No ponto, último dia':`No ponto, últimos ${rs.daysLeft+1} dias`;
+  return `Passou do ponto há ${rs.daysPast} ${plural(rs.daysPast,'dia')}`;
+}
+const restChip=(rs,long)=>rs?`<span class="rw ${rs.frozen?'fz':rs.st}">${restLabel(rs,long)}</span>`:'';
+function restBar(rs){
+  if(!rs) return '';
+  const max=Math.max(rs.z+7,Math.ceil(rs.p)+4), W=360, L=14, R=W-14, x=v=>L+(R-L)*Math.max(0,Math.min(v,max))/max, f=v=>v.toFixed(1);
+  const lab=`hoje ${fmt(rs.p,1)}`, xp=x(rs.p), anchor=xp<60?'start':xp>W-60?'end':'middle';
+  return `<figure class="restbar"><svg viewBox="0 0 ${W} 62" role="img" aria-label="Janela de descanso de ${rs.a} a ${rs.z} dias padronizados; hoje ${fmt(rs.p,1)}">
+    <line x1="${L}" y1="30" x2="${R}" y2="30" class="rb-track"/>
+    <rect x="${f(x(rs.a))}" y="24" width="${f(x(rs.z)-x(rs.a))}" height="12" rx="4" class="rb-band"/>
+    <text x="${f(x(rs.a))}" y="54" text-anchor="middle" class="rb-t">${rs.a}</text><text x="${f(x(rs.z))}" y="54" text-anchor="middle" class="rb-t">${rs.z}</text>
+    <circle cx="${f(xp)}" cy="30" r="7" class="rb-m"/>
+    <text x="${f(xp)}" y="14" text-anchor="${anchor}" class="rb-l">${lab}</text></svg>
+    <figcaption class="rcap">Janela de ${rs.a} a ${rs.z} dias padronizados${rs.ri&&rs.ri.frozen>0?' (14 dias no freezer contam como 1)':''}</figcaption></figure>`;
+}
+function isFrozenNow(b){ const ri=restInfo(b,Date.now()); if(ri&&parseISODate(b.dataCongelamento)) return ri.frozenNow; return b.status==='Congelado'; }
+function remainingOf(b){
+  if(b.restante!=null&&b.restante!==''&&b.restanteEm){ const used=db.brews.filter(x=>x.beanId===b.id&&x.criadoEm>b.restanteEm).reduce((s,x)=>s+(num(x.cafe)||0),0); return Math.max(0,num(b.restante)-used); }
+  return b.peso?Math.max(0,num(b.peso)-usedBy(b.id)):null;
+}
+const dayStart=ms=>{ const d=new Date(ms); d.setHours(0,0,0,0); return d.getTime(); };
+const dm=ms=>new Date(ms).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'});
+const dmw=ms=>{ const s=new Date(ms).toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'2-digit'}); return s.replace('.',''); };
+function queuePlan(){
+  const g=num(db.prefs.gDia)||30, today=dayStart(Date.now());
+  const items=db.queue.map((q,qi)=>({q,qi,b:beanById(q.beanId)})).filter(x=>x.b&&x.b.status!=='Acabou');
+  const groups=[]; items.forEach(x=>{ if(x.q.junto&&groups.length) groups[groups.length-1].push(x); else groups.push([x]); });
+  let cur=today; const out=[];
+  groups.forEach((G,gi)=>{
+    const grams=G.reduce((s,x)=>s+(remainingOf(x.b)||0),0), days=grams/g, start=cur, end=cur+days*DAY;
+    G.forEach(x=>{
+      const frozen=isFrozenNow(x.b), thaw=frozen?dayStart(start)-DAY:null;
+      let sim=x.b; if(frozen&&parseISODate(x.b.dataCongelamento)) sim=Object.assign({},x.b,{dataDescongelamento:localISODate(new Date(Math.max(thaw,today)))});
+      out.push(Object.assign(x,{grams:remainingOf(x.b),start,end,last:dayStart(Math.max(start,end-1)),days,frozen,thaw,gi,shared:G.length>1,rsStart:restState(sim,Math.max(start,today))}));
+    });
+    cur=end;
+  });
+  return out;
+}
+function thawNotices(){
+  const today=dayStart(Date.now());
+  return queuePlan().filter(x=>x.frozen&&x.thaw!=null&&x.thaw<=today).map(x=>({b:x.b,late:x.thaw<today,start:x.start}));
+}
+function noticesHTML(){
+  let h='';
+  thawNotices().forEach(n=>{ h+=`<div class="banner cold"><span>${n.late?`<b>${esc(n.b.nome)}</b> ainda está no freezer e entra na fila em ${dmw(n.start)}.`:`Hoje à noite: tire <b>${esc(n.b.nome)}</b> do freezer (começa ${dmw(n.start)}).`}</span><button data-act="thawToday" data-id="${n.b.id}">Tirei do freezer</button></div>`; });
+  const L=pendingRM(()=>true);
+  if(L.length){ const r=L[0], b=r.brewId?brewById(r.brewId):null, x=r.expId?expById(r.expId):null;
+    h+=`<div class="banner"><span>${provasLine(L.filter(y=>(y.brewId||y.expId||'')===(r.brewId||r.expId||'')))}${x?` em ${esc(x.nome)}`:b?` do ${esc(isMasked(b)?'amostra '+(b.codigo||''):beanOf(b).nome)}`:''}</span><button data-act="go" data-href="${r.expId?'#/experimento/'+r.expId:r.brewId?'#/preparo/'+r.brewId:'#/novo'}">Ver</button></div>`; }
+  return h;
+}
+
+/* ================= lembretes de prova ================= */
+const RKEY=APP+'.lembretes';
+let RM=[]; try{ RM=JSON.parse(lsGet(RKEY)||'[]'); if(!Array.isArray(RM)) RM=[]; }catch(e){ RM=[]; }
+function saveRM(){ lsSet(RKEY,JSON.stringify(RM)); }
+function dropReminders(pred){ const n=RM.length; RM=RM.filter(r=>!pred(r)); if(RM.length!==n){ saveRM(); syncAwake(); } }
+function provasCfg(){ const m=db.prefs.provas||[5,12,20]; return MOMENTOS.map((mo,i)=>({momento:mo,min:num(m[i])})).filter(x=>x.min!=null&&x.min>0); }
+function scheduleTasting(base,ref){
+  if(!db.prefs.lembretes) return false;
+  const x=ref.expId?expById(ref.expId):null;
+  provasCfg().filter(c=>!x||x.momentos.includes(c.momento)).forEach(c=>RM.push(Object.assign({id:uid(),at:base+c.min*60000,min:c.min,momento:c.momento,done:false},ref)));
+  saveRM(); return true;
+}
+const pendingRM=pred=>RM.filter(r=>!r.done&&pred(r)).sort((a,b)=>a.at-b.at);
+function provasLine(list){
+  if(!list.length) return '';
+  const n=list[0], now=Date.now();
+  return `Próxima prova: ${n.momento.toLowerCase()} às ${hm(n.at)} <span data-rmcd="${n.at}">(${untilTxt(Math.round((n.at-now)/1000),0)})</span>${list.length>1?'; depois '+list.slice(1).map(r=>`${r.momento.toLowerCase()} às ${hm(r.at)}`).join(', '):''}`;
+}
+function reminderUrl(r){ if(r.expId) return '#/experimento/'+r.expId; if(r.brewId) return `#/avaliar/${r.brewId}?momento=${encodeURIComponent(r.momento)}`; return '#/novo'; }
+function fireReminder(r,late){
+  const x=r.expId?expById(r.expId):null;
+  const title=`Hora de provar ${r.momento.toLowerCase()}`;
+  const body=(x?`Rodada ${r.momento.toLowerCase()} de ${x.nome}`:`${r.min} min depois do fim da drenagem`)+(late>90000?` (aviso com ${Math.round(late/60000)} min de atraso: o app estava fechado ou em segundo plano)`:'');
+  buzz([300,120,300,120,300]); audioInit(); beep(880,.25,.2); setTimeout(()=>beep(1175,.35,.2),320);
+  if(document.hidden&&'Notification' in window&&Notification.permission==='granted'&&navigator.serviceWorker){
+    navigator.serviceWorker.ready.then(reg=>reg.showNotification(title,{body,tag:'prova',renotify:true,vibrate:[300,120,300],data:{hash:reminderUrl(r)},icon:'icon-192.png'})).catch(()=>{}); }
+  sheet({title,body:esc(body)+(r.brewId||r.expId?'.':'. Salve o preparo para registrar a avaliação.'),actions:[{label:r.brewId||r.expId?'Avaliar agora':'Ir para o preparo',fn:()=>{ location.hash=reminderUrl(r); }},{label:'Depois',kind:'quiet'}]});
+}
+function checkReminders(){
+  const now=Date.now(), due=RM.filter(r=>!r.done&&r.at<=now);
+  if(due.length){
+    const groups={}; due.forEach(r=>{ const k=r.expId||r.brewId||'rascunho'; (groups[k]=groups[k]||[]).push(r); });
+    Object.values(groups).forEach(g=>{ g.sort((a,b)=>a.at-b.at); g.forEach(r=>r.done=true); const r=g[g.length-1]; fireReminder(r,now-r.at); });
+    RM=RM.filter(r=>!r.done||now-r.at<3600000); saveRM(); syncAwake();
+    $$('[data-rmbox]').forEach(el=>el.innerHTML=provasBox(el.dataset.rmbox));
+  }
+  $$('[data-rmcd]').forEach(el=>{ el.textContent=`(${untilTxt(Math.round((+el.dataset.rmcd-now)/1000),0)})`; });
+}
+function rmPred(key){ if(key==='rascunho') return r=>!r.brewId&&!r.expId; if(key.startsWith('b:')) return r=>r.brewId===key.slice(2); if(key.startsWith('x:')) return r=>r.expId===key.slice(2); return ()=>true; }
+function provasBox(key){ const L=pendingRM(rmPred(key)); if(!L.length) return '';
+  return `<div class="banner"><span>${provasLine(L)}</span><button data-act="cancelRM" data-k="${key}">Cancelar avisos</button></div>`; }
+function syncAwake(){
+  const running=D&&D.timer&&D.timer.start&&!D.timer.end;
+  const waiting=db.prefs.telaProvas&&RM.some(r=>!r.done);
+  keepAwake(!!(running||waiting));
+}
+async function askNotif(){ try{ if('Notification' in window&&Notification.permission==='default'){ const r=await Notification.requestPermission(); toast(r==='granted'?'Avisos com o app em segundo plano ativados':'Sem permissão: os avisos ficam só dentro do app'); render(); } }catch(e){} }
+const notifAsk=()=>('Notification' in window&&Notification.permission==='default'&&'serviceWorker' in navigator)?`<button type="button" class="linkbtn" data-act="askNotif">Avisar também com o app em segundo plano</button>`:'';
+setInterval(checkReminders,1000);
+if(navigator.serviceWorker) navigator.serviceWorker.addEventListener('message',e=>{ if(e.data&&e.data.hash) location.hash=e.data.hash; });
+
 /* ================= interface base ================= */
 let navCount=0, rafId=0, wakeLock=null, cmpMode=false, cmpSel=[], filterBean='all', blind=false, curRoute='';
-function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('on'); clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove('on'),2200); }
+function toast(msg){ $('#snack').classList.remove('on'); const t=$('#toast'); t.textContent=msg; t.classList.add('on'); clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove('on'),2200); }
 function sheet({title,body='',actions=[]}){
   const root=$('#sheetRoot');
   root.innerHTML=`<div class="scrim" data-act="closeSheet"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="shT" data-stop="1">
     <h2 id="shT">${esc(title)}</h2><div class="muted">${body}</div><div class="btns">${actions.map((a,i)=>`<button class="btn ${a.kind||''}" data-sheet="${i}">${esc(a.label)}</button>`).join('')}</div></div></div>`;
-  $$('[data-sheet]',root).forEach(b=>b.addEventListener('click',ev=>{ ev.stopPropagation(); const a=actions[+b.dataset.sheet]; closeSheet(); if(a.fn) a.fn(); }));
-  const f=$('[data-sheet]',root); if(f) f.focus();
+  $$('[data-sheet]',root).forEach(b=>b.addEventListener('click',ev=>{ ev.stopPropagation(); const a=actions[+b.dataset.sheet]; const vals={}; $$('input,select,textarea',root).forEach(i=>{ if(i.name) vals[i.name]=i.type==='checkbox'?i.checked:i.value; }); closeSheet(); if(a.fn) a.fn(vals); }));
+  const f=$('input,[data-sheet]',root); if(f) f.focus();
+}
+/* aviso com botão de desfazer */
+function undoable(msg,undoFn){
+  const s=$('#snack'); $('#toast').classList.remove('on');
+  s.innerHTML=`<span>${esc(msg)}</span><button type="button">Desfazer</button>`; s.classList.add('on');
+  clearTimeout(undoable._t);
+  $('button',s).onclick=()=>{ s.classList.remove('on'); clearTimeout(undoable._t); undoFn(); };
+  undoable._t=setTimeout(()=>s.classList.remove('on'),10000);
 }
 function closeSheet(){ $('#sheetRoot').innerHTML=''; }
 function applyTheme(){ const t=db.prefs.theme; if(t==='light'||t==='dark') document.documentElement.dataset.theme=t; else delete document.documentElement.dataset.theme; }
@@ -512,6 +808,7 @@ function showTip(t){ const tip=$('#tip'), r=t.getBoundingClientRect(); tip.textC
 document.addEventListener('pointerover',e=>{ const t=e.target.closest&&e.target.closest('[data-tip]'); if(t) showTip(t); });
 document.addEventListener('pointerout',e=>{ if(e.pointerType==='mouse'&&e.target.closest&&e.target.closest('[data-tip]')) $('#tip').hidden=true; });
 document.addEventListener('pointerdown',e=>{ const t=e.target.closest&&e.target.closest('[data-tip]'); if(t) showTip(t); else $('#tip').hidden=true; });
+document.addEventListener('focusin',e=>{ const t=e.target.closest&&e.target.closest('[data-tip]'); if(t) showTip(t); });
 
 const segHTML=(f,opts,cur,cls='')=>`<div class="seg ${cls}" data-f="${f}">${opts.map(o=>{ const v=Array.isArray(o)?o[0]:o, l=Array.isArray(o)?o[1]:o; return `<button type="button" data-act="seg" data-v="${esc(v)}" aria-pressed="${String(cur)===String(v)}">${esc(l)}</button>`; }).join('')}</div>`;
 const dl=(id,arr)=>`<datalist id="${id}">${arr.map(v=>`<option value="${esc(v)}">`).join('')}</datalist>`;
@@ -566,37 +863,75 @@ function liveRadar(){ const n=ATTR.filter(([k])=>E[k]!=null).length; return rada
 const statusCls=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/\s+/g,'-');
 
 /* ================= telas ================= */
+const norm=v=>String(v??'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+let LF={q:'',cafe:'',moedor:'',metodo:'',sessao:''};
+function brewHay(b){
+  if(isMasked(b)) return norm([b.sessao,b.codigo,'amostra',b.codigo&&('amostra '+b.codigo)].join(' '));
+  const bean=beanOf(b), evs=evalsOf(b.id), rc=recipeById(b.recipeId);
+  return norm([bean.nome,bean.torrefacao,bean.produtor,bean.processo,bean.variedade,b.moedor,b.clique,b.metodo,b.filtro,b.agua,b.sessao,b.codigo,b.notas,rc&&rc.nome,
+    ...evs.map(e=>[e.percebidas,e.comentario,e.ajuste,(e.tags||[]).join(' ')].join(' '))].join(' '));
+}
+function filteredBrews(){
+  const terms=norm(LF.q).split(/\s+/).filter(Boolean);
+  return [...db.brews].sort((a,b)=>b.criadoEm-a.criadoEm).filter(b=>{
+    const m=isMasked(b);
+    if(LF.cafe&&(m||b.beanId!==LF.cafe)) return false;
+    if(LF.moedor&&(m||b.moedor!==LF.moedor)) return false;
+    if(LF.metodo&&(m||b.metodo!==LF.metodo)) return false;
+    if(LF.sessao&&b.sessao!==LF.sessao) return false;
+    if(terms.length){ const h=brewHay(b); if(!terms.every(t=>h.includes(t))) return false; }
+    return true;
+  });
+}
+function brewRow(b){
+  const le=lastEval(b.id), sel=cmpSel.includes(b.id);
+  const score=le&&le.nota!=null?`<div class="b-score">${fmt(le.nota)}<small>de 10</small></div>`:`<span class="b-pend">Avaliar</span>`;
+  if(isMasked(b)){ const x=expOf(b);
+    return `<a class="brew" href="#/preparo/${b.id}" data-act="row" data-id="${b.id}" aria-selected="${sel}"><span class="sel" aria-hidden="true"></span>
+      <div><div class="b-top"><span class="b-name">Amostra ${esc(b.codigo||'?')}</span><span class="b-time">${hm(b.criadoEm)}</span></div>
+      <div class="b-meta"><span>Às cegas até o fim de ${esc(x?x.nome:'um experimento')}</span></div></div>${score}</a>`; }
+  const bean=beanOf(b), r=ratioOf(num(b.cafe),num(b.aguaG)), ri=restInfo(bean,b.criadoEm), rc=recipeById(b.recipeId);
+  const meta=[ `${esc(short(b.moedor))} ${esc(b.clique||'')}${b.orientacao==='Horizontal'?' (horiz.)':''}`.trim(),
+    esc([short(b.metodo),b.filtro].filter(Boolean).join(', ')),
+    (b.cafe&&b.aguaG)?`${fmt(num(b.cafe))} g para ${fmt(num(b.aguaG),0)} g`:'', r?`1:${fmt(r)}`:'', b.tempoTotal!=null?fmtT(b.tempoTotal):'', restShort(ri) ].filter(Boolean);
+  const tags=[b.sessao?`<span class="tag">${esc(b.sessao)}</span>`:'', b.codigo?`<span class="tag">Código ${esc(b.codigo)}</span>`:'', rc?`<span class="tag">${esc(rc.nome)}</span>`:''].join('');
+  return `<a class="brew" href="#/preparo/${b.id}" data-act="row" data-id="${b.id}" aria-selected="${sel}">
+    <span class="sel" aria-hidden="true"></span>
+    <div><div class="b-top"><span class="b-name">${esc(bean.nome||'Café')}</span><span class="b-time">${hm(b.criadoEm)}</span></div>
+    <div class="b-meta">${meta.map(m=>`<span>${m}</span>`).join('')}</div>
+    ${(le&&le.extracao!=null)||tags?`<div class="b-foot">${le?xbar(le.extracao):''}${le&&le.extracao!=null?`<span>${XLAB[le.extracao]}</span>`:''}${tags}</div>`:''}</div>
+    ${score}</a>`;
+}
+function listBody(){
+  const shown=filteredBrews(), any=LF.q||LF.cafe||LF.moedor||LF.metodo||LF.sessao;
+  let html=any?`<p class="lcount">${shown.length} de ${db.brews.length} ${plural(db.brews.length,'preparo')}</p>`:'';
+  if(!shown.length) return html+`<div class="empty" style="padding-top:16px"><h2>Nada encontrado</h2><p class="muted">Nenhum preparo corresponde à busca e aos filtros.</p><div class="btns"><button class="btn quiet" data-act="clearLF">Limpar busca e filtros</button></div></div>`;
+  let lastDay='';
+  html+=`<div class="${cmpMode?'cmp':''}">`;
+  shown.forEach(b=>{ const d_=dayLabel(b.criadoEm); if(d_!==lastDay){ html+=`<div class="day">${d_}</div>`; lastDay=d_; } html+=brewRow(b); });
+  return html+'</div>';
+}
 function vList(){
-  const brews=[...db.brews].sort((a,b)=>b.criadoEm-a.criadoEm);
-  const beansWith=[...new Set(brews.map(b=>b.beanId))].map(id=>[id,(beanById(id)||(brews.find(b=>b.beanId===id)||{}).bean||{}).nome||'Café']);
-  if(filterBean!=='all' && !beansWith.some(([id])=>id===filterBean)) filterBean='all';
-  const shown=filterBean==='all'?brews:brews.filter(b=>b.beanId===filterBean);
-  let html='';
+  const brews=db.brews;
+  let html=noticesHTML();
   if(!storageOK) html+=`<div class="banner err"><span>Este modo de abertura não salva dados. Exporte um backup antes de fechar ou instale o app.</span><button data-act="goMore">Ver</button></div>`;
   const since=db.prefs.lastBackup?Math.floor((Date.now()-db.prefs.lastBackup)/DAY):null;
   if(db.prefs.changes>0 && (since===null?brews.length>=3:since>=7)) html+=`<div class="banner"><span>${since===null?'Os dados ficam só neste aparelho e ainda não há backup.':'Último backup há '+since+' dias.'}</span><button data-act="exportJSON">Fazer backup</button></div>`;
   if(!brews.length){
     return {title:'Preparos',tab:'preparos',html:html+`<div class="empty"><h2>Nenhum preparo registrado</h2><p class="muted">Registre a receita enquanto prepara. Depois de provar, acrescente a avaliação: dá para avaliar quente, morno e frio.</p><div class="btns"><a class="btn" href="#/novo">Registrar primeiro preparo</a>${db.beans.length?'':'<a class="btn quiet" href="#/mais">Importar um backup</a>'}</div></div>`};
   }
-  if(beansWith.length>1) html+=`<div class="chips" role="group" aria-label="Filtrar por café"><button class="chip" data-act="filter" data-id="all" aria-pressed="${filterBean==='all'}">Todos</button>${beansWith.map(([id,n])=>`<button class="chip" data-act="filter" data-id="${id}" aria-pressed="${filterBean===id}">${esc(n)}</button>`).join('')}</div>`;
-  let lastDay='';
-  html+=`<div class="${cmpMode?'cmp':''}" id="blist">`;
-  shown.forEach(b=>{
-    const dl_=dayLabel(b.criadoEm); if(dl_!==lastDay){ html+=`<div class="day">${dl_}</div>`; lastDay=dl_; }
-    const bean=beanOf(b), le=lastEval(b.id), r=ratioOf(num(b.cafe),num(b.aguaG)), ri=restInfo(bean,b.criadoEm);
-    const meta=[ `${esc(short(b.moedor))} ${esc(b.clique||'')}${b.orientacao==='Horizontal'?' (horiz.)':''}`.trim(),
-      esc([short(b.metodo),b.filtro].filter(Boolean).join(', ')),
-      (b.cafe&&b.aguaG)?`${fmt(num(b.cafe))} g para ${fmt(num(b.aguaG),0)} g`:'', r?`1:${fmt(r)}`:'', b.tempoTotal!=null?fmtT(b.tempoTotal):'', restShort(ri) ].filter(Boolean);
-    const sel=cmpSel.includes(b.id);
-    html+=`<a class="brew" href="#/preparo/${b.id}" data-act="row" data-id="${b.id}" aria-selected="${sel}">
-      <span class="sel" aria-hidden="true"></span>
-      <div><div class="b-top"><span class="b-name">${esc(bean.nome||'Café')}</span><span class="b-time">${hm(b.criadoEm)}</span></div>
-      <div class="b-meta">${meta.map(m=>`<span>${m}</span>`).join('')}</div>
-      ${(le&&le.extracao!=null)||b.sessao||b.codigo?`<div class="b-foot">${le?xbar(le.extracao):''}${le&&le.extracao!=null?`<span>${XLAB[le.extracao]}</span>`:''}${b.sessao?`<span class="tag">${esc(b.sessao)}</span>`:''}${b.codigo?`<span class="tag">Código ${esc(b.codigo)}</span>`:''}</div>`:''}</div>
-      ${le&&le.nota!=null?`<div class="b-score">${fmt(le.nota)}<small>de 10</small></div>`:`<span class="b-pend">Avaliar</span>`}
-    </a>`;
-  });
-  html+='</div>';
+  const vis=brews.filter(b=>!isMasked(b)), uniq=a=>[...new Set(a.filter(Boolean))].sort((x,y)=>x.localeCompare(y,'pt-BR'));
+  const cafes=uniq(vis.map(b=>b.beanId)).map(id=>[id,(beanById(id)||(vis.find(b=>b.beanId===id)||{}).bean||{}).nome||'Café']).sort((a,b)=>a[1].localeCompare(b[1],'pt-BR'));
+  const opt=(k,label,items)=>`<label class="field"><span class="lab">${label}</span><select data-lf="${k}"><option value="">Todos</option>${items.map(([v,l])=>`<option value="${esc(v)}" ${LF[k]===v?'selected':''}>${esc(l)}</option>`).join('')}</select></label>`;
+  const nF=['cafe','moedor','metodo','sessao'].filter(k=>LF[k]).length;
+  html+=`<div class="lsearch" data-scope="L">
+    <input type="search" data-lf="q" value="${esc(LF.q)}" placeholder="Buscar café, moedor, nota, código…" aria-label="Buscar preparos" enterkeyhint="search">
+    <details class="lfilt" ${nF?'open':''}><summary>Filtros<span id="nF">${nF?` (${nF})`:''}</span></summary>
+      <div class="row2">${opt('cafe','Café',cafes)}${opt('moedor','Moedor',uniq(vis.map(b=>b.moedor)).map(v=>[v,v]))}</div>
+      <div class="row2">${opt('metodo','Método',uniq(vis.map(b=>b.metodo)).map(v=>[v,v]))}${opt('sessao','Sessão',uniq(brews.map(b=>b.sessao)).map(v=>[v,v]))}</div>
+      <button type="button" class="linkbtn" id="clrLF" data-act="clearLF" ${nF||LF.q?'':'hidden'}>Limpar busca e filtros</button>
+    </details></div>
+  <div id="blist">${listBody()}</div>`;
   return {title:'Preparos',tab:'preparos',action:{label:cmpMode?'Cancelar':'Comparar',act:'toggleCmp'},html,after:renderCmpBar};
 }
 function renderCmpBar(){
@@ -625,7 +960,9 @@ function vBrewForm(editId){
   else { if(!DN) { DN=newDraft(); } D=DN; saveDraft(); }
   const bean=beanById(D.beanId);
   const r=ratioOf(num(D.cafe),num(D.aguaG));
+  const xc=D.expId?expCell(D.expId,D.cellId):null;
   const html=`<div data-scope="D">
+  ${xc?`<div class="banner"><span>Amostra <b>${esc(xc.cell.codigo)}</b> de ${esc(xc.exp.nome)}: ${esc(cellLabel(xc.exp,xc.cell))}. Marque o código no copo.</span></div>`:''}
   <h2 class="sec-h"><span class="n">1</span>Café</h2>
   <label class="field"><span class="lab">Café</span><select data-f="beanId">${beanOptions(D.beanId)}</select></label>
   <div id="beanCard">${beanCard(bean, D.when?new Date(D.when).getTime():Date.now())}</div>
@@ -645,6 +982,8 @@ function vBrewForm(editId){
   </div>
 
   <h2 class="sec-h"><span class="n">3</span>Água e receita</h2>
+  <label class="field"><span class="lab">Receita salva <em>opcional</em></span><select data-f="recipeId"><option value="">Sem receita</option>${db.recipes.map(r=>`<option value="${r.id}" ${r.id===D.recipeId?'selected':''}>${esc(r.nome)}</option>`).join('')}</select></label>
+  <p class="hint" id="rcHint">${recipeHint()}</p>
   <div class="field"><span class="lab">Método</span>${segHTML('metodo',suggest('metodos','metodo'),D.metodo)}</div>
   <div class="row2">
     <label class="field"><span class="lab">Filtro</span><select data-f="filtro">${[...new Set([...suggest('filtros','filtro'),D.filtro].filter(Boolean))].map(f=>`<option ${f===D.filtro?'selected':''}>${esc(f)}</option>`).join('')}</select></label>
@@ -683,6 +1022,8 @@ function vBrewForm(editId){
   </div>`;
   return {title:editId?'Editar preparo':'Novo preparo',tab:editId?null:'novo',back:editId?'#/preparo/'+editId:null,action:{label:'Salvar',act:'saveBrew'},html,after:()=>{ if(D.timer.start&&!D.timer.end) startLoop(); }};
 }
+function recipeHint(){ const rc=recipeById(D.recipeId); if(!rc) return db.recipes.length?'Escolher uma receita preenche método, doses, temperatura e despejos planejados.':'<a href="#/receita/nova">Criar uma receita</a> para o cronômetro avisar a hora de cada despejo.';
+  return `${esc(recipeSummary(rc))}. O cronômetro avisa ${db.prefs.som?'com som e vibração':'com vibração'} a hora de cada despejo.`; }
 function eyLine(d){ const e=ey(d); return e?`<span>Extração</span><b>${fmt(e.v,1)}%</b><span>${e.est?'estimada pela água (retenção de 2 g por g de café)':''}</span>`:''; }
 function elapsed(){ const t=D&&D.timer; if(!t||!t.start) return 0; return ((t.end||Date.now())-t.start)/1000; }
 function lcdTime(s){ const m=Math.floor(s/60), r=s-m*60, sec=Math.floor(r), dec=Math.floor((r-sec)*10); return `${m}:${pad(sec)}<span class="dec">,${dec}</span>`; }
@@ -692,15 +1033,39 @@ const nextPour=()=>D.pours.findIndex(p=>p.t==null);
 function phase(){ if(!D.timer.start) return 'idle'; if(D.timer.end) return 'end'; return curPour()>=0?'pour':'wait'; }
 function phaseStart(){ const i=curPour(); if(i>=0) return D.pours[i].t; const ends=D.pours.map(p=>p.te).filter(v=>v!=null); return ends.length?Math.max(...ends):0; }
 const pourTemp=p=>p&&p.temp!=null?p.temp:num(D.temp);
+const planOf=i=>D&&D.plan&&D.plan[i]||null;
+/* contagem até o próximo horário da receita: texto "(em 0:12)" ou "(0:03 atrasado)" */
+function untilTxt(at,s){ const d=at-s; return d>=0?`em ${fmtT(Math.ceil(d))}`:`${fmtT(Math.floor(-d))} atrasado`; }
+function nextTarget(){
+  const ph=phase(); if(ph==='pour'){ const i=curPour(), p=planOf(i); return p&&p.te!=null?{at:p.te,lab:'parar às '+fmtT(p.te)}:null; }
+  if(ph==='wait'){ const k=nextPour(), p=k>=0?planOf(k):null; return p&&p.t!=null?{at:p.t,lab:'às '+fmtT(p.t)}:null; }
+  return null;
+}
+/* avisos sonoros: 3 bipes curtos antes do horário e um longo com vibração na hora */
+let fired=new Set(), actx=null;
+function audioInit(){ if(!db.prefs.som) return; try{ actx=actx||new (window.AudioContext||window.webkitAudioContext)(); if(actx.state==='suspended') actx.resume(); }catch(e){} }
+function beep(f=880,d=0.12,v=0.15){ if(!db.prefs.som||!actx) return; try{ const t=actx.currentTime, o=actx.createOscillator(), g=actx.createGain(); o.type='sine'; o.frequency.value=f; g.gain.setValueAtTime(v,t); g.gain.exponentialRampToValueAtTime(0.0001,t+d); o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t+d+0.03); }catch(e){} }
+function checkAlerts(s){
+  if(!D||!D.plan) return; const ph=phase(); if(ph!=='pour'&&ph!=='wait') return;
+  const ev=[]; if(ph==='pour'){ const i=curPour(), p=planOf(i); if(p&&p.te!=null) ev.push({k:'e'+i,at:p.te,kind:'end'}); }
+  else { const k=nextPour(), p=k>=0?planOf(k):null; if(p&&p.t!=null) ev.push({k:'s'+k,at:p.t,kind:'start'}); }
+  ev.forEach(e=>{
+    [3,2,1].forEach(c=>{ const key=e.k+'-'+c; if(!fired.has(key)&&s>=e.at-c&&s<e.at-c+0.9){ fired.add(key); beep(660,0.07,0.12); } });
+    if(!fired.has(e.k)&&s>=e.at&&s<e.at+3){ fired.add(e.k); beep(e.kind==='start'?988:784,0.35,0.2); buzz(e.kind==='start'?[180,80,180]:260); }
+  });
+}
 const tgt=(p)=>[p&&p.g!=null?`até ${fmt(p.g)} g`:'', pourTemp(p)!=null?`${fmt(pourTemp(p))} °C`:''].filter(Boolean).join(', ');
 function lcdSub(){
   const P=D.pours, N=P.length, ph=phase();
-  if(ph==='idle') return N?`${N} ${plural(N,'despejo')} planejado${N===1?'':'s'}<small>Toque ao começar e ao parar cada despejo; a espera entre eles é calculada</small>`:'Sem despejos planejados<small>Eles são criados a cada toque</small>';
+  if(ph==='idle'){ const rc=recipeById(D.recipeId);
+    if(rc) return `${esc(rc.nome)}<small>${N} ${plural(N,'despejo')}${D.tempoAlvo!=null?', cerca de '+fmtT(D.tempoAlvo):''}. Avisos ${db.prefs.som?'com som e vibração':'com vibração'} na hora de começar e de parar cada despejo</small>`;
+    return N?`${N} ${plural(N,'despejo')} planejado${N===1?'':'s'}<small>Toque ao começar e ao parar cada despejo; a espera entre eles é calculada</small>`:'Sem despejos planejados<small>Eles são criados a cada toque</small>'; }
   if(ph==='end'){ const st=pourStats(D), n=P.filter(p=>p.t!=null).length; return `Tempo total ${fmtT(D.tempoTotal)}<small>${n} ${plural(n,'despejo')}${st.pourTime!=null?`, ${fmtT(st.pourTime)} despejando`:''}${st.avgFlow!=null?`, ${fmtFlow(st.avgFlow)} em média`:''}</small>`; }
   const since=`<span class="ph-t" id="tPhase">${fmtT(Math.max(0,elapsed()-phaseStart()))}</span>`;
-  if(ph==='pour'){ const i=curPour(); return `<span class="ph pour">Despejando ${i+1} de ${Math.max(N,i+1)}</span>${since}<small>${tgt(P[i])||'Sem alvo de peso'}</small>`; }
+  const nt=nextTarget(), cd=nt?`, ${nt.lab} <span id="tNext">(${untilTxt(nt.at,elapsed())})</span>`:'';
+  if(ph==='pour'){ const i=curPour(); return `<span class="ph pour">Despejando ${i+1} de ${Math.max(N,i+1)}</span>${since}<small>${tgt(P[i])||'Sem alvo de peso'}${cd}</small>`; }
   const k=nextPour();
-  return k>=0?`<span class="ph">Esperando</span>${since}<small>Próximo: despejo ${k+1}${tgt(P[k])?', '+tgt(P[k]):''}</small>`
+  return k>=0?`<span class="ph">Esperando</span>${since}<small>Próximo: despejo ${k+1}${tgt(P[k])?', '+tgt(P[k]):''}${cd}</small>`
     :`<span class="ph">Drenagem</span>${since}<small>Toque em fim da drenagem quando a cama secar</small>`;
 }
 function lcdHTML(){
@@ -711,7 +1076,8 @@ function lcdHTML(){
         ? `<div class="acts two"><button class="go" data-act="tPourStart">Começar despejo ${nNext}</button><button class="alt" data-act="tStop">Fim da drenagem</button></div>`
         : `<div class="acts two"><button class="go" data-act="tStop">Fim da drenagem</button><button class="alt" data-act="tPourStart">Despejo extra</button></div>`)
     : `<div class="acts"><button class="reset" data-act="tReset">Zerar cronômetro</button></div>`;
-  return `<div class="t" id="tDisp" aria-live="off">${lcdTime(ph==='end'?(D.tempoTotal||0):elapsed())}</div><div class="sub" id="tSub">${lcdSub()}</div>${btns}`;
+  const rmb=ph==='end'&&D.mode==='new'?`<div class="lcd-rm" data-rmbox="rascunho">${provasBox('rascunho')}</div>${pendingRM(rmPred('rascunho')).length?notifAsk():''}`:'';
+  return `<div class="t" id="tDisp" aria-live="off">${lcdTime(ph==='end'?(D.tempoTotal||0):elapsed())}</div><div class="sub" id="tSub">${lcdSub()}</div>${btns}${rmb}`;
 }
 function pourCalc(i){
   const st=pourStats(D), r=st.rows[i]; if(!r) return '';
@@ -720,14 +1086,15 @@ function pourCalc(i){
   else if(r.dur) a.push(`despejo de ${fmtT(r.dur)}`);
   if(r.wait!=null) a.push(`espera de ${fmtT(r.wait)}`);
   if(r.drain!=null) a.push(`drenagem final de ${fmtT(r.drain)}`);
+  const pl=planOf(i); if(pl&&r.dur==null&&(pl.t!=null||pl.te!=null)) a.push(`alvo ${pl.t!=null?fmtT(pl.t):'?'}–${pl.te!=null?fmtT(pl.te):'?'}`);
   return a.join(', ');
 }
 function poursHTML(){
   const base=num(D.temp);
   return `<div class="pours"><div class="pr head"><span>Nº</span><span>Início</span><span>Fim</span><span>Peso acum.</span><span>°C</span><span></span></div>
   ${D.pours.map((p,i)=>`<div class="pr"><span class="pn">${i+1}${i===0?'<small>bloom</small>':''}</span>
-    <input type="text" inputmode="numeric" data-pi="${i}" data-pk="t" value="${p.t!=null?fmtT(p.t):''}" placeholder="m:ss" aria-label="Início do despejo ${i+1}">
-    <input type="text" inputmode="numeric" data-pi="${i}" data-pk="te" value="${p.te!=null?fmtT(p.te):''}" placeholder="m:ss" aria-label="Fim do despejo ${i+1}">
+    <input type="text" inputmode="numeric" data-pi="${i}" data-pk="t" value="${p.t!=null?fmtT(p.t):''}" placeholder="${planOf(i)&&planOf(i).t!=null?fmtT(planOf(i).t):'m:ss'}" aria-label="Início do despejo ${i+1}">
+    <input type="text" inputmode="numeric" data-pi="${i}" data-pk="te" value="${p.te!=null?fmtT(p.te):''}" placeholder="${planOf(i)&&planOf(i).te!=null?fmtT(planOf(i).te):'m:ss'}" aria-label="Fim do despejo ${i+1}">
     <div class="unit"><input type="text" inputmode="decimal" data-pi="${i}" data-pk="g" value="${p.g!=null?fmt(p.g):''}" placeholder="—" aria-label="Peso acumulado ao fim do despejo ${i+1}"><span>g</span></div>
     <input type="text" inputmode="decimal" data-pi="${i}" data-pk="temp" value="${p.temp!=null?fmt(p.temp):''}" placeholder="${base!=null?fmt(base):'—'}" aria-label="Temperatura do despejo ${i+1}">
     <button type="button" class="x" data-act="rmPour" data-i="${i}" aria-label="Remover despejo ${i+1}">×</button>
@@ -737,19 +1104,35 @@ function poursHTML(){
 }
 function updPourCalc(){ D.pours.forEach((p,i)=>{ const el=$('#pc'+i); if(el) el.innerHTML=pourCalc(i); }); const base=num(D.temp); $$('#pours input[data-pk="temp"]').forEach(inp=>inp.placeholder=base!=null?fmt(base):'—'); }
 function refreshTimer(){ const l=$('#lcd'); if(l) l.innerHTML=lcdHTML(); const p=$('#pours'); if(p) p.innerHTML=poursHTML(); const tt=$('[data-f="tempoTotal"]'); if(tt&&document.activeElement!==tt) tt.value=D.tempoTotal!=null?fmtT(D.tempoTotal):''; }
-function startLoop(){ cancelAnimationFrame(rafId); const tick=()=>{ const el=$('#tDisp'); if(!el||!D||!D.timer.start||D.timer.end) return; const s=elapsed(); el.innerHTML=lcdTime(s); const ph=$('#tPhase'); if(ph) ph.textContent=fmtT(Math.max(0,s-phaseStart())); rafId=requestAnimationFrame(tick); }; rafId=requestAnimationFrame(tick); }
+function startLoop(){ cancelAnimationFrame(rafId); const tick=()=>{ const el=$('#tDisp'); if(!el||!D||!D.timer.start||D.timer.end) return; const s=elapsed(); el.innerHTML=lcdTime(s); const ph=$('#tPhase'); if(ph) ph.textContent=fmtT(Math.max(0,s-phaseStart()));
+  const tn=$('#tNext'); if(tn){ const nt=nextTarget(); if(nt) tn.textContent=`(${untilTxt(nt.at,s)})`; } checkAlerts(s); rafId=requestAnimationFrame(tick); }; rafId=requestAnimationFrame(tick); }
 async function keepAwake(on){ try{ if(on&&'wakeLock' in navigator){ wakeLock=await navigator.wakeLock.request('screen'); } else if(!on&&wakeLock){ await wakeLock.release(); wakeLock=null; } }catch(e){} }
 document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible'&&D&&D.timer&&D.timer.start&&!D.timer.end) keepAwake(true); });
 const buzz=ms=>{ try{ navigator.vibrate&&navigator.vibrate(ms); }catch(e){} };
 
+function vBrewMasked(b){
+  const x=expOf(b), evs=evalsOf(b.id);
+  const rs=evs.filter(e=>ATTR.some(([k])=>e[k]!=null)).slice(-3);
+  const html=`<p class="muted" style="margin-top:6px">${dtBR(b.criadoEm)}, <span class="tag">${esc(x.nome)}</span></p>
+  <div data-rmbox="x:${x.id}">${provasBox('x:'+x.id)}</div>
+  <p>Esta amostra está às cegas. Café, moagem e receita aparecem quando todas as notas do experimento forem dadas.</p>
+  <h3>Avaliações</h3>
+  ${rs.length?radarBox(rs.map(e=>({label:e.momento||'Avaliação',vals:e}))):''}
+  ${evs.length?evs.map(evHTML).join(''):'<p class="muted">Ainda sem avaliação.</p>'}
+  <div class="btns"><a class="btn" href="#/avaliar/${b.id}?volta=experimento/${x.id}">Avaliar</a><a class="btn quiet" href="#/experimento/${x.id}">Ver experimento</a></div>
+  <div class="btns"><button class="btn danger" data-act="peek" data-id="${b.id}">Ver detalhes mesmo assim</button></div>`;
+  return {title:'Amostra '+(b.codigo||''),back:'#/experimento/'+x.id,html};
+}
 function vBrew(id){
   const b=brewById(id); if(!b) return vNotFound();
+  if(isMasked(b)) return vBrewMasked(b);
   const bean=beanOf(b), r=ratioOf(num(b.cafe),num(b.aguaG)), ri=restInfo(bean,b.criadoEm), e=ey(b), st=pourStats(b);
   const evs=evalsOf(id);
   const row=(k,v)=>v===''||v==null?'':`<dt>${k}</dt><dd>${v}</dd>`;
   const P=b.pours||[];
   const bloom=P.length>1&&P[0].g!=null&&P[1].t!=null?`${fmt(P[0].g)} g, próximo despejo em ${fmtT(P[1].t)}`:'';
   const html=`<p class="muted" style="margin-top:6px">${dtBR(b.criadoEm)}${b.sessao?`, <span class="tag">${esc(b.sessao)}</span>`:''}${b.codigo?` <span class="tag">Código ${esc(b.codigo)}</span>`:''}</p>
+  <div data-rmbox="b:${b.id}">${provasBox('b:'+b.id)}</div>${pendingRM(rmPred('b:'+b.id)).length?notifAsk():''}
   <div class="big3"><div><b>${r?'1:'+fmt(r):'—'}</b><span>proporção</span></div><div><b>${b.tempoTotal!=null?fmtT(b.tempoTotal):'—'}</b><span>tempo total</span></div><div><b>${!ri?'—':ri.frozen>0?fmt(ri.pad,1):ri.total}</b><span>${!ri?'descanso':ri.frozen>0?'dias padronizados':plural(ri.total,'dia')+' de descanso'}</span></div></div>
   <h3>Avaliações</h3>
   ${(()=>{ const all=evs.filter(x=>ATTR.some(([k])=>x[k]!=null)), rs=all.slice(-3); if(!rs.length) return '';
@@ -760,14 +1143,32 @@ function vBrew(id){
   <h3>Café</h3>
   <dl class="kv">${row('Café',esc(bean.nome))}${row('Torrefação',esc(bean.torrefacao))}${row('Produtor',esc(bean.produtor))}${row('Região',esc(bean.regiao))}${row('Variedade',esc(bean.variedade))}${row('Processo',esc(bean.processo))}${row('Nível de torra',esc(bean.torra))}${row('Data de torra',dateBR(bean.dataTorra))}${row('Congelado em',dateBR(bean.dataCongelamento))}${row('Descongelado em',dateBR(bean.dataDescongelamento))}${row('Descanso',restLong(ri))}${row('Estado do grão',esc(b.estadoGrao))}</dl>
   <h3>Moagem e receita</h3>
-  <dl class="kv">${row('Moedor',esc(b.moedor))}${row('Clique',esc(b.clique))}${row('Orientação',esc(b.orientacao))}${row('Método',esc(b.metodo))}${row('Filtro',esc(b.filtro)+(b.filtro?(b.enxague?', enxaguado':', sem enxágue'):''))}${row('Água',esc(b.agua))}${row('Dureza/TDS da água',b.ppm?fmt(num(b.ppm),0)+' ppm':'')}${row('Temperatura',b.temp?fmt(num(b.temp))+' °C':'')}${row('Café',b.cafe?fmt(num(b.cafe))+' g':'')}${row('Água',b.aguaG?fmt(num(b.aguaG),0)+' g':'')}${row('Agitação',esc(b.agitacao))}</dl>
+  <dl class="kv">${row('Moedor',esc(b.moedor))}${row('Clique',esc(b.clique))}${row('Orientação',esc(b.orientacao))}${row('Método',esc(b.metodo))}${row('Filtro',esc(b.filtro)+(b.filtro?(b.enxague?', enxaguado':', sem enxágue'):''))}${row('Água',esc(b.agua))}${row('Dureza/TDS da água',b.ppm?fmt(num(b.ppm),0)+' ppm':'')}${row('Temperatura',b.temp?fmt(num(b.temp))+' °C':'')}${row('Café',b.cafe?fmt(num(b.cafe))+' g':'')}${row('Água',b.aguaG?fmt(num(b.aguaG),0)+' g':'')}${row('Agitação',esc(b.agitacao))}${row('Receita',recipeById(b.recipeId)?`<a href="#/receita/${b.recipeId}">${esc(recipeById(b.recipeId).nome)}</a>`:'')}</dl>
   <h3>Extração</h3>
   ${pourTable(st)}
+  ${planHTML(b)}
   <dl class="kv">${row('Despejos',P.length||'')}${row('Bloom',bloom)}${row('Tempo despejando',st.pourTime!=null?fmtT(st.pourTime):'')}${row('Tempo de espera',st.waitTime!=null?fmtT(st.waitTime):'')}${row('Drenagem final',st.drain!=null?fmtT(st.drain):'')}${row('Vazão média',fmtFlow(st.avgFlow))}${row('Temperaturas',tempsText(st))}${row('Tempo total',b.tempoTotal!=null?fmtT(b.tempoTotal):'')}${row('Bebida',b.bebida?fmt(num(b.bebida))+' g':'')}${row('TDS',b.tds?fmt(num(b.tds),2)+'%':'')}${row('Extração',e?fmt(e.v,1)+'%'+(e.est?' (estimada)':''):'')}</dl>
   ${b.notas?`<h3>Observações</h3><p>${esc(b.notas).replace(/\n/g,'<br>')}</p>`:''}
   <div class="btns" style="margin-top:22px"><button class="btn ghost" data-act="repeat" data-id="${b.id}">Repetir com ajustes</button><a class="btn quiet" href="#/editar/${b.id}">Editar</a></div>
+  ${(b.pours||[]).length?`<div class="btns"><button class="btn quiet" data-act="saveAsRecipe" data-id="${b.id}">Salvar como receita</button></div>`:''}
   <div class="btns"><button class="btn danger" data-act="delBrew" data-id="${b.id}">Excluir preparo</button></div>`;
   return {title:bean.nome||'Preparo',back:'#/preparos',action:{label:'Editar',act:'go',href:'#/editar/'+b.id},html};
+}
+function planHTML(b){
+  const pi=planInfo(b); if(!pi) return '';
+  const rc=recipeById(b.recipeId), cell=(real,plan,d,unit,f)=>`${real!=null?f(real):'—'}<small>${plan!=null?'alvo '+f(plan):'sem alvo'}${d!=null&&Math.abs(d)>=0.5?', '+sgn(d,unit):''}</small>`;
+  const ft=v=>fmtT(v), fg=v=>fmt(v)+' g';
+  const sum=[];
+  if(pi.meanStart!=null) sum.push(Math.abs(pi.meanStart)<1?'os despejos começaram na hora planejada':`os despejos começaram, em média, ${fmt(Math.abs(pi.meanStart),0)} s ${pi.meanStart>0?'depois':'antes'} do planejado`);
+  if(pi.gReal!=null&&pi.gPlan!=null) sum.push(`peso final ${fmt(pi.gReal)} g para ${fmt(pi.gPlan)} g planejados`);
+  if(pi.tReal!=null&&pi.tPlan!=null) sum.push(`tempo total ${fmtT(pi.tReal)} para ${fmtT(pi.tPlan)} (${sgn(pi.tReal-pi.tPlan,'s')})`);
+  if(pi.extra>0) sum.push(`${pi.extra} ${plural(pi.extra,'despejo extra','despejos extras')}`);
+  if(pi.extra<0) sum.push(`${-pi.extra} ${plural(-pi.extra,'despejo planejado não feito','despejos planejados não feitos')}`);
+  return `<h3>Planejado × real${rc?` <span class="muted small" style="font-weight:400">${esc(rc.nome)}</span>`:''}</h3>
+  ${sum.length?`<p>${sum.join('; ').replace(/^./,c=>c.toUpperCase())}.</p>`:''}
+  <table class="ptable"><thead><tr><th>Despejo</th><th>Início</th><th>Fim</th><th>Peso</th></tr></thead><tbody>
+  ${pi.rows.map((x,i)=>`<tr><td>${i+1}</td><td>${cell(x.r.t,x.p.t,x.dt,'s',ft)}</td><td>${cell(x.r.te,x.p.te,x.dte,'s',ft)}</td><td>${cell(x.r.g,x.p.g,x.dg,'g',v=>fmt(v)+' g')}</td></tr>`).join('')}
+  </tbody></table>`;
 }
 function restLong(ri){
   if(!ri) return '';
@@ -789,18 +1190,27 @@ function evHTML(e){
   return `<div class="ev"><div class="ev-h"><div><div class="stage">${esc(e.momento||'Avaliação')}</div><div class="when">${dtBR(e.criadoEm)}</div></div>${e.nota!=null?`<div class="score">${fmt(e.nota)}</div>`:''}</div>
   ${e.extracao!=null?`<div class="ev-x">${xbar(e.extracao,true)}<span>${XLAB[e.extracao]}</span></div>`:''}
   ${attrs.length?`<div class="attrs">${attrs.map(([k,l])=>`<div class="attr"><span>${l}</span><span>${dots(e[k])}<b>${e[k]}</b></span></div>`).join('')}</div>`:''}
-  ${e.percebidas?`<p><span class="lbl">Notas percebidas</span>${esc(e.percebidas)}</p>`:''}
+  ${tagsOf(e).length?`<p><span class="lbl">Notas percebidas</span><span class="tagl">${tagsOf(e).map(t=>`<span class="ftag sm">${esc(t)}</span>`).join('')}</span></p>`:''}
   ${e.comentario?`<p><span class="lbl">Comentário</span>${esc(e.comentario).replace(/\n/g,'<br>')}</p>`:''}
   ${e.ajuste?`<p><span class="lbl">Próximo ajuste</span>${esc(e.ajuste)}</p>`:''}
   <a class="edit" href="#/avaliacao/${e.id}">Editar avaliação</a></div>`;
 }
 
-function vEvalForm(brewId,evalId){
-  let b;
-  if(evalId){ const ex=db.evals.find(x=>x.id===evalId); if(!ex) return vNotFound(); if(!E||E.id!==evalId) E=clone(ex); b=brewById(ex.brewId); }
-  else { b=brewById(brewId); if(!b) return vNotFound(); if(!E||E.id||E.brewId!==brewId){ const n=evalsOf(brewId).length; E={brewId,momento:MOMENTOS[Math.min(n,2)],extracao:null,nota:7,percebidas:'',comentario:'',ajuste:''}; ATTR.forEach(([k])=>E[k]=null); } }
-  const bean=beanOf(b);
-  const html=`<div data-scope="E"><p class="muted" style="margin-top:6px">${esc(bean.nome)}, ${dtBR(b.criadoEm)}</p>
+let tagCat=0;
+function tagGroups(){ const own=(db.lists.notas||[]).filter(t=>tagCategory(t)==='Outras'); return own.length?[...RODA,['Suas notas',own]]:RODA; }
+function tagPickHTML(){
+  const G=tagGroups(); if(tagCat>=G.length) tagCat=0; const sel=E.tags||[];
+  return `<div class="tagsel">${sel.length?sel.map(t=>`<button type="button" class="ftag on" data-act="tagTog" data-v="${esc(t)}" aria-label="Remover ${esc(t)}">${esc(t)} <span aria-hidden="true">×</span></button>`).join(''):'<span class="muted small">Nenhuma nota marcada. Escolha uma família e toque nas notas.</span>'}</div>
+  <div class="chips tagcats" role="group" aria-label="Famílias de sabor">${G.map(([c],i)=>{ const n=sel.filter(t=>(i===G.length-1&&c==='Suas notas')?G[i][1].includes(t):tagCategory(t)===c).length; return `<button type="button" class="chip" data-act="tagCat" data-i="${i}" aria-pressed="${i===tagCat}">${esc(c)}${n?` <b>${n}</b>`:''}</button>`; }).join('')}</div>
+  <div class="tagopts">${G[tagCat][1].map(t=>`<button type="button" class="ftag" data-act="tagTog" data-v="${esc(t)}" aria-pressed="${sel.includes(t)}">${esc(t)}</button>`).join('')}</div>`;
+}
+function vEvalForm(brewId,evalId,q){
+  let b; const qm=q&&q.get('momento'), qv=q&&q.get('volta');
+  if(evalId){ const ex=db.evals.find(x=>x.id===evalId); if(!ex) return vNotFound(); if(!E||E.id!==evalId){ E=clone(ex); E.tags=tagsOf(ex); } b=brewById(ex.brewId); }
+  else { b=brewById(brewId); if(!b) return vNotFound(); if(!E||E.id||E.brewId!==brewId){ const n=evalsOf(brewId).length; E={brewId,momento:MOMENTOS[Math.min(n,2)],extracao:null,nota:7,percebidas:'',comentario:'',ajuste:'',tags:[]}; ATTR.forEach(([k])=>E[k]=null); }
+    if(qm&&MOMENTOS.includes(qm)) E.momento=qm; if(qv) E.volta=qv; }
+  const bean=beanOf(b), mk=isMasked(b), bx=expOf(b);
+  const html=`<div data-scope="E"><p class="muted" style="margin-top:6px">${mk?`Amostra <b>${esc(b.codigo||'')}</b>, ${esc(bx.nome)}`:esc(bean.nome)}, ${dtBR(b.criadoEm)}</p>
   <div class="field"><span class="lab">Momento da prova</span>${segHTML('momento',MOMENTOS,E.momento)}</div>
   <div class="field"><span class="lab">Nota geral</span><div class="scorebox"><output id="notaOut">${fmt(E.nota)}</output><input type="range" min="0" max="10" step="0.5" value="${E.nota??7}" data-f="nota" aria-label="Nota geral de 0 a 10"></div></div>
   <div class="field"><span class="lab">Extração</span><div class="xseg" data-f="extracao">${[-2,-1,0,1,2].map(v=>`<button type="button" data-act="seg" data-num="1" data-v="${v}" aria-pressed="${E.extracao===v}">${XLAB[v]}</button>`).join('')}</div></div>
@@ -811,24 +1221,38 @@ function vEvalForm(brewId,evalId){
     ${ATTR.map(([k,l])=>`<div class="arow"><span class="al" id="al_${k}">${l}</span><div class="seg sc pick" data-f="${k}" role="group" aria-labelledby="al_${k}">${[1,2,3,4,5].map(v=>`<button type="button" data-act="seg" data-v="${v}" class="${E[k]!=null&&v<=E[k]?'fill':''}" aria-pressed="${E[k]===v}" aria-label="${v} de 5">${v}</button>`).join('')}</div></div>`).join('')}
     <details class="gloss"><summary>O que observar em cada atributo</summary><dl>${ATTR.map(([k,l])=>`<dt>${l}</dt><dd>${ATTR_HINT[k]}</dd>`).join('')}</dl></details>
   </section>
-  <label class="field"><span class="lab">Notas percebidas</span><input type="text" data-f="percebidas" value="${esc(E.percebidas)}" placeholder="pêssego, mel, floral…"></label>
+  <div class="field"><span class="lab">Notas percebidas <em>roda de sabores</em></span>
+    <div id="tagPick">${tagPickHTML()}</div>
+    <div class="addrow" style="margin-top:8px"><input type="text" id="tagNew" placeholder="Outra nota" enterkeyhint="done"><button type="button" class="btn quiet" data-act="tagAdd">Adicionar</button></div>
+  </div>
   <label class="field"><span class="lab">Comentário</span><textarea data-f="comentario" placeholder="o que se destacou, o que faltou">${esc(E.comentario)}</textarea></label>
   <label class="field"><span class="lab">Próximo ajuste</span><input type="text" data-f="ajuste" id="ajIn" value="${esc(E.ajuste)}" placeholder="o que mudar na próxima"></label>
   <div class="quick">${AJUSTES.map(a=>`<button type="button" data-act="quickAj" data-v="${esc(a)}">${esc(a)}</button>`).join('')}</div>
   <div class="btns" style="margin-top:20px"><button class="btn block" data-act="saveEval">Salvar avaliação</button></div>
   ${evalId?`<div class="btns"><button class="btn danger" data-act="delEval" data-id="${evalId}">Excluir avaliação</button></div>`:''}</div>`;
-  return {title:evalId?'Editar avaliação':'Avaliar preparo',back:'#/preparo/'+b.id,action:{label:'Salvar',act:'saveEval'},html};
+  return {title:evalId?'Editar avaliação':(mk?'Avaliar amostra '+(b.codigo||''):'Avaliar preparo'),back:E.volta?'#/'+E.volta:'#/preparo/'+b.id,action:{label:'Salvar',act:'saveEval'},html};
 }
 
 function vBeans(){
   const groups=STATUS.map(s=>[s,db.beans.filter(b=>(b.status||'Fechado')===s)]).filter(g=>g[1].length);
-  let html='';
+  let html=thawNotices().length?noticesHTML():'';
+  if(db.beans.length){
+    const act=db.beans.filter(b=>b.status!=='Acabou').map(b=>({b,rs:restState(b)})).filter(x=>x.rs&&!x.rs.frozen);
+    const ready=act.filter(x=>x.rs.st==='ponto'||x.rs.st==='fim').sort((a,b)=>(a.rs.daysLeft??0)-(b.rs.daysLeft??0)), past=act.filter(x=>x.rs.st==='passou').sort((a,b)=>b.rs.daysPast-a.rs.daysPast);
+    const qp=queuePlan(), cur=qp[0], nxt=qp.find(x=>x.gi===(cur?cur.gi+1:1));
+    html+=`<div class="hl">
+      ${cur?`<a class="hl-q" href="#/fila"><span class="lab">Fila de consumo</span><span>Agora: <b>${esc(qp.filter(x=>x.gi===cur.gi).map(x=>x.b.nome).join(' + '))}</b>, até ${dm(cur.last)}${nxt?`. Depois: ${esc(nxt.b.nome)}${nxt.frozen?` (tirar do freezer na noite de ${dm(nxt.thaw)})`:''}`:''}</span></a>`:`<a class="hl-q" href="#/fila"><span class="lab">Fila de consumo</span><span>Monte a ordem dos próximos cafés para prever quando cada um acaba.</span></a>`}
+      ${ready.length?`<div class="hl-r"><span class="lab">No ponto agora</span>${ready.map(x=>`<a href="#/cafe/${x.b.id}">${esc(x.b.nome)}</a> ${restChip(x.rs)}`).join('<br>')}</div>`:''}
+      ${past.length?`<div class="hl-r"><span class="lab">Passaram da janela</span>${past.map(x=>`<a href="#/cafe/${x.b.id}">${esc(x.b.nome)}</a> ${restChip(x.rs)}`).join('<br>')}<p class="muted small" style="margin:4px 0 0">Ainda dá para beber; prefira usar logo.</p></div>`:''}
+    </div>`;
+  }
   if(!db.beans.length) html=`<div class="empty"><h2>Nenhum café cadastrado</h2><p class="muted">Cadastre o pacote uma vez; os preparos herdam torrefação, produtor, processo e data de torra.</p><div class="btns"><a class="btn" href="#/cafe/novo">Cadastrar café</a><a class="btn quiet" href="#/mais">Importar um backup</a></div></div>`;
   groups.forEach(([s,bs])=>{
     html+=`<div class="day">${esc(s)}</div>`;
     bs.forEach(b=>{ const ri=restInfo(b,Date.now()); const n=brewsOf(b.id).length; const left=b.peso?Math.max(0,num(b.peso)-usedBy(b.id)):null;
       html+=`<a class="bean" href="#/cafe/${b.id}"><div class="bn">${esc(b.nome)}<span>${ri?restShort(ri):'sem data'}</span></div>
       <div class="bm">${[b.torrefacao,b.processo,b.torra].filter(Boolean).map(esc).join(', ')}</div>
+      ${b.status!=='Acabou'&&restState(b)?`<div class="bm">${restChip(restState(b))}</div>`:''}
       <div class="bm small">${n} ${plural(n,'preparo')}${left!=null?`, restam cerca de ${fmt(left,0)} g`:''}${ri&&ri.frozen>0?`, ${ri.frozen} ${plural(ri.frozen,'dia')} no freezer${ri.frozenNow?' até agora':''}`:''}</div></a>`; });
   });
   return {title:'Cafés',tab:'cafes',action:{label:'Novo café',act:'go',href:'#/cafe/novo'},html};
@@ -837,12 +1261,18 @@ function vBean(id){
   const b=beanById(id); if(!b) return vNotFound();
   const brews=brewsOf(id), ri=restInfo(b,Date.now()), used=usedBy(id), left=b.peso?Math.max(0,num(b.peso)-used):null;
   const row=(k,v)=>!v?'':`<dt>${k}</dt><dd>${v}</dd>`;
-  const html=`<p style="margin-top:6px"><span class="status ${statusCls(b.status)}">${esc(b.status||'Fechado')}</span></p>
+  const rs=restState(b), inQ=db.queue.some(q=>q.beanId===id), qx=queuePlan().find(x=>x.b.id===id), tg=beanTagStats([id]);
+  const html=`<p style="margin-top:6px"><span class="status ${statusCls(b.status)}">${esc(b.status||'Fechado')}</span> ${b.status!=='Acabou'?restChip(rs,true):''}</p>
   <div class="big3"><div><b>${!ri?'—':ri.frozen>0?fmt(ri.pad,1):ri.total}</b><span>${!ri?'sem data de torra':ri.frozen>0?'dias padronizados':plural(ri.total,'dia')+' de descanso'}</span></div><div><b>${brews.length}</b><span>${plural(brews.length,'preparo')}</span></div><div><b>${left!=null?fmt(left,0)+' g':fmt(used,0)+' g'}</b><span>${left!=null?'restantes (aprox.)':'usados'}</span></div></div>
   <dl class="kv">${row('Torrefação',esc(b.torrefacao))}${row('Produtor',esc(b.produtor))}${row('Fazenda',esc(b.fazenda))}${row('Região',esc(b.regiao))}${row('Variedade',esc(b.variedade))}${row('Processo',esc(b.processo))}${row('Nível de torra',esc(b.torra))}${row('Altitude',esc(b.altitude))}${row('Data de torra',dateBR(b.dataTorra))}${row('Congelado em',dateBR(b.dataCongelamento))}${row('Descongelado em',dateBR(b.dataDescongelamento))}${row('Descanso hoje',ri&&ri.frozen>0?restLong(ri)+(ri.frozenNow?', ainda no freezer':''):'')}${row('Peso do pacote',b.peso?fmt(num(b.peso),0)+' g':'')}${row('Notas da torrefação',esc(b.notas))}${row('Observações',esc(b.obs))}</dl>
-  <div class="btns" style="margin-top:16px"><button class="btn" data-act="brewThis" data-id="${b.id}">Novo preparo com este café</button></div>
+  ${b.status!=='Acabou'?restBar(rs):''}
+  ${!rs&&b.status!=='Acabou'?`<p class="muted small">${b.dataTorra?'Informe o nível de torra (ou uma janela própria) para ver a janela de descanso.':'Informe a data de torra para ver a janela de descanso.'}</p>`:''}
+  ${qx?`<p class="muted">Na fila: ${dm(qx.start)} a ${dm(qx.last)}${qx.frozen?`, tirar do freezer na noite de ${dm(qx.thaw)}`:''}. <a href="#/fila">Ver fila</a></p>`:''}
+  <div class="btns" style="margin-top:16px"><button class="btn" data-act="brewThis" data-id="${b.id}">Novo preparo com este café</button>${!inQ&&b.status!=='Acabou'?`<button class="btn quiet" data-act="qAdd" data-id="${b.id}">Pôr na fila</button>`:''}</div>
+  ${tg.total?`<h3>Notas mais citadas <span class="muted small" style="font-weight:400">em ${tg.total} ${plural(tg.total,'avaliação','avaliações')}</span></h3>${tagBars(tg)}`:''}
   <h3>Histórico de regulagem</h3>
   ${brews.length?`<div class="cwrap"><table class="ctable"><thead><tr><th>Data</th><th>Moagem</th><th>Receita</th><th>Tempo</th><th>Nota</th></tr></thead><tbody>${brews.map(x=>{ const le=lastEval(x.id), r=ratioOf(num(x.cafe),num(x.aguaG));
+    if(isMasked(x)) return `<tr data-act="go" data-href="#/preparo/${x.id}" style="cursor:pointer"><td>${new Date(x.criadoEm).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})}</td><td colspan="4">Amostra ${esc(x.codigo||'')}, às cegas</td></tr>`;
     return `<tr data-act="go" data-href="#/preparo/${x.id}" style="cursor:pointer"><td>${new Date(x.criadoEm).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})}</td><td>${esc(short(x.moedor))} ${esc(x.clique||'')}</td><td>${esc(short(x.metodo))}${r?' 1:'+fmt(r):''}${x.temp?', '+fmt(num(x.temp))+'°':''}</td><td>${x.tempoTotal!=null?fmtT(x.tempoTotal):'—'}</td><td>${le&&le.nota!=null?fmt(le.nota):'—'}${le&&le.extracao!=null?' '+xbar(le.extracao):''}</td></tr>`; }).join('')}</tbody></table></div>`:`<p class="muted">Nenhum preparo com este café ainda.</p>`}
   <div class="btns" style="margin-top:20px">${!b.dataCongelamento?`<button class="btn quiet" data-act="freezeToday" data-id="${b.id}">Congelei hoje</button>`:!b.dataDescongelamento?`<button class="btn quiet" data-act="thawToday" data-id="${b.id}">Descongelei hoje</button>`:''}<a class="btn quiet" href="#/cafe/${b.id}/editar">Editar café</a></div>
   <div class="btns"><button class="btn danger" data-act="delBean" data-id="${b.id}">Excluir café</button></div>`;
@@ -866,6 +1296,9 @@ function vBeanForm(id,q){
     <div class="row2"><label class="field"><span class="lab">Congelado em</span><input type="date" name="dataCongelamento" value="${esc(b.dataCongelamento||'')}"></label>
     <label class="field"><span class="lab">Descongelado em</span><input type="date" name="dataDescongelamento" value="${esc(b.dataDescongelamento||'')}"></label></div>
     <p class="hint" style="margin-top:-8px">Deixe em branco se não congelou. No descanso padronizado, 14 dias no freezer contam como 1 dia fora dele.</p>
+    <div class="row2"><label class="field"><span class="lab">Janela: de <em>dias padr.</em></span><input type="text" inputmode="decimal" name="janelaMin" value="${esc(b.janelaMin??'')}" placeholder="${(janelas()[b.torra]||[])[0]??'padrão da torra'}"></label>
+    <label class="field"><span class="lab">até</span><input type="text" inputmode="decimal" name="janelaMax" value="${esc(b.janelaMax??'')}" placeholder="${(janelas()[b.torra]||[])[1]??''}"></label></div>
+    <p class="hint" style="margin-top:-8px">Em branco, vale a janela padrão do nível de torra (ajustável em Mais).</p>
     <label class="field"><span class="lab">Situação</span><select name="status">${STATUS.map(s=>`<option ${s===(b.status||'Fechado')?'selected':''}>${s}</option>`).join('')}</select></label>
     ${inp('notas','Notas da torrefação','pêssego, mel…')}
     <label class="field"><span class="lab">Observações</span><textarea name="obs">${esc(b.obs)}</textarea></label>
@@ -877,7 +1310,7 @@ function vBeanForm(id,q){
 function vCompare(ids){
   const brews=ids.split(',').map(brewById).filter(Boolean).slice(0,3);
   if(brews.length<2) return {title:'Comparar',back:'#/preparos',html:`<p class="muted" style="margin-top:12px">Escolha pelo menos dois preparos na lista.</p>`};
-  const L=brews.map(b=>({b,bean:beanOf(b),e:lastEval(b.id)}));
+  const L=brews.map(b=>({b,bean:beanOf(b),e:lastEval(b.id),mk:isMasked(b)}));
   const sec=t=>({sec:t});
   const R=(label,f,hide)=>({label,f,hide});
   const rows=[ sec('Café'),
@@ -887,26 +1320,27 @@ function vCompare(ids){
     R('Dias padronizados',x=>{ const ri=restInfo(x.bean,x.b.criadoEm); return ri&&ri.frozen>0?fmt(ri.pad,1):''; }),
     R('Estado do grão',x=>esc(x.b.estadoGrao)),
     sec('Moagem'), R('Moedor',x=>esc(x.b.moedor),1), R('Clique',x=>esc(x.b.clique),1), R('Orientação',x=>esc(x.b.orientacao),1),
-    sec('Receita'), R('Método',x=>esc(x.b.metodo)), R('Filtro',x=>esc(x.b.filtro)), R('Água',x=>esc(x.b.agua)), R('Temperatura',x=>x.b.temp?fmt(num(x.b.temp))+' °C':''),
+    sec('Receita'), R('Receita salva',x=>{ const rc=recipeById(x.b.recipeId); return rc?esc(rc.nome):''; }), R('Método',x=>esc(x.b.metodo)), R('Filtro',x=>esc(x.b.filtro)), R('Água',x=>esc(x.b.agua)), R('Temperatura',x=>x.b.temp?fmt(num(x.b.temp))+' °C':''),
     R('Café',x=>x.b.cafe?fmt(num(x.b.cafe))+' g':''), R('Água',x=>x.b.aguaG?fmt(num(x.b.aguaG),0)+' g':''), R('Proporção',x=>{ const r=ratioOf(num(x.b.cafe),num(x.b.aguaG)); return r?'1:'+fmt(r):''; }), R('Agitação',x=>esc(x.b.agitacao)),
     sec('Extração'), R('Despejos',x=>(x.b.pours||[]).length||''), R('Bloom',x=>{ const P=x.b.pours||[]; return P.length>1&&P[1].t!=null?fmtT(P[1].t):''; }), R('Tempo despejando',x=>{ const v=pourStats(x.b).pourTime; return v!=null?fmtT(v):''; }), R('Tempo de espera',x=>{ const v=pourStats(x.b).waitTime; return v!=null?fmtT(v):''; }),
-    R('Vazão média',x=>fmtFlow(pourStats(x.b).avgFlow)), R('Temperaturas',x=>tempsText(pourStats(x.b))), R('Tempo total',x=>x.b.tempoTotal!=null?fmtT(x.b.tempoTotal):''),
+    R('Vazão média',x=>fmtFlow(pourStats(x.b).avgFlow)), R('Temperaturas',x=>tempsText(pourStats(x.b))), R('Tempo total',x=>x.b.tempoTotal!=null?fmtT(x.b.tempoTotal):''), R('Desvio da receita',x=>{ const pi=planInfo(x.b); return pi&&pi.meanStart!=null?'início '+sgn(pi.meanStart,'s'):''; }),
     R('TDS',x=>x.b.tds?fmt(num(x.b.tds),2)+'%':''), R('Rendimento (EY)',x=>{ const e=ey(x.b); return e?fmt(e.v,1)+'%':''; }),
     sec('Última avaliação'), R('Nota geral',x=>x.e&&x.e.nota!=null?fmt(x.e.nota):''), R('Ponto de extração',x=>x.e&&x.e.extracao!=null?XLAB[x.e.extracao]:''),
-    ...ATTR.map(([k,l])=>R(l,x=>x.e&&x.e[k]!=null?String(x.e[k]):'')), R('Notas percebidas',x=>x.e?esc(x.e.percebidas):''), R('Comentário',x=>x.e?esc(x.e.comentario):'') ];
+    ...ATTR.map(([k,l])=>R(l,x=>x.e&&x.e[k]!=null?String(x.e[k]):'')), R('Notas percebidas',x=>x.e?esc(tagsOf(x.e).join(', ')):''), R('Comentário',x=>x.e?esc(x.e.comentario):'') ];
   const sw=i=>`<svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true" style="vertical-align:-2px;margin-right:5px">${markSVG(i,7,7)}</svg>`;
-  const head=L.map((x,i)=>sw(i)+(blind?`Amostra ${x.b.codigo?esc(x.b.codigo):String.fromCharCode(65+i)}`:`${esc(x.bean.nome)}<div class="small muted" style="font-weight:400">${dtBR(x.b.criadoEm)}</div>`));
+  const head=L.map((x,i)=>sw(i)+(blind||x.mk?`Amostra ${x.b.codigo?esc(x.b.codigo):String.fromCharCode(65+i)}`:`${esc(x.bean.nome)}<div class="small muted" style="font-weight:400">${dtBR(x.b.criadoEm)}</div>`));
   const sameBean=new Set(L.map(x=>x.b.beanId)).size===1;
-  let labs=L.map((x,i)=>blind?`Amostra ${x.b.codigo||String.fromCharCode(65+i)}`:(sameBean?(`${short(x.b.moedor)} ${x.b.clique||''}`.trim()||dtBR(x.b.criadoEm)):(x.bean.nome||'Café')));
-  if(!blind&&new Set(labs).size<labs.length) labs=labs.map((l,i)=>`${l} (${dtBR(L[i].b.criadoEm)})`);
+  let labs=L.map((x,i)=>blind||x.mk?`Amostra ${x.b.codigo||String.fromCharCode(65+i)}`:(sameBean?(`${short(x.b.moedor)} ${x.b.clique||''}`.trim()||dtBR(x.b.criadoEm)):(x.bean.nome||'Café')));
+  if(!blind&&!L.some(x=>x.mk)&&new Set(labs).size<labs.length) labs=labs.map((l,i)=>`${l} (${dtBR(L[i].b.criadoEm)})`);
   const radar=radarBox(L.map((x,i)=>({slot:i,label:labs[i],vals:x.e||{}})),{caption:'Perfil da última avaliação de cada preparo.'});
-  let body='';
+  let body='', secNow='';
   rows.forEach(r=>{
-    if(r.sec){ body+=`<tr class="sec"><th colspan="${L.length+1}">${r.sec}</th></tr>`; return; }
+    if(r.sec){ secNow=r.sec; body+=`<tr class="sec"><th colspan="${L.length+1}">${r.sec}</th></tr>`; return; }
     const vals=L.map(x=>String(r.f(x)??''));
     if(vals.every(v=>!v)) return;
-    const diff=new Set(vals).size>1;
-    body+=`<tr class="${diff?'diff':''}"><th>${r.label}</th>${vals.map(v=>`<td>${blind&&r.hide?'oculto':(v||'—')}</td>`).join('')}</tr>`;
+    const shown=L.map((x,i)=>(x.mk&&secNow!=='Última avaliação')||(blind&&r.hide)?'oculto':(vals[i]||'—'));
+    const diff=new Set(shown).size>1&&!shown.includes('oculto');
+    body+=`<tr class="${diff?'diff':''}"><th>${r.label}</th>${shown.map(v=>`<td>${v}</td>`).join('')}</tr>`;
   });
   const html=`<p class="muted small" style="margin-top:6px">Linhas destacadas mostram o que mudou entre os preparos.</p>
   <label class="check"><input type="checkbox" data-act="blind" ${blind?'checked':''}> Modo cego: esconder moedor, clique e orientação</label>
@@ -922,19 +1356,442 @@ function vMore(){
   const html=`<h3>Backup</h3>
   <p class="muted">${storageOK?'Os dados ficam salvos só neste aparelho, no navegador.':'<b>Este modo de abertura não está salvando os dados.</b> Exporte o backup antes de fechar, ou instale o app.'} ${lb?'Último backup em '+new Date(lb).toLocaleDateString('pt-BR')+'.':'Nenhum backup feito ainda.'}</p>
   <div class="btns"><button class="btn" data-act="exportJSON">Baixar backup</button>${canShareFiles()?'<button class="btn ghost" data-act="shareJSON">Enviar backup</button>':''}<button class="btn quiet" data-act="importJSON">Importar backup</button></div>
-  <p class="muted small">O backup é um arquivo .json com cafés, preparos e avaliações. Baixar salva em Downloads; enviar abre o compartilhamento do Android (Drive, WhatsApp, e-mail).</p>
+  <p class="muted small">O backup é um arquivo .json com cafés, preparos, avaliações, receitas, experimentos e a fila. Baixar salva em Downloads; enviar abre o compartilhamento do Android (Drive, WhatsApp, e-mail).</p>
   <h3>Planilhas</h3>
   <div class="btns"><button class="btn quiet" data-act="exportCSV" data-k="brews">Preparos em CSV</button><button class="btn quiet" data-act="exportCSV" data-k="pours">Despejos em CSV</button><button class="btn quiet" data-act="exportCSV" data-k="evals">Avaliações em CSV</button></div>
   <p class="muted small">Uma linha por preparo (com a última avaliação e a média das notas), uma por despejo (início, fim, vazão, espera e temperatura) e uma por avaliação. Separador vírgula, decimal com ponto.</p>
+  <hr>
+  <h3>Receitas</h3>
+  <p class="muted">${db.recipes.length?`${db.recipes.length} ${plural(db.recipes.length,'receita salva','receitas salvas')}.`:'Nenhuma receita salva.'} Com uma receita, o cronômetro avisa a hora de cada despejo e o preparo mostra o planejado e o real.</p>
+  <div class="btns"><a class="btn quiet" href="#/receitas">Gerenciar receitas</a></div>
+  <hr>
+  <h3>Avisos</h3>
+  <label class="check"><input type="checkbox" data-pf="som" ${db.prefs.som?'checked':''}> Som nos avisos de despejo e de prova</label>
+  <label class="check"><input type="checkbox" data-pf="lembretes" ${db.prefs.lembretes?'checked':''}> Lembrar de provar depois do fim da drenagem</label>
+  <div class="row3" style="margin-top:6px">${MOMENTOS.map((m,i)=>`<label class="field"><span class="lab">${m}</span><div class="unit"><input type="text" inputmode="numeric" data-pf="provas" data-i="${i}" value="${(db.prefs.provas||[])[i]??''}" placeholder="—"><span>min</span></div></label>`).join('')}</div>
+  <p class="hint">Em branco, o momento não é lembrado. O aviso abre a avaliação já no momento certo.</p>
+  <label class="check"><input type="checkbox" data-pf="telaProvas" ${db.prefs.telaProvas?'checked':''}> Manter a tela ligada até a última prova</label>
+  <p class="hint">Com a tela apagada, o Android pausa o app e o aviso atrasa. ${'Notification' in window?(Notification.permission==='granted'?'Os avisos também aparecem como notificação enquanto o app estiver em segundo plano.':Notification.permission==='denied'?'As notificações estão bloqueadas nas configurações do navegador.':''):''}</p>
+  ${notifAsk()}
+  <hr>
+  <h3>Janela de descanso por torra</h3>
+  <p class="muted small">Em dias padronizados (14 dias no freezer contam como 1). Cada café pode ter a própria janela no cadastro.</p>
+  ${TORRAS.map(t=>{ const w=janelas()[t]; return `<div class="jrow"><span>${t}</span><div class="unit"><input type="text" inputmode="decimal" data-pf="jan" data-t="${t}" data-k="0" value="${w[0]}" aria-label="${t}: início da janela"><span>d</span></div><span class="muted">a</span><div class="unit"><input type="text" inputmode="decimal" data-pf="jan" data-t="${t}" data-k="1" value="${w[1]}" aria-label="${t}: fim da janela"><span>d</span></div></div>`; }).join('')}
+  <div class="btns"><button class="btn quiet" data-act="resetJan">Voltar aos valores padrão</button></div>
   <hr>
   ${listEd('moedores','Moedores')}${listEd('metodos','Métodos')}${listEd('filtros','Filtros')}${listEd('aguas','Águas')}${listEd('sessoes','Sessões de teste')}
   <hr>
   <h3>Aparência</h3>
   ${segHTML('theme',[['auto','Automático'],['light','Claro'],['dark','Escuro']],db.prefs.theme)}
   <hr>
-  <p class="muted small">${db.beans.length} cafés, ${db.brews.length} preparos, ${db.evals.length} avaliações.</p>
+  <p class="muted small">${db.beans.length} cafés, ${db.brews.length} preparos, ${db.evals.length} avaliações, ${db.recipes.length} receitas, ${db.exps.length} experimentos.</p>
   <div class="btns"><button class="btn danger" data-act="wipe">Apagar todos os dados</button></div>`;
   return {title:'Mais',tab:'mais',html:`<div data-scope="P">${html}</div>`};
+}
+/* ================= experimentos às cegas ================= */
+const FATORES=[['beanId','Café'],['moedor','Moedor'],['clique','Clique'],['orientacao','Orientação'],['metodo','Método'],['filtro','Filtro'],['recipeId','Receita'],['temp','Temperatura'],['agitacao','Agitação'],['livre','Outro fator']];
+const FLAB=Object.fromEntries(FATORES);
+const FPL={beanId:'cafés',moedor:'moedores',clique:'cliques',orientacao:'orientações',metodo:'métodos',filtro:'filtros',recipeId:'receitas',temp:'temperaturas',agitacao:'agitações',livre:'opções'};
+const expById=id=>id?db.exps.find(x=>x.id===id)||null:null;
+const expOf=b=>b&&b.expId?expById(b.expId):null;
+let peek=new Set(), showPrep=false, XD=null;
+function isMasked(b){ const x=expOf(b); return !!(x&&x.status!=='revelado'&&!peek.has(b.id)); }
+function expCell(xid,cid){ const exp=expById(xid); if(!exp) return null; const cell=(exp.cells||[]).find(c=>c.id===cid); return cell?{exp,cell}:null; }
+function levelLabel(f,v){ if(f.tipo==='beanId'){ const b=beanById(v); return b?b.nome:'café removido'; } if(f.tipo==='recipeId'){ const r=recipeById(v); return r?r.nome:'receita removida'; } if(f.tipo==='temp') return fmt(num(v))+' °C'; if(f.tipo==='clique') return 'clique '+v; return String(v); }
+function cellLabel(exp,cell){ return exp.fatores.map((f,i)=>levelLabel(f,cell.niveis[i])).join(' + ')+(exp.reps>1?` (repetição ${cell.rep})`:''); }
+function rnd(n){ try{ const a=new Uint32Array(1); crypto.getRandomValues(a); return a[0]%n; }catch(e){ return Math.floor(Math.random()*n); } }
+function shuffle(a){ a=[...a]; for(let i=a.length-1;i>0;i--){ const j=rnd(i+1); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function factorOptions(tipo){
+  const uniq=a=>[...new Set(a.filter(Boolean))];
+  if(tipo==='beanId') return db.beans.filter(b=>b.status!=='Acabou').map(b=>[b.id,b.nome]);
+  if(tipo==='moedor') return uniq(suggest('moedores','moedor')).map(v=>[v,v]);
+  if(tipo==='metodo') return uniq(suggest('metodos','metodo')).map(v=>[v,v]);
+  if(tipo==='filtro') return uniq(suggest('filtros','filtro')).map(v=>[v,v]);
+  if(tipo==='recipeId') return db.recipes.map(r=>[r.id,r.nome]);
+  if(tipo==='orientacao') return ORIENT.map(v=>[v,v]);
+  if(tipo==='agitacao') return AGIT.map(v=>[v,v]);
+  return null;
+}
+function xLevels(f){ return factorOptions(f.tipo)?(f.niveis||[]):String(f.txt||'').split(/[,;]+/).map(v=>v.trim()).filter(Boolean); }
+function blankExp(){ return {nome:'Teste '+new Date().toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'}),fatores:[{tipo:'moedor',nome:'Moedor',niveis:[],txt:''}],reps:1,momentos:[...MOMENTOS],recipeBase:''}; }
+function vExpForm(){
+  if(!XD) XD=blankExp();
+  const lv=XD.fatores.map(xLevels), N=lv.reduce((p,l)=>p*Math.max(l.length,0),1)*XD.reps;
+  const desc=XD.fatores.map((f,i)=>`${lv[i].length} ${f.tipo==='livre'?`opções de ${(f.nome||'outro fator').toLowerCase()}`:lv[i].length===1?FLAB[f.tipo].toLowerCase():FPL[f.tipo]}`).join(' × ');
+  const problems=[]; XD.fatores.forEach((f,i)=>{ if(lv[i].length<2) problems.push(`escolha ao menos 2 opções em ${f.tipo==='livre'?(f.nome||'outro fator'):FLAB[f.tipo]}`); });
+  if(!XD.momentos.length) problems.push('marque ao menos um momento de prova'); if(N>16) problems.push('use no máximo 16 amostras');
+  const html=`<div data-scope="X" style="margin-top:8px">
+  <label class="field"><span class="lab">Nome</span><input type="text" data-xf="nome" value="${esc(XD.nome)}"></label>
+  <p class="muted small">Escolha o que muda entre as amostras. O app combina tudo, sorteia um código de 3 dígitos para cada amostra e uma ordem de prova diferente em cada rodada.</p>
+  ${XD.fatores.map((f,i)=>{ const opts=factorOptions(f.tipo);
+    return `<div class="xf"><div class="xf-h"><label class="field" style="margin:0;flex:1"><span class="lab">Fator ${i+1}</span><select data-xi="${i}" data-xk="tipo">${FATORES.map(([k,l])=>`<option value="${k}" ${k===f.tipo?'selected':''}>${l}</option>`).join('')}</select></label>${XD.fatores.length>1?`<button type="button" class="x" data-act="xRmF" data-i="${i}" aria-label="Remover fator ${i+1}">×</button>`:''}</div>
+    ${f.tipo==='livre'?`<label class="field"><span class="lab">Nome do fator</span><input type="text" data-xi="${i}" data-xk="nome" value="${esc(f.nome||'')}" placeholder="ex.: água"></label>`:''}
+    ${opts?(opts.length?`<div class="seg">${opts.map(([v,l])=>`<button type="button" data-act="xLvl" data-i="${i}" data-v="${esc(v)}" aria-pressed="${(f.niveis||[]).includes(v)}">${esc(l)}</button>`).join('')}</div>`:`<p class="muted small">Nada cadastrado para este fator ainda.</p>`)
+      :`<label class="field"><span class="lab">Opções <em>separadas por vírgula</em></span><input type="text" data-xi="${i}" data-xk="txt" value="${esc(f.txt||'')}" placeholder="${f.tipo==='temp'?'90, 94':f.tipo==='clique'?'4.0, 4.4':'A, B'}"></label>`}
+    </div>`; }).join('')}
+  ${XD.fatores.length<3?`<div class="btns"><button type="button" class="btn quiet" data-act="xAddF">Adicionar fator</button></div>`:''}
+  <label class="field"><span class="lab">Receita para todas as amostras <em>opcional</em></span><select data-xf="recipeBase"><option value="">A do último preparo</option>${db.recipes.map(r=>`<option value="${r.id}" ${r.id===XD.recipeBase?'selected':''}>${esc(r.nome)}</option>`).join('')}</select></label>
+  <div class="field"><span class="lab">Repetições de cada combinação</span>${segHTML('reps',[1,2,3],XD.reps)}</div>
+  <p class="hint">Com 2 ou mais, o app estima a variação entre xícaras iguais e diz com mais segurança se a diferença é real.</p>
+  <div class="field"><span class="lab">Rodadas de prova</span><div class="seg">${MOMENTOS.map((m,i)=>`<button type="button" data-act="xMom" data-v="${m}" aria-pressed="${XD.momentos.includes(m)}">${m}${provasCfg()[i]?` (${provasCfg()[i].min} min)`:''}</button>`).join('')}</div></div>
+  <p class="xsum">${N?`<b>${N} ${plural(N,'amostra')}</b>: ${esc(desc)}${XD.reps>1?` × ${XD.reps} repetições`:''}, ${XD.momentos.length*N} ${plural(XD.momentos.length*N,'avaliação','avaliações')}.`:'Escolha as opções de cada fator.'}</p>
+  ${problems.length?`<p class="muted small">Falta: ${problems.join('; ')}.</p>`:''}
+  <div class="btns"><button class="btn block" data-act="xCreate" ${problems.length?'disabled':''}>Criar e sortear códigos</button></div></div>`;
+  return {title:'Novo experimento',back:'#/analise',tab:'analise',html};
+}
+function expInput(el){
+  if(!XD) return;
+  if(el.dataset.xf){ XD[el.dataset.xf]=el.value; return; }
+  const i=+el.dataset.xi, k=el.dataset.xk, f=XD.fatores[i]; if(!f) return;
+  if(k==='tipo'){ XD.fatores[i]={tipo:el.value,nome:FLAB[el.value],niveis:[],txt:''}; const y=scrollY; render(); scrollTo(0,y); return; }
+  f[k]=el.value; if(k==='txt'){ const y=scrollY; clearTimeout(expInput._t); expInput._t=setTimeout(()=>{ const a=document.activeElement, sel=a&&a.dataset&&a.dataset.xk==='txt'?[a.dataset.xi,a.selectionStart]:null; render(); scrollTo(0,y); if(sel){ const n=$(`[data-xi="${sel[0]}"][data-xk="txt"]`); if(n){ n.focus(); n.setSelectionRange(sel[1],sel[1]); } } },700); }
+}
+function expSeg(el,seg,f){ if(f==='reps'){ XD.reps=Number(el.dataset.v); const y=scrollY; render(); scrollTo(0,y); } }
+function createExp(){
+  const lv=XD.fatores.map(xLevels); if(lv.some(l=>l.length<2)||!XD.momentos.length) return;
+  let combos=[[]]; lv.forEach(l=>{ combos=combos.flatMap(c=>l.map(v=>[...c,v])); });
+  const cells=[]; for(let r=1;r<=XD.reps;r++) combos.forEach(c=>cells.push({id:uid(),niveis:c,rep:r,brewId:null}));
+  const codes=new Set(); cells.forEach(c=>{ let k; do{ k=String(100+rnd(900)); }while(codes.has(k)); codes.add(k); c.codigo=k; });
+  const momentos=MOMENTOS.filter(m=>XD.momentos.includes(m)), ordens={}; momentos.forEach(m=>ordens[m]=shuffle(cells.map(c=>c.id)));
+  const exp={id:uid(),criadoEm:Date.now(),nome:XD.nome.trim()||'Experimento',fatores:XD.fatores.map(f=>({tipo:f.tipo,nome:f.tipo==='livre'?(f.nome||'Outro fator'):FLAB[f.tipo]})),reps:XD.reps,momentos,recipeBase:XD.recipeBase||'',cells,ordens,status:'aberto'};
+  db.exps.push(exp); if(!db.lists.sessoes.includes(exp.nome)) db.lists.sessoes.push(exp.nome); save(); XD=null; showPrep=false; location.replace('#/experimento/'+exp.id);
+}
+function cellEval(cell,m){ if(!cell.brewId) return null; const ev=evalsOf(cell.brewId).filter(e=>e.momento===m); return ev[ev.length-1]||null; }
+function expProgress(exp){
+  const prep=exp.cells.filter(c=>c.brewId&&brewById(c.brewId)).length, tot=exp.cells.length*exp.momentos.length;
+  const done=exp.cells.reduce((s,c)=>s+exp.momentos.filter(m=>cellEval(c,m)).length,0);
+  const round=exp.momentos.find(m=>exp.cells.some(c=>!cellEval(c,m)));
+  return {prep,tot,done,round,complete:prep===exp.cells.length&&done===tot};
+}
+function draftForCell(exp,cell){
+  return d=>{
+    const rc=recipeById(exp.recipeBase); if(rc) applyRecipe(d,rc);
+    exp.fatores.forEach((f,i)=>{ const v=cell.niveis[i]; if(f.tipo==='livre') return;
+      if(f.tipo==='recipeId'){ const r=recipeById(v); if(r) applyRecipe(d,r); return; }
+      if(f.tipo==='beanId'){ d.beanId=v; const ae=autoEstado(beanById(v)); if(ae) d.estadoGrao=ae; return; }
+      if(f.tipo==='moedor'){ d.moedor=v; const prev=[...db.brews].sort((a,b)=>b.criadoEm-a.criadoEm).find(b=>b.moedor===v); if(prev&&!exp.fatores.some(g=>g.tipo==='clique')){ d.clique=prev.clique||''; d.orientacao=prev.orientacao||d.orientacao; } return; }
+      d[f.tipo]=String(v); });
+    d.sessao=exp.nome; d.codigo=cell.codigo; d.expId=exp.id; d.cellId=cell.id; d.notas=exp.fatores.filter(f=>f.tipo==='livre').map((f,i)=>`${f.nome}: ${cell.niveis[exp.fatores.indexOf(f)]}`).join('; ');
+  };
+}
+function vExpList(){
+  let html=analiseNav('exp')+`<p class="muted">Testes às cegas: o app combina os fatores, sorteia códigos e a ordem de prova, e só mostra quem é quem depois de todas as notas.</p>`;
+  if(!db.exps.length) html+=`<div class="empty" style="padding-top:8px"><h2>Nenhum experimento</h2><p class="muted">Por exemplo: moedor (K4 e ZP6) × café (dois cafés), com provas quente, morno e frio.</p></div>`;
+  html+=[...db.exps].sort((a,b)=>b.criadoEm-a.criadoEm).map(x=>{ const pg=expProgress(x), n=x.cells.length;
+    const st=x.status==='revelado'?`Revelado em ${new Date(x.reveladoEm||x.criadoEm).toLocaleDateString('pt-BR')}`:pg.prep<n?`Preparando: ${pg.prep} de ${n}`:`Provando: ${pg.done} de ${pg.tot} notas`;
+    return `<a class="bean" href="#/experimento/${x.id}"><div class="bn">${esc(x.nome)}<span>${st}</span></div><div class="bm">${x.fatores.map(f=>esc(f.nome)).join(' × ')}, ${n} ${plural(n,'amostra')}, rodadas ${x.momentos.map(m=>m.toLowerCase()).join(', ')}</div>${x.status==='revelado'?`<div class="bm small">${esc(expHeadline(x))}</div>`:''}</a>`; }).join('');
+  html+=`<div class="btns" style="margin-top:16px"><a class="btn" href="#/experimento/novo">Novo experimento</a></div>`;
+  return {title:'Análise',tab:'analise',action:{label:'Novo',act:'go',href:'#/experimento/novo'},html};
+}
+function vExp(id){
+  const x=expById(id); if(!x) return vNotFound();
+  let pg=expProgress(x);
+  if(pg.complete&&x.status!=='revelado'){ x.status='revelado'; x.reveladoEm=Date.now(); dropReminders(rmPred('x:'+x.id)); save(); setTimeout(()=>toast('Todas as notas dadas: identidades reveladas'),50); }
+  if(x.status==='revelado') return vExpResults(x);
+  const byId=Object.fromEntries(x.cells.map(c=>[c.id,c])), r=pg.round, ri=x.momentos.indexOf(r);
+  const cfg=provasCfg().find(c=>c.momento===r);
+  let html=`<p class="muted" style="margin-top:6px">${x.fatores.map(f=>esc(f.nome)).join(' × ')}, ${x.cells.length} ${plural(x.cells.length,'amostra')}. ${pg.prep} de ${x.cells.length} ${plural(x.cells.length,'preparada','preparadas')}, ${pg.done} de ${pg.tot} notas.</p>
+  <div data-rmbox="x:${x.id}">${provasBox('x:'+x.id)}</div>
+  <h3>1. Preparar</h3>
+  <p class="muted small">Quem vai provar não deve ver esta parte. Prepare cada amostra e marque o código no copo, de preferência embaixo dele.</p>`;
+  if(!showPrep) html+=`<div class="btns"><button class="btn quiet" data-act="xPrep">Mostrar o que preparar</button></div>`;
+  else html+=`<ul class="xcells">${x.cells.map(c=>{ const b=c.brewId&&brewById(c.brewId);
+      return `<li><span class="code">${esc(c.codigo)}</span><span class="xl">${esc(cellLabel(x,c))}${b?`<small>Preparada às ${hm(b.criadoEm)}</small>`:''}</span>${b?`<span class="ok" aria-label="Preparada">✓</span>`:`<button class="btn quiet sm" data-act="xBrew" data-x="${x.id}" data-c="${c.id}">Preparar</button>`}</li>`; }).join('')}</ul>
+    <div class="btns"><button class="btn quiet" data-act="xPrep">Esconder</button></div>
+    <details class="gloss"><summary>Preparando e provando sozinho?</summary><p>Prepare as amostras e marque o código embaixo de cada copo sem decorar. Embaralhe os copos de olhos fechados ou peça para alguém trocar de lugar. Prove pela posição na mesa, anote as notas num papel e só no fim vire os copos para lançar cada nota no código certo.</p></details>`;
+  html+=`<h3>2. Provar</h3>`;
+  if(pg.prep<x.cells.length) html+=`<p class="muted small">As rodadas ficam completas quando todas as amostras estiverem preparadas. Dá para começar a provar as que já estão prontas.</p>`;
+  if(r){
+    html+=`<p><b>Rodada ${esc(r.toLowerCase())}</b>${cfg?`, por volta de ${cfg.min} min depois do fim da drenagem`:''}. Prove nesta ordem:</p>
+    <ol class="xorder">${x.ordens[r].map(cid=>{ const c=byId[cid], ev=cellEval(c,r);
+      return `<li>${c.brewId?`<a class="xo${ev?' done':''}" href="#/avaliar/${c.brewId}?momento=${encodeURIComponent(r)}&volta=experimento/${x.id}"><span class="code">${esc(c.codigo)}</span><span>${ev?'Avaliada':'Avaliar'}</span></a>`:`<span class="xo off"><span class="code">${esc(c.codigo)}</span><span>Ainda não preparada</span></span>`}</li>`; }).join('')}</ol>
+    ${x.momentos.slice(ri+1).length?`<p class="muted small">Depois: ${x.momentos.slice(ri+1).map(m=>m.toLowerCase()).join(', ')}, cada rodada com uma ordem nova.</p>`:''}
+    ${pg.prep===x.cells.length&&!pendingRM(rmPred('x:'+x.id)).length&&ri===0&&!x.cells.some(c=>cellEval(c,r))?`<div class="btns"><button class="btn quiet" data-act="xRemind" data-x="${x.id}">Avisar as rodadas a partir de agora</button></div>`:''}
+    ${notifAsk()}`;
+  }
+  html+=`<h3>3. Resultado</h3><p class="muted small">Aparece sozinho quando todas as notas forem dadas.</p>
+  <div class="btns"><button class="btn danger" data-act="xReveal" data-x="${x.id}">Revelar agora</button></div>
+  <div class="btns"><button class="btn danger" data-act="xDel" data-x="${x.id}">Excluir experimento</button></div>`;
+  return {title:x.nome,back:'#/analise',tab:'analise',html};
+}
+/* ----- resultado ----- */
+function expData(x){
+  return x.cells.map(c=>{ const sc={}, ev={}; x.momentos.forEach(m=>{ const e=cellEval(c,m); if(e){ ev[m]=e; if(e.nota!=null) sc[m]=e.nota; } });
+    const v=Object.values(sc); return {c,sc,ev,mean:v.length?v.reduce((a,b)=>a+b,0)/v.length:null}; });
+}
+const mean=a=>a.length?a.reduce((s,v)=>s+v,0)/a.length:null;
+function pooledSD(x,data){
+  if(x.reps<2) return null; let ss=0, df=0;
+  const groups={}; data.forEach(d=>x.momentos.forEach(m=>{ if(d.sc[m]==null) return; const k=d.c.niveis.join('|')+'#'+m; (groups[k]=groups[k]||[]).push(d.sc[m]); }));
+  Object.values(groups).forEach(g=>{ if(g.length<2) return; const mu=mean(g); g.forEach(v=>ss+=(v-mu)**2); df+=g.length-1; });
+  return df?Math.sqrt(ss/df):null;
+}
+function factorEffect(x,data,fi){
+  const f=x.fatores[fi], levels=[...new Set(x.cells.map(c=>c.niveis[fi]))];
+  const L=levels.map(v=>{ const sc=data.filter(d=>d.c.niveis[fi]===v).flatMap(d=>Object.values(d.sc)); return {v,lab:levelLabel(f,v),mean:mean(sc),n:sc.length}; }).filter(l=>l.mean!=null).sort((a,b)=>b.mean-a.mean);
+  if(L.length<2) return null;
+  const [A,B]=L, diff=A.mean-B.mean;
+  const strata={}; data.forEach(d=>x.momentos.forEach(m=>{ if(d.sc[m]==null) return; const k=d.c.niveis.filter((_,i)=>i!==fi).join('|')+'#'+d.c.rep+'#'+m; (strata[k]=strata[k]||{})[d.c.niveis[fi]]=d.sc[m]; }));
+  let win=0,lose=0,tie=0; Object.values(strata).forEach(st=>{ if(st[A.v]==null||st[B.v]==null) return; const d=st[A.v]-st[B.v]; if(Math.abs(d)<0.25) tie++; else if(d>0) win++; else lose++; });
+  const sd=pooledSD(x,data), se=sd!=null?sd*Math.sqrt(1/A.n+1/B.n):null, cmp=win+lose+tie;
+  let verdict, kind;
+  if(se!=null&&se>0){ kind=Math.abs(diff)>=2*se?'dif':'emp'; verdict=kind==='dif'?`${A.lab} à frente: ${fmt(diff,1)} ponto${Math.abs(diff)>=2?'s':''} de diferença, acima da variação entre xícaras iguais (±${fmt(2*se,1)})`:`Empate provável: ${fmt(diff,1)} ponto de diferença, dentro da variação entre xícaras iguais (±${fmt(2*se,1)})`; }
+  else if(Math.abs(diff)<0.05){ kind='emp'; verdict=`Empate: ${L.length>2?'as duas melhores opções tiveram':'as opções tiveram'} a mesma média`; }
+  else if(Math.abs(diff)<1){ kind='emp'; verdict=`Empate provável: ${A.lab} teve média só ${fmt(diff,1)} ponto maior, dentro da variação comum entre xícaras`; }
+  else if(lose===0){ kind='dif'; verdict=`${A.lab} à frente: média ${fmt(diff,1)} pontos maior e melhor ou igual em ${win+tie} de ${cmp} ${plural(cmp,'comparação','comparações')}`; }
+  else { kind='mix'; verdict=`Resultado misto: ${A.lab} tem média ${fmt(diff,1)} pontos maior, mas perdeu em ${lose} de ${cmp} ${plural(cmp,'comparação','comparações')}`; }
+  return {f,L,diff,win,lose,tie,cmp,sd,se,verdict,kind};
+}
+function expHeadline(x){ const data=expData(x), e=factorEffect(x,data,0); return e?e.verdict+'.':'Sem notas suficientes.'; }
+function vExpResults(x){
+  const data=expData(x), effects=x.fatores.map((f,i)=>factorEffect(x,data,i)).filter(Boolean);
+  let html=`<p class="muted" style="margin-top:6px">Revelado em ${dtBR(x.reveladoEm||Date.now())}. ${x.fatores.map(f=>esc(f.nome)).join(' × ')}, ${x.cells.length} ${plural(x.cells.length,'amostra')}.</p>`;
+  effects.forEach(e=>{ html+=`<div class="verdict ${e.kind}"><span class="lab">${esc(e.f.nome)}</span><p>${esc(e.verdict)}.</p><div class="lvls">${e.L.map(l=>`<span><b>${fmt(l.mean,2)}</b> ${esc(l.lab)}</span>`).join('')}</div></div>`; });
+  if(!x.reps||x.reps<2) html+=`<p class="muted small">Com uma xícara por combinação, o app considera empate diferenças abaixo de 1 ponto. Repetir o teste (ou criar com 2 repetições) dá uma estimativa melhor do ruído.</p>`;
+  if(x.fatores.length===2){
+    const [f0,f1]=x.fatores, l0=[...new Set(x.cells.map(c=>c.niveis[0]))], l1=[...new Set(x.cells.map(c=>c.niveis[1]))];
+    const cm=(a,b)=>mean(data.filter(d=>d.c.niveis[0]===a&&d.c.niveis[1]===b&&d.mean!=null).map(d=>d.mean));
+    html+=`<h3>Média por combinação</h3><p class="muted small">Linhas: ${esc(f0.nome.toLowerCase())}. Colunas: ${esc(f1.nome.toLowerCase())}.</p><div class="cwrap"><table class="ctable"><thead><tr><th></th>${l1.map(b=>`<td>${esc(levelLabel(f1,b))}</td>`).join('')}</tr></thead><tbody>${l0.map(a=>`<tr><th>${esc(levelLabel(f0,a))}</th>${l1.map(b=>{ const v=cm(a,b); return `<td>${v!=null?fmt(v,2):'—'}</td>`; }).join('')}</tr>`).join('')}</tbody></table></div>`;
+  }
+  html+=`<h3>Amostras</h3><div class="cwrap"><table class="ctable"><thead><tr><th>Código</th><td>Amostra</td>${x.momentos.map(m=>`<td>${m}</td>`).join('')}<td>Média</td></tr></thead><tbody>
+  ${[...data].sort((a,b)=>(b.mean??-1)-(a.mean??-1)).map(d=>`<tr data-act="go" data-href="#/preparo/${d.c.brewId||''}" style="cursor:pointer"><th>${esc(d.c.codigo)}</th><td>${esc(cellLabel(x,d.c))}</td>${x.momentos.map(m=>`<td>${d.sc[m]!=null?fmt(d.sc[m]):'—'}</td>`).join('')}<td><b>${d.mean!=null?fmt(d.mean,2):'—'}</b></td></tr>`).join('')}</tbody></table></div>`;
+  const f0=x.fatores[0], lv0=[...new Set(x.cells.map(c=>c.niveis[0]))];
+  if(lv0.length<=3){
+    const series=lv0.map((v,i)=>{ const evs=data.filter(d=>d.c.niveis[0]===v).flatMap(d=>Object.values(d.ev)); const vals={}; ATTR.forEach(([k])=>{ const a=evs.map(e=>e[k]).filter(n=>n!=null); if(a.length) vals[k]=Math.round(mean(a)*10)/10; }); return {slot:i,label:levelLabel(f0,v),vals}; });
+    const rb=radarBox(series,{caption:`Média dos atributos por ${f0.nome.toLowerCase()}, somando todas as rodadas.`}); if(rb) html+=`<h3>Perfil por ${esc(f0.nome.toLowerCase())}</h3>${rb}`;
+  }
+  html+=`<div class="btns" style="margin-top:18px"><button class="btn danger" data-act="xDel" data-x="${x.id}">Excluir experimento</button></div><p class="muted small">Excluir o experimento mantém os preparos e as avaliações.</p>`;
+  return {title:x.nome,back:'#/analise',tab:'analise',html};
+}
+function analiseNav(cur){ return `<div class="chips" role="tablist" aria-label="Seções de análise" style="margin-top:4px">${[['exp','Experimentos','#/analise'],['graf','Gráficos','#/graficos'],['notas','Notas sensoriais','#/notas']].map(([k,l,h])=>`<a class="chip" href="${h}" aria-pressed="${k===cur}" role="tab" aria-selected="${k===cur}">${l}</a>`).join('')}</div>`; }
+
+/* ================= gráficos ================= */
+let GF={cafe:'',moedor:'',nota:'media'};
+function niceTicks(a,b,n=5){ if(a===b){ a-=1; b+=1; } const span=b-a, step0=span/n, mag=10**Math.floor(Math.log10(step0)), err=step0/mag, step=(err>=7.5?10:err>=3.5?5:err>=1.5?2:1)*mag;
+  const lo=Math.floor(a/step)*step, hi=Math.ceil(b/step)*step, t=[]; for(let v=lo;v<=hi+step/2;v+=step) t.push(Math.round(v*1e6)/1e6); return {lo,hi,t}; }
+function seriesOf(){ const all=[...new Set([...(db.lists.moedores||[]),...db.brews.map(b=>b.moedor).filter(Boolean)])]; const m=new Map(); all.forEach((v,i)=>m.set(v,i<3?i:3)); return m; }
+function brewScore(b,mode){ const evs=evalsOf(b.id).filter(e=>e.nota!=null); if(mode==='media'){ return evs.length?mean(evs.map(e=>e.nota)):null; } const e=evs.filter(x=>x.momento===mode); return e.length?e[e.length-1].nota:null; }
+function chartRows(){
+  return db.brews.filter(b=>!isMasked(b)&&(!GF.cafe||b.beanId===GF.cafe)&&(!GF.moedor||b.moedor===GF.moedor)).sort((a,b)=>a.criadoEm-b.criadoEm);
+}
+function markG(slot,x,y){ if(slot===3) return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.5" class="rd-m m4"/>`; return markSVG(slot,x,y); }
+function scatterSVG(P,o){
+  const W=360, H=228, ml=38, mr=12, mt=12, mb=40, pw=W-ml-mr, ph=H-mt-mb;
+  const xs=P.map(p=>p.x), ys=P.map(p=>p.y);
+  const X=niceTicks(o.xMin??Math.min(...xs),Math.max(...xs),5), Y=niceTicks(o.yMin??Math.min(...ys),o.yMax??Math.max(...ys),4);
+  const sx=v=>ml+pw*(v-X.lo)/(X.hi-X.lo||1), sy=v=>mt+ph-ph*(v-Y.lo)/(Y.hi-Y.lo||1);
+  let g='';
+  Y.t.forEach(v=>{ const y=sy(v).toFixed(1); g+=`<line x1="${ml}" x2="${W-mr}" y1="${y}" y2="${y}" class="cg"/><text x="${ml-6}" y="${(+y+4).toFixed(1)}" text-anchor="end" class="ct">${(o.yFmt||fmt)(v)}</text>`; });
+  X.t.forEach(v=>{ const x=sx(v).toFixed(1); g+=`<text x="${x}" y="${H-mb+16}" text-anchor="middle" class="ct">${(o.xFmt||fmt)(v)}</text>`; });
+  g+=`<line x1="${ml}" x2="${W-mr}" y1="${mt+ph}" y2="${mt+ph}" class="ca"/>`;
+  g+=`<text x="${ml+pw/2}" y="${H-6}" text-anchor="middle" class="cat">${esc(o.xLab)}</text><text x="12" y="${mt+ph/2}" text-anchor="middle" class="cat" transform="rotate(-90 12 ${mt+ph/2})">${esc(o.yLab)}</text>`;
+  const seen=new Map(); let marks='', hits='';
+  P.forEach(p=>{ let x=sx(p.x), y=sy(p.y); const k=Math.round(x)+','+Math.round(y), n=seen.get(k)||0; seen.set(k,n+1); x+=n?((n%2?1:-1)*Math.ceil(n/2)*6):0;
+    marks+=markG(p.s,x,y); hits+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="12" class="hit" tabindex="0" data-tip="${esc(p.tip)}"/>`; });
+  return `<svg viewBox="0 0 ${W} ${H}" class="chart" role="img" aria-label="${esc(o.aria)}">${g}${marks}${hits}</svg>`;
+}
+function legendHTML(slots,names){ if(slots.size<2) return ''; return `<div class="rleg">${[...slots].sort().map(sl=>`<span><svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true">${markG(sl,7,7)}</svg>${esc(names[sl])}</span>`).join('')}</div>`; }
+function chartBlock(title,desc,P,o,cols){
+  if(P.length<2) return `<section class="cbox"><h3>${title}</h3><p class="muted small">Poucos dados com os filtros atuais: são necessários 2 ou mais preparos com ${desc}.</p></section>`;
+  const SM=seriesOf(), names={}; P.forEach(p=>{ names[p.s]=p.s===3?'Outros moedores':p.m; }); const slots=new Set(P.map(p=>p.s));
+  return `<section class="cbox"><h3>${title}</h3>${legendHTML(slots,names)}${scatterSVG(P,o)}
+  <p class="rcap">${P.length} ${plural(P.length,'preparo')}. Toque num ponto para ver os detalhes.</p>
+  <details class="gloss"><summary>Ver em tabela</summary><div class="cwrap"><table class="ctable"><thead><tr>${cols.map(c=>`<td>${c[0]}</td>`).join('')}</tr></thead><tbody>${P.map(p=>`<tr data-act="go" data-href="#/preparo/${p.id}" style="cursor:pointer">${cols.map(c=>`<td>${c[1](p)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></details></section>`;
+}
+function vCharts(){
+  const vis=db.brews.filter(b=>!isMasked(b)), uniq=a=>[...new Set(a.filter(Boolean))];
+  const cafes=uniq(vis.map(b=>b.beanId)).map(id=>[id,(beanById(id)||(vis.find(b=>b.beanId===id)||{}).bean||{}).nome||'Café']).sort((a,b)=>a[1].localeCompare(b[1],'pt-BR'));
+  const moed=uniq(vis.map(b=>b.moedor));
+  const SM=seriesOf(), rows=chartRows(), modeLab=GF.nota==='media'?'Nota (média das provas)':'Nota '+GF.nota.toLowerCase();
+  const base=b=>{ const bean=beanOf(b); return {id:b.id,m:b.moedor||'sem moedor',s:SM.has(b.moedor)?SM.get(b.moedor):3,bean:bean.nome||'Café',d:dm(b.criadoEm)}; };
+  const tipBase=p=>`${p.bean}, ${p.d}, ${p.m}`;
+  const P1=rows.map(b=>{ const y=brewScore(b,GF.nota), ri=restInfo(beanOf(b),b.criadoEm); if(y==null||!ri) return null; const p=base(b); p.x=ri.pad; p.y=y; p.tip=`${tipBase(p)}: nota ${fmt(y,1)}, ${fmt(ri.pad,1)} dias padr.`; return p; }).filter(Boolean);
+  const byM={}; rows.forEach(b=>{ const y=brewScore(b,GF.nota), c=num(b.clique); if(y==null||c==null) return; const p=base(b); p.x=c; p.y=y; p.tip=`${tipBase(p)} ${b.clique}${b.orientacao==='Horizontal'?' (horiz.)':''}: nota ${fmt(y,1)}`; (byM[p.m]=byM[p.m]||[]).push(p); });
+  const P3=rows.map(b=>{ const st=pourStats(b); if(st.avgFlow==null||b.tempoTotal==null) return null; const p=base(b); p.x=b.tempoTotal; p.y=st.avgFlow; const sc=brewScore(b,GF.nota); p.tip=`${tipBase(p)}: ${fmtFlow(st.avgFlow)}, tempo total ${fmtT(b.tempoTotal)}${sc!=null?', nota '+fmt(sc,1):''}`; return p; }).filter(Boolean);
+  const yOpt={yMin:0,yMax:10,yFmt:v=>fmt(v,0)};
+  const lo=P=>Math.max(0,Math.floor(Math.min(...P.map(p=>p.y)))-1);
+  const sel=(k,label,items,first)=>`<label class="field"><span class="lab">${label}</span><select data-gf="${k}">${first?`<option value="">${first}</option>`:''}${items.map(([v,l])=>`<option value="${esc(v)}" ${GF[k]===v?'selected':''}>${esc(l)}</option>`).join('')}</select></label>`;
+  let html=analiseNav('graf')+`<div class="gfilters" data-scope="G">${sel('cafe','Café',cafes,'Todos')}${sel('moedor','Moedor',moed.map(v=>[v,v]),'Todos')}${sel('nota','Nota',[['media','Média'],...MOMENTOS.map(m=>[m,m])])}</div>
+  <p class="muted small">As cores e formas indicam o moedor e são as mesmas nos três gráficos. Amostras de experimentos ainda às cegas ficam de fora.</p>`;
+  html+=chartBlock('Nota × dias padronizados','avaliação e data de torra',P1,Object.assign({xLab:'Dias padronizados de descanso',yLab:modeLab,xMin:0,aria:'Dispersão da nota pelos dias padronizados'},yOpt,P1.length?{yMin:lo(P1)}:{}),
+    [['Data',p=>p.d],['Café',p=>esc(p.bean)],['Moedor',p=>esc(p.m)],['Dias padr.',p=>fmt(p.x,1)],['Nota',p=>fmt(p.y,1)]]);
+  const ms=Object.keys(byM).filter(m=>byM[m].length>=1);
+  html+=`<section class="cbox"><h3>Nota × clique</h3><p class="muted small">Um painel por moedor, porque cada um tem a própria escala de cliques.</p></section>`;
+  if(!ms.some(m=>byM[m].length>=2)) html+=`<p class="muted small" style="margin-top:-8px">Poucos dados: são necessários 2 ou mais preparos avaliados com o mesmo moedor e clique numérico.</p>`;
+  ms.filter(m=>byM[m].length>=2).forEach(m=>{ const P=byM[m];
+    html+=chartBlock(esc(m),'clique',P,Object.assign({xLab:'Clique',yLab:modeLab,aria:'Dispersão da nota pelo clique no '+m,xFmt:v=>fmt(v,2)},yOpt,{yMin:lo(P)}),
+      [['Data',p=>p.d],['Café',p=>esc(p.bean)],['Clique',p=>fmt(p.x,2)],['Nota',p=>fmt(p.y,1)]]).replace('<section class="cbox">','<section class="cbox sub">'); });
+  html+=chartBlock('Vazão média × tempo total','despejos com início e fim marcados',P3,{xLab:'Tempo total (m:ss)',yLab:'Vazão média (ml/s)',xFmt:v=>fmtT(v),yFmt:v=>fmt(v,1),yMin:0,aria:'Dispersão da vazão média pelo tempo total'},
+    [['Data',p=>p.d],['Café',p=>esc(p.bean)],['Moedor',p=>esc(p.m)],['Tempo',p=>fmtT(p.x)],['Vazão',p=>fmtFlow(p.y)]]);
+  return {title:'Análise',tab:'analise',html};
+}
+function chartInput(el){ if(el.dataset.gf){ GF[el.dataset.gf]=el.value; const y=scrollY; render(); scrollTo(0,y); } }
+function chartSeg(){}
+/* ----- notas sensoriais ----- */
+function vNotes(){
+  const vis=db.brews.filter(b=>!isMasked(b)), ids=[...new Set(vis.map(b=>b.beanId))];
+  const rows=ids.map(id=>({id,nome:(beanById(id)||(vis.find(b=>b.beanId===id)||{}).bean||{}).nome||'Café',tg:beanTagStats([id])})).filter(r=>r.tg.total).sort((a,b)=>b.tg.total-a.tg.total);
+  let html=analiseNav('notas');
+  if(!rows.length) return {title:'Análise',tab:'analise',html:html+`<div class="empty" style="padding-top:8px"><h2>Sem notas marcadas ainda</h2><p class="muted">Nas avaliações, marque as notas pela roda de sabores. Aqui elas viram uma contagem por café.</p></div>`};
+  const cats=[...RODA.map(r=>r[0]),'Outras'].filter(c=>rows.some(r=>r.tg.cats.get(c)));
+  html+=`<p class="muted small">Parcela das avaliações de cada café que cita ao menos uma nota da família. Toque numa célula para ver o número.</p>
+  <div class="cwrap"><table class="heat"><thead><tr><th></th>${cats.map(c=>`<th scope="col"><span>${esc(c)}</span></th>`).join('')}</tr></thead><tbody>
+  ${rows.map(r=>`<tr><th scope="row"><a href="#/cafe/${r.id}">${esc(r.nome)}</a><small>${r.tg.total} ${plural(r.tg.total,'avaliação','avaliações')}</small></th>${cats.map(c=>{ const k=r.tg.cats.get(c)||0, pct=k/r.tg.total; return `<td style="--p:${Math.round(pct*70)}%" tabindex="0" data-tip="${esc(`${r.nome}: ${c.toLowerCase()} em ${k} de ${r.tg.total}`)}">${k?Math.round(pct*100)+'%':''}</td>`; }).join('')}</tr>`).join('')}
+  </tbody></table></div>`;
+  const all=beanTagStats(ids);
+  html+=`<h3>Mais citadas no geral</h3>${tagBars(all,12)}`;
+  html+=rows.map(r=>`<details class="gloss"><summary>${esc(r.nome)}</summary>${tagBars(r.tg,8)}</details>`).join('');
+  return {title:'Análise',tab:'analise',html};
+}
+
+/* ================= fila de consumo ================= */
+function vQueue(){
+  const g=num(db.prefs.gDia)||30, qp=queuePlan(), inQ=new Set(db.queue.map(q=>q.beanId));
+  const cand=db.beans.filter(b=>!inQ.has(b.id)&&b.status!=='Acabou');
+  const gone=db.queue.filter(q=>{ const b=beanById(q.beanId); return !b||b.status==='Acabou'; }).length;
+  let html=`<div data-scope="Q">${noticesHTML()}
+  <p class="muted" style="margin-top:6px">A ordem em que você vai tomar os cafés. A previsão usa o que resta de cada pacote (peso menos os preparos registrados, ou o valor que você ajustar) e o consumo diário.</p>
+  <div class="field"><span class="lab">Consumo diário</span><div class="stepper" style="max-width:220px"><button type="button" data-act="qStep" data-d="-5" aria-label="Diminuir">−</button><div class="unit"><input type="text" inputmode="decimal" data-qf="gDia" value="${fmt(g)}"><span>g</span></div><button type="button" data-act="qStep" data-d="5" aria-label="Aumentar">+</button></div></div>`;
+  if(!qp.length) html+=`<div class="empty" style="padding-top:8px"><h2>Fila vazia</h2><p class="muted">Adicione os cafés na ordem em que pretende tomá-los.</p></div>`;
+  let lastG=-1;
+  html+=`<ol class="queue">${qp.map((x,k)=>{
+    const first=x.gi!==lastG; lastG=x.gi;
+    const today=dayStart(Date.now()), now=x.gi===0;
+    const thawTxt=x.frozen?(x.thaw<today?`<span class="qwarn">Ainda no freezer: deveria ter saído na noite de ${dm(x.thaw)}</span>`:x.thaw===today?`<span class="qwarn">Tirar do freezer hoje à noite</span>`:`Tirar do freezer na noite de ${dmw(x.thaw)}`):'';
+    return `<li class="qi${now?' now':''}${x.shared&&!first?' joined':''}">
+      <div class="qh"><a href="#/cafe/${x.b.id}" class="qt">${esc(x.b.nome)}</a><span class="qdate">${now?'agora':dmw(x.start)} a ${dm(x.last)}</span></div>
+      <div class="qd">${x.grams!=null?`${fmt(x.grams,0)} g restantes`:'sem peso cadastrado'}${x.shared&&x.q.junto?', dividido com o anterior':x.shared?', dividido com o próximo':''}, ${fmt(x.days,1)} ${plural(Math.round(x.days*10)/10,'dia')} <button type="button" class="linkbtn" data-act="qAdjust" data-id="${x.b.id}">ajustar</button></div>
+      ${x.rsStart?`<div class="qd">${x.gi===0?'Hoje':'Ao começar'}: ${fmt(x.rsStart.p,1)} dias padr. ${restChip(x.rsStart)}</div>`:''}
+      ${thawTxt?`<div class="qd">${thawTxt}${x.thaw<=today?` <button type="button" class="linkbtn" data-act="thawToday" data-id="${x.b.id}">Tirei do freezer</button>`:''}</div>`:''}
+      <div class="qc">${k>0?`<label class="check small"><input type="checkbox" data-qj="${x.qi}" ${x.q.junto?'checked':''}> Junto com o anterior</label>`:'<span></span>'}
+        <span class="qbtns"><button type="button" data-act="qMove" data-i="${x.qi}" data-d="-1" aria-label="Subir ${esc(x.b.nome)}" ${k===0?'disabled':''}>↑</button><button type="button" data-act="qMove" data-i="${x.qi}" data-d="1" aria-label="Descer ${esc(x.b.nome)}" ${k===qp.length-1?'disabled':''}>↓</button><button type="button" data-act="qRm" data-i="${x.qi}" aria-label="Tirar ${esc(x.b.nome)} da fila">×</button></span></div>
+    </li>`; }).join('')}</ol>`;
+  if(gone) html+=`<p class="muted small">${gone} ${plural(gone,'café')} da fila ${gone===1?'está':'estão'} como Acabou. <button type="button" class="linkbtn" data-act="qClean">Tirar da fila</button></p>`;
+  html+=cand.length?`<div class="addrow" style="margin-top:14px"><select id="qNew" aria-label="Café para adicionar"><option value="">Adicionar café à fila</option>${cand.map(b=>`<option value="${b.id}">${esc(b.nome)}${b.status==='Congelado'?' (congelado)':''}</option>`).join('')}</select><button class="btn quiet" data-act="qAdd">Adicionar</button></div>`:'';
+  if(qp.some(x=>x.frozen)) html+=`<h3>Lembrete fora do app</h3><p class="muted small">O app só consegue avisar quando está aberto. Para receber o aviso de descongelar no celular, baixe os lembretes como agenda (.ics) e abra com um app de agenda que importe esse formato.</p><div class="btns"><button class="btn quiet" data-act="qIcs">Baixar lembretes de descongelar (.ics)</button></div>`;
+  html+='</div>';
+  return {title:'Fila de consumo',back:'#/cafes',tab:'cafes',html};
+}
+function queueInput(el){ if(el.dataset.qf==='gDia'){ const v=num(el.value); if(v&&v>0){ db.prefs.gDia=v; save(true); } } }
+function queueChange(el){
+  if(el.dataset.qf==='gDia') return render();
+  if(el.dataset.qj!=null){ const q=db.queue[+el.dataset.qj]; if(q){ q.junto=el.checked; save(); render(); } }
+}
+function icsQueue(){
+  const pad2=n=>String(n).padStart(2,'0'), stamp=d=>`${d.getFullYear()}${pad2(d.getMonth()+1)}${pad2(d.getDate())}T${pad2(d.getHours())}${pad2(d.getMinutes())}00`;
+  const now=new Date(), ev=[];
+  queuePlan().filter(x=>x.frozen&&x.thaw!=null).forEach(x=>{ const d=new Date(Math.max(x.thaw,dayStart(Date.now()))); d.setHours(21,0,0,0); const e=new Date(d.getTime()+15*60000);
+    ev.push(['BEGIN:VEVENT',`UID:${x.b.id}-${d.getTime()}@caderno-preparos`,`DTSTAMP:${stamp(now)}`,`DTSTART:${stamp(d)}`,`DTEND:${stamp(e)}`,`SUMMARY:Tirar do freezer: ${x.b.nome.replace(/[,;]/g,' ')}`,`DESCRIPTION:Começa na fila em ${dm(x.start)}. Descongelar com o pacote fechado.`,'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Tirar o café do freezer','TRIGGER:PT0M','END:VALARM','END:VEVENT'].join('\r\n')); });
+  if(!ev.length){ toast('Nenhum café congelado na fila'); return; }
+  const text=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Caderno de Preparos//PT-BR','CALSCALE:GREGORIAN',...ev,'END:VCALENDAR'].join('\r\n');
+  deliver(`${APP}-descongelar-${localISODate()}.ics`,'text/calendar',text,canShareFiles()).then(ok=>ok&&toast('Lembretes gerados'));
+}
+function beanTagStats(ids){
+  const set=new Set(ids), counts=new Map(), cats=new Map(); let total=0;
+  db.brews.filter(b=>set.has(b.beanId)&&!isMasked(b)).forEach(b=>evalsOf(b.id).forEach(e=>{ const T=tagsOf(e); if(!T.length) return; total++;
+    T.forEach(t=>counts.set(t,(counts.get(t)||0)+1)); new Set(T.map(tagCategory)).forEach(c=>cats.set(c,(cats.get(c)||0)+1)); }));
+  return {total,counts,cats};
+}
+function tagBars(tg,n=10){
+  const top=[...tg.counts].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'pt-BR')).slice(0,n);
+  return `<div class="tbars">${top.map(([t,c])=>`<div class="tb"><span class="tb-l">${esc(t)}</span><span class="tb-b"><i style="width:${Math.max(4,c/tg.total*100).toFixed(1)}%"></i></span><span class="tb-n">${c}</span></div>`).join('')}</div>
+  <p class="muted small">Número de avaliações que citam cada nota. Famílias: ${[...tg.cats].sort((a,b)=>b[1]-a[1]).map(([c,k])=>`${esc(c.toLowerCase())} ${k}`).join(', ')}.</p>`;
+}
+
+/* ================= receitas ================= */
+let RC=null;
+function blankRecipe(){ return {nome:'',metodo:db.lists.metodos[0]||'',filtro:'',temp:'93',cafe:'15',aguaG:'250',agitacao:'Swirl',tempoAlvo:180,notas:'',
+  pours:[{t:0,te:10,g:50,temp:null},{t:45,te:65,g:150,temp:null},{t:90,te:110,g:250,temp:null}]}; }
+function vRecipes(){
+  let html=`<p class="muted" style="margin-top:6px">Modelos com pesos, temperaturas e horários-alvo. No preparo, o cronômetro avisa a hora de cada despejo e, no fim, compara o planejado com o real.</p>`;
+  if(!db.recipes.length) html+=`<div class="empty" style="padding-top:12px"><h2>Nenhuma receita salva</h2><p class="muted">Crie do zero ou abra um preparo que deu certo e toque em Salvar como receita.</p></div>`;
+  html+=db.recipes.map(r=>{ const n=db.brews.filter(b=>b.recipeId===r.id).length;
+    return `<a class="bean" href="#/receita/${r.id}"><div class="bn">${esc(r.nome)}<span>${n} ${plural(n,'preparo')}</span></div><div class="bm">${esc(recipeSummary(r))}</div><div class="bm small">${esc(recipePlanText(r))}</div></a>`; }).join('');
+  html+=`<div class="btns" style="margin-top:16px"><a class="btn" href="#/receita/nova">Nova receita</a></div>`;
+  return {title:'Receitas',back:'#/mais',tab:'mais',action:{label:'Nova',act:'go',href:'#/receita/nova'},html};
+}
+function rpourCalc(i){ const st=pourStats({pours:RC.pours,tempoTotal:RC.tempoAlvo,temp:RC.temp}), r=st.rows[i]; if(!r) return '';
+  const a=[]; if(r.water!=null&&r.water>0) a.push(r.dur?`${fmt(r.water,0)} g em ${fmtT(r.dur)} (${fmtFlow(r.flow)})`:`${fmt(r.water,0)} g`);
+  if(r.wait!=null) a.push(`espera de ${fmtT(r.wait)}`); if(r.drain!=null) a.push(`drenagem até ${fmtT(RC.tempoAlvo)}`); return a.join(', '); }
+function rpoursHTML(){
+  const base=num(RC.temp);
+  return `<div class="pours"><div class="pr head"><span>Nº</span><span>Início</span><span>Fim</span><span>Peso acum.</span><span>°C</span><span></span></div>
+  ${RC.pours.map((p,i)=>`<div class="pr"><span class="pn">${i+1}${i===0?'<small>bloom</small>':''}</span>
+    <input type="text" inputmode="numeric" data-ri="${i}" data-rk="t" value="${p.t!=null?fmtT(p.t):''}" placeholder="m:ss" aria-label="Início do despejo ${i+1}">
+    <input type="text" inputmode="numeric" data-ri="${i}" data-rk="te" value="${p.te!=null?fmtT(p.te):''}" placeholder="m:ss" aria-label="Fim do despejo ${i+1}">
+    <div class="unit"><input type="text" inputmode="decimal" data-ri="${i}" data-rk="g" value="${p.g!=null?fmt(p.g):''}" placeholder="—" aria-label="Peso acumulado no despejo ${i+1}"><span>g</span></div>
+    <input type="text" inputmode="decimal" data-ri="${i}" data-rk="temp" value="${p.temp!=null?fmt(p.temp):''}" placeholder="${base!=null?fmt(base):'—'}" aria-label="Temperatura do despejo ${i+1}">
+    <button type="button" class="x" data-act="rmRPour" data-i="${i}" aria-label="Remover despejo ${i+1}">×</button>
+    <div class="pc" id="rpc${i}">${rpourCalc(i)}</div></div>`).join('')}
+  <button type="button" class="add" data-act="addRPour">Adicionar despejo</button></div>`;
+}
+function vRecipeForm(id,q){
+  if(id){ const r=recipeById(id); if(!r) return vNotFound(); if(!RC||RC.id!==id) RC=clone(r); }
+  else if(!RC||RC.id) RC=blankRecipe();
+  const r=ratioOf(num(RC.cafe),num(RC.aguaG)), n=id?db.brews.filter(b=>b.recipeId===id).length:0;
+  const html=`<div data-scope="R" style="margin-top:8px">
+  <label class="field"><span class="lab">Nome</span><input type="text" data-f="nome" value="${esc(RC.nome)}" placeholder="ex.: V60 4 despejos"></label>
+  <div class="field"><span class="lab">Método</span>${segHTML('metodo',[...new Set([...suggest('metodos','metodo'),RC.metodo].filter(Boolean))],RC.metodo)}</div>
+  <label class="field"><span class="lab">Filtro <em>opcional</em></span><select data-f="filtro"><option value="">Manter o do preparo</option>${[...new Set([...suggest('filtros','filtro'),RC.filtro].filter(Boolean))].map(f=>`<option ${f===RC.filtro?'selected':''}>${esc(f)}</option>`).join('')}</select></label>
+  <div class="row3">
+    <label class="field"><span class="lab">Café</span><div class="unit"><input type="text" inputmode="decimal" data-f="cafe" value="${esc(RC.cafe)}"><span>g</span></div></label>
+    <label class="field"><span class="lab">Água</span><div class="unit"><input type="text" inputmode="decimal" data-f="aguaG" value="${esc(RC.aguaG)}"><span>g</span></div></label>
+    <label class="field"><span class="lab">Temperatura</span><div class="unit"><input type="text" inputmode="decimal" data-f="temp" value="${esc(RC.temp)}"><span>°C</span></div></label>
+  </div>
+  <p class="hint" id="rRatio">${r?'Proporção 1:'+fmt(r):''}</p>
+  <div class="field"><span class="lab">Agitação</span>${segHTML('agitacao',AGIT,RC.agitacao)}</div>
+  <h3>Despejos planejados</h3>
+  <p class="hint" style="margin-top:0">Horário de começar e de parar cada despejo e o peso na balança ao parar. Temperatura em branco usa a da receita.</p>
+  <div id="rpours">${rpoursHTML()}</div>
+  <div class="row2" style="margin-top:14px"><label class="field"><span class="lab">Tempo total alvo</span><input type="text" inputmode="numeric" data-f="tempoAlvo" value="${RC.tempoAlvo!=null?fmtT(RC.tempoAlvo):''}" placeholder="m:ss"></label></div>
+  <label class="field"><span class="lab">Notas</span><textarea data-f="notas" placeholder="quando usar, o que observar">${esc(RC.notas)}</textarea></label>
+  <div class="btns"><button class="btn block" data-act="saveRecipe">Salvar receita</button></div>
+  ${id?`<div class="btns"><button class="btn ghost" data-act="useRecipe" data-id="${id}">Preparar com esta receita</button></div>
+  <p class="muted small">${n} ${plural(n,'preparo')} com esta receita. Editar não altera o planejado dos preparos já salvos.</p>
+  <div class="btns"><button class="btn danger" data-act="delRecipe" data-id="${id}">Excluir receita</button></div>`:''}
+  </div>`;
+  return {title:id?'Editar receita':'Nova receita',back:q&&q.get('volta')?'#/'+q.get('volta'):'#/receitas',tab:'mais',action:{label:'Salvar',act:'saveRecipe'},html};
+}
+function recipeInput(el){
+  if(!RC) return;
+  if(el.dataset.ri!=null){ const i=+el.dataset.ri, k=el.dataset.rk; if(k!=='g'&&k!=='temp') return; RC.pours[i][k]=num(el.value);
+    RC.pours.forEach((p,j)=>{ const c=$('#rpc'+j); if(c) c.innerHTML=rpourCalc(j); }); return; }
+  const f=el.dataset.f; if(!f||f==='tempoAlvo') return;
+  RC[f]=el.value;
+  if(f==='cafe'||f==='aguaG'){ const r=ratioOf(num(RC.cafe),num(RC.aguaG)); $('#rRatio').textContent=r?'Proporção 1:'+fmt(r):''; }
+  if(f==='temp') $$('#rpours input[data-rk="temp"]').forEach(inp=>inp.placeholder=num(RC.temp)!=null?fmt(num(RC.temp)):'—');
+}
+function recipeChange(el){
+  if(!RC) return;
+  const isT=(el.dataset.ri!=null&&(el.dataset.rk==='t'||el.dataset.rk==='te'))||el.dataset.f==='tempoAlvo'; if(!isT) return;
+  const t=parseT(el.value); el.value=t!=null?fmtT(t):'';
+  if(el.dataset.f==='tempoAlvo') RC.tempoAlvo=t; else RC.pours[+el.dataset.ri][el.dataset.rk]=t;
+  RC.pours.forEach((p,j)=>{ const c=$('#rpc'+j); if(c) c.innerHTML=rpourCalc(j); });
+}
+function saveRecipe(){
+  if(!RC) return;
+  if(!String(RC.nome||'').trim()){ toast('Dê um nome à receita'); $('[data-scope="R"] [data-f="nome"]').focus(); return; }
+  const rec={nome:RC.nome.trim(),metodo:RC.metodo||'',filtro:RC.filtro||'',temp:RC.temp,cafe:RC.cafe,aguaG:RC.aguaG,agitacao:RC.agitacao||'',tempoAlvo:RC.tempoAlvo??null,notas:RC.notas||'',
+    pours:RC.pours.filter(p=>p.t!=null||p.te!=null||p.g!=null).map(p=>({t:p.t??null,te:p.te??null,g:p.g??null,temp:p.temp??null}))};
+  let id=RC.id;
+  if(id) Object.assign(recipeById(id),rec); else { id=uid(); db.recipes.push(Object.assign({id,criadoEm:Date.now()},rec)); }
+  save(); RC=null; toast('Receita salva'); location.replace('#/receitas');
+}
+function recipeFromBrew(b,nome){
+  const own=(b.pours||[]).map(p=>({t:p.t!=null?Math.round(p.t):null,te:p.te!=null?Math.round(p.te):null,g:p.g??null,temp:p.temp??null}));
+  const r={id:uid(),criadoEm:Date.now(),nome,metodo:b.metodo||'',filtro:b.filtro||'',temp:b.temp,cafe:b.cafe,aguaG:b.aguaG,agitacao:b.agitacao||'',tempoAlvo:b.tempoTotal??null,notas:'',pours:own};
+  db.recipes.push(r); return r;
+}
+function startDraftWith(fn){
+  const go=()=>{ DN=newDraft(); fn(DN); D=DN; saveDraft(); location.hash='#/novo'; };
+  if(hasProgress(DN)) sheet({title:'Substituir o rascunho atual?',body:'Há um preparo em andamento não salvo.',actions:[{label:'Substituir',fn:go},{label:'Cancelar',kind:'quiet'}]}); else go();
+}
+
+function prefInput(el){
+  const k=el.dataset.pf;
+  if(k==='som'||k==='lembretes'||k==='telaProvas'){ db.prefs[k]=el.checked; save(true); if(k==='telaProvas') syncAwake(); return; }
+  if(k==='provas'){ const a=[...(db.prefs.provas||[5,12,20])]; a[+el.dataset.i]=num(el.value); db.prefs.provas=a; save(true); return; }
+  if(k==='jan'){ const J=Object.assign({},db.prefs.janelas||{}), t=el.dataset.t, cur=[...(janelas()[t])], v=num(el.value); if(v==null) return; cur[+el.dataset.k]=v; if(cur[1]>cur[0]){ J[t]=cur; db.prefs.janelas=J; save(true); } }
 }
 function vNotFound(){ return {title:'Não encontrado',back:'#/preparos',html:`<p class="muted" style="margin-top:12px">Esse registro não existe mais.</p><div class="btns"><a class="btn quiet" href="#/preparos">Voltar aos preparos</a></div>`}; }
 
@@ -944,13 +1801,22 @@ const ROUTES=[
   [/^\/novo$/,()=>vBrewForm(null)],
   [/^\/editar\/(\w+)$/,m=>vBrewForm(m[1])],
   [/^\/preparo\/(\w+)$/,m=>vBrew(m[1])],
-  [/^\/avaliar\/(\w+)$/,m=>vEvalForm(m[1],null)],
+  [/^\/avaliar\/(\w+)$/,(m,q)=>vEvalForm(m[1],null,q)],
   [/^\/avaliacao\/(\w+)$/,m=>vEvalForm(null,m[1])],
   [/^\/cafes$/,()=>vBeans()],
   [/^\/cafe\/novo$/,(m,q)=>vBeanForm(null,q)],
   [/^\/cafe\/(\w+)\/editar$/,(m,q)=>vBeanForm(m[1],q)],
   [/^\/cafe\/(\w+)$/,m=>vBean(m[1])],
   [/^\/comparar\/([\w,]+)$/,m=>vCompare(m[1])],
+  [/^\/receitas$/,()=>vRecipes()],
+  [/^\/receita\/nova$/,(m,q)=>{ if(RC&&RC.id) RC=null; return vRecipeForm(null,q); }],
+  [/^\/receita\/(\w+)$/,(m,q)=>vRecipeForm(m[1],q)],
+  [/^\/fila$/,()=>vQueue()],
+  [/^\/analise$/,()=>vExpList()],
+  [/^\/experimento\/novo$/,()=>vExpForm()],
+  [/^\/experimento\/(\w+)$/,m=>vExp(m[1])],
+  [/^\/graficos$/,()=>vCharts()],
+  [/^\/notas$/,()=>vNotes()],
   [/^\/mais$/,()=>vMore()],
 ];
 let pendingAct=null;
@@ -962,6 +1828,8 @@ function render(){
   if(!v) v=vNotFound();
   if(!/^\/(novo|editar)/.test(path)) D=null;
   if(!/^\/(avaliar|avaliacao)/.test(path)) E=null;
+  if(!/^\/receita/.test(path)) RC=null;
+  if(!/^\/experimento\/\w+$/.test(path)||path==='/experimento/novo') showPrep=false;
   $('#title').textContent=v.title;
   const back=$('#backBtn'); back.hidden=!v.back; back.dataset.href=v.back||'';
   pendingAct=v.action||null;
@@ -980,7 +1848,19 @@ const ACT={
   go(el){ location.hash=el.dataset.href; },
   goMore(){ location.hash='#/mais'; },
   closeSheet(el,e){ if(e.target.closest('[data-stop]')) return 'pass'; closeSheet(); },
-  filter(el){ filterBean=el.dataset.id; render(); },
+  xPrep(){ showPrep=!showPrep; render(); },
+  xBrew(el){ const xc=expCell(el.dataset.x,el.dataset.c); if(!xc) return; startDraftWith(draftForCell(xc.exp,xc.cell)); },
+  xRemind(el){ const x=expById(el.dataset.x); if(!x) return; dropReminders(rmPred('x:'+x.id)); scheduleTasting(Date.now(),{expId:x.id}); syncAwake(); toast('Avisos das rodadas ativados'); render(); },
+  xReveal(el){ const x=expById(el.dataset.x); if(!x) return; sheet({title:'Revelar agora?',body:'As identidades aparecem mesmo sem todas as notas. As notas que faltarem ficam de fora do resultado.',actions:[{label:'Revelar',fn:()=>{ x.status='revelado'; x.reveladoEm=Date.now(); dropReminders(rmPred('x:'+x.id)); save(); render(); }},{label:'Cancelar',kind:'quiet'}]}); },
+  xDel(el){ const x=expById(el.dataset.x); if(!x) return; const i=db.exps.indexOf(x); db.exps.splice(i,1); dropReminders(rmPred('x:'+x.id)); save(); location.replace('#/analise');
+    undoable('Experimento excluído',()=>{ db.exps.splice(Math.min(i,db.exps.length),0,x); save(); render(); }); },
+  xLvl(el){ const f=XD.fatores[+el.dataset.i], v=el.dataset.v; f.niveis=f.niveis||[]; const k=f.niveis.indexOf(v); if(k>=0) f.niveis.splice(k,1); else f.niveis.push(v); const y=scrollY; render(); scrollTo(0,y); },
+  xMom(el){ const v=el.dataset.v, k=XD.momentos.indexOf(v); if(k>=0) XD.momentos.splice(k,1); else XD.momentos.push(v); const y=scrollY; render(); scrollTo(0,y); },
+  xAddF(){ const used=new Set(XD.fatores.map(f=>f.tipo)), t=(FATORES.find(([k])=>!used.has(k)&&k!=='livre')||['livre'])[0]; XD.fatores.push({tipo:t,nome:FLAB[t],niveis:[],txt:''}); const y=scrollY; render(); scrollTo(0,y); },
+  xRmF(el){ XD.fatores.splice(+el.dataset.i,1); const y=scrollY; render(); scrollTo(0,y); },
+  xCreate(){ createExp(); },
+  peek(el){ const id=el.dataset.id; sheet({title:'Ver os detalhes?',body:'Isso mostra café, moagem e receita desta amostra antes do fim do experimento.',actions:[{label:'Mostrar',fn:()=>{ peek.add(id); render(); }},{label:'Manter às cegas',kind:'quiet'}]}); },
+  clearLF(){ LF={q:'',cafe:'',moedor:'',metodo:'',sessao:''}; render(); },
   toggleCmp(){ cmpMode=!cmpMode; cmpSel=[]; render(); },
   row(el){ if(!cmpMode) return 'pass'; const id=el.dataset.id; const i=cmpSel.indexOf(id); if(i>=0) cmpSel.splice(i,1); else if(cmpSel.length<3) cmpSel.push(id); else toast('Compare até 3 preparos'); el.setAttribute('aria-selected',cmpSel.includes(id)); renderCmpBar(); },
   doCmp(){ if(cmpSel.length<2) return; const ids=cmpSel.join(','); cmpMode=false; cmpSel=[]; $('#cmpbar').innerHTML=''; location.hash='#/comparar/'+ids; },
@@ -989,11 +1869,14 @@ const ACT={
     const seg=el.closest('[data-f]'), f=seg.dataset.f, scope=el.closest('[data-scope]').dataset.scope;
     let v=el.dataset.num||seg.classList.contains('sc')?Number(el.dataset.v):el.dataset.v;
     if(scope==='P'){ db.prefs.theme=v; save(true); applyTheme(); $$('button',seg).forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v)); return; }
-    const obj=scope==='E'?E:D;
+    if(scope==='X') return expSeg(el,seg,f);
+    if(scope==='G') return chartSeg(el,seg,f);
+    const obj=scope==='E'?E:scope==='R'?RC:D;
     const optional = scope==='E' && f!=='momento';
     obj[f] = (optional && obj[f]===v) ? null : v;
     $$('button',seg).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v)===String(obj[f])));
     if(seg.classList.contains('pick')){ $$('button',seg).forEach(b=>b.classList.toggle('fill',obj[f]!=null&&Number(b.dataset.v)<=obj[f])); const rl=$('#radarLive'); if(rl) rl.innerHTML=liveRadar(); }
+    if(scope==='E'&&f==='momento'){ const h=$('#momHint'); if(h) h.textContent=''; }
     if(scope==='D'){
       if(f==='moedor'){
         const prev=[...db.brews].sort((a,b)=>b.criadoEm-a.criadoEm), ref=prev.find(b=>b.moedor===v&&b.beanId===D.beanId)||prev.find(b=>b.moedor===v);
@@ -1006,26 +1889,68 @@ const ACT={
   step(el){ const f=el.dataset.f, inp=$(`[data-scope="D"] input[data-f="${f}"]`); const n=(num(inp.value)||0)+Number(el.dataset.d); inp.value=fmt(n); D[f]=String(n); saveDraft(); if(f==='temp') updPourCalc(); },
   addPour(){ D.pours.push(blankPour()); saveDraft(); $('#pours').innerHTML=poursHTML(); $('#tSub')&&($('#tSub').innerHTML=lcdSub()); const ins=$$('#pours input[data-pk="g"]'); ins[ins.length-1].focus(); },
   rmPour(el){ D.pours.splice(+el.dataset.i,1); saveDraft(); refreshTimer(); },
+  qAdd(el){ const id=el.dataset.id||($('#qNew')&&$('#qNew').value); if(!id) return; if(!db.queue.some(q=>q.beanId===id)) db.queue.push({beanId:id,junto:false}); save(); toast('Café na fila'); if(el.dataset.id) location.hash='#/fila'; else render(); },
+  qMove(el){ const i=+el.dataset.i, d=+el.dataset.d; const vis=queuePlan().map(x=>x.qi), k=vis.indexOf(i), j=vis[k+d]; if(j==null) return; const t=db.queue[i]; db.queue[i]=db.queue[j]; db.queue[j]=t; db.queue[i].junto=false; db.queue[j].junto=false; save(); render(); },
+  qRm(el){ const i=+el.dataset.i, q=db.queue[i]; db.queue.splice(i,1); save(); render(); undoable('Café tirado da fila',()=>{ db.queue.splice(i,0,q); save(); render(); }); },
+  qClean(){ db.queue=db.queue.filter(q=>{ const b=beanById(q.beanId); return b&&b.status!=='Acabou'; }); save(); render(); },
+  qStep(el){ db.prefs.gDia=Math.max(5,(num(db.prefs.gDia)||30)+Number(el.dataset.d)); save(true); render(); },
+  qAdjust(el){ const b=beanById(el.dataset.id); if(!b) return; const cur=remainingOf(b);
+    sheet({title:'Quanto resta?',body:`<p>${esc(b.nome)}. Pese o pacote (sem a embalagem) ou estime. Os preparos registrados depois disso serão descontados.</p><label class="field"><span class="lab">Restam</span><div class="unit"><input type="text" inputmode="decimal" name="g" value="${cur!=null?fmt(cur,0):''}"><span>g</span></div></label>`,
+      actions:[{label:'Salvar',fn:v=>{ const g=num(v.g); if(g==null) return; b.restante=g; b.restanteEm=Date.now(); if(g<=0) b.status='Acabou'; save(); toast('Quantidade ajustada'); render(); }},{label:'Cancelar',kind:'quiet'}]}); },
+  qIcs(){ icsQueue(); },
   freezeToday(el){ const b=beanById(el.dataset.id); if(!b) return; b.dataCongelamento=localISODate(); b.dataDescongelamento=''; if(b.status!=='Acabou') b.status='Congelado'; syncSnaps(b); save(); toast('Congelamento registrado'); render(); },
-  thawToday(el){ const b=beanById(el.dataset.id); if(!b) return; b.dataDescongelamento=localISODate(); if(b.status==='Congelado') b.status='Fechado'; syncSnaps(b); save(); toast('Descongelamento registrado'); render(); },
-  tStart(){ D.timer={start:Date.now(),end:null}; if(!D.pours.length) D.pours.push(blankPour()); D.pours.forEach(p=>{p.t=null;p.te=null;}); D.pours[0].t=0; D.tempoTotal=null; saveDraft(); buzz(40); keepAwake(true); refreshTimer(); startLoop(); },
-  tPourEnd(){ const i=curPour(); if(i<0) return; D.pours[i].te=Math.max(D.pours[i].t,Math.round(elapsed()*10)/10); saveDraft(); buzz(20); refreshTimer(); startLoop(); },
-  tPourStart(){ const t=Math.round(elapsed()*10)/10, i=nextPour(); if(i>=0) D.pours[i].t=t; else D.pours.push(Object.assign(blankPour(),{t})); saveDraft(); buzz(30); refreshTimer(); startLoop(); },
+  thawToday(el){ const b=beanById(el.dataset.id); if(!b) return; if(b.dataCongelamento) b.dataDescongelamento=localISODate(); if(b.status==='Congelado') b.status='Fechado'; syncSnaps(b); save(); toast('Descongelamento registrado'); render(); },
+  tStart(){ fired=new Set(); audioInit(); D.timer={start:Date.now(),end:null}; if(!D.pours.length) D.pours.push(blankPour()); D.pours.forEach(p=>{p.t=null;p.te=null;}); D.pours[0].t=0; D.tempoTotal=null; saveDraft(); buzz(40); keepAwake(true); refreshTimer(); startLoop(); },
+  tPourEnd(){ audioInit(); const i=curPour(); if(i<0) return; D.pours[i].te=Math.max(D.pours[i].t,Math.round(elapsed()*10)/10); saveDraft(); buzz(20); refreshTimer(); startLoop(); },
+  tPourStart(){ audioInit(); const t=Math.round(elapsed()*10)/10, i=nextPour(); if(i>=0) D.pours[i].t=t; else D.pours.push(Object.assign(blankPour(),{t})); saveDraft(); buzz(30); refreshTimer(); startLoop(); },
   tLap(){ ACT.tPourStart(); },
-  tStop(){ const s=Math.round(elapsed()*10)/10, i=curPour(); if(i>=0) D.pours[i].te=s; D.timer.end=Date.now(); D.tempoTotal=Math.round(s); D.pours=D.pours.filter(p=>p.t!=null); saveDraft(); buzz([30,60,30]); keepAwake(false); cancelAnimationFrame(rafId); refreshTimer(); },
-  tReset(){ sheet({title:'Zerar o cronômetro?',body:'Os tempos de cada despejo e o tempo total serão apagados. Pesos e temperaturas ficam.',actions:[{label:'Zerar',fn:()=>{ D.timer={start:null,end:null}; D.pours.forEach(p=>{p.t=null;p.te=null;}); D.tempoTotal=null; saveDraft(); refreshTimer(); }},{label:'Manter',kind:'quiet'}]}); },
+  tStop(){ const s=Math.round(elapsed()*10)/10, i=curPour(); if(i>=0) D.pours[i].te=s; D.timer.end=Date.now(); D.tempoTotal=Math.round(s); D.pours=D.pours.filter(p=>p.t!=null);
+    if(D.mode==='new'&&!D.expId){ dropReminders(rmPred('rascunho')); scheduleTasting(D.timer.end,{}); }
+    saveDraft(); buzz([30,60,30]); cancelAnimationFrame(rafId); syncAwake(); refreshTimer(); },
+  askNotif(){ askNotif(); },
+  cancelRM(el){ dropReminders(rmPred(el.dataset.k)); toast('Avisos de prova cancelados'); $$('[data-rmbox]').forEach(x=>x.innerHTML=provasBox(x.dataset.rmbox)); },
+  tReset(){ sheet({title:'Zerar o cronômetro?',body:'Os tempos de cada despejo e o tempo total serão apagados. Pesos e temperaturas ficam.',actions:[{label:'Zerar',fn:()=>{ D.timer={start:null,end:null}; fired=new Set(); dropReminders(r=>!r.brewId&&!r.expId); D.pours.forEach(p=>{p.t=null;p.te=null;}); D.tempoTotal=null; saveDraft(); refreshTimer(); }},{label:'Manter',kind:'quiet'}]}); },
   saveBrew(){ saveBrew(); },
-  discardDraft(){ sheet({title:'Descartar o rascunho?',body:'A receita e os tempos deste preparo não salvo serão apagados.',actions:[{label:'Descartar',fn:()=>{ D.timer.start&&keepAwake(false); DN=null; lsDel(DKEY); D=null; location.hash='#/preparos'; }},{label:'Continuar editando',kind:'quiet'}]}); },
+  addRPour(){ const last=RC.pours[RC.pours.length-1]; RC.pours.push({t:null,te:null,g:null,temp:null}); $('#rpours').innerHTML=rpoursHTML(); const ins=$$('#rpours input[data-rk="t"]'); ins[ins.length-1].focus(); },
+  rmRPour(el){ RC.pours.splice(+el.dataset.i,1); $('#rpours').innerHTML=rpoursHTML(); },
+  saveRecipe(){ saveRecipe(); },
+  useRecipe(el){ const r=recipeById(el.dataset.id); if(!r) return; RC=null; startDraftWith(d=>applyRecipe(d,r)); },
+  delRecipe(el){ const id=el.dataset.id, r=recipeById(id); if(!r) return; const i=db.recipes.indexOf(r); db.recipes.splice(i,1); save(); RC=null; location.replace('#/receitas');
+    undoable('Receita excluída',()=>{ db.recipes.splice(Math.min(i,db.recipes.length),0,r); save(); toast('Receita restaurada'); render(); }); },
+  saveAsRecipe(el){ const b=brewById(el.dataset.id); if(!b) return; const bean=beanOf(b);
+    sheet({title:'Salvar como receita',body:`<p>Os horários, pesos e temperaturas deste preparo viram o planejado da receita.</p><label class="field"><span class="lab">Nome da receita</span><input type="text" name="nome" value="${esc([short(b.metodo),(b.pours||[]).length?b.pours.length+' despejos':''].filter(Boolean).join(' '))}"></label>`,
+      actions:[{label:'Salvar receita',fn:v=>{ const nome=(v.nome||'').trim()||'Receita'; const r=recipeFromBrew(b,nome); save(); toast('Receita criada'); location.hash='#/receita/'+r.id; }},{label:'Cancelar',kind:'quiet'}]}); },
+  discardDraft(){ sheet({title:'Descartar o rascunho?',body:'A receita e os tempos deste preparo não salvo serão apagados.',actions:[{label:'Descartar',fn:()=>{ DN=null; lsDel(DKEY); D=null; dropReminders(rmPred('rascunho')); syncAwake(); location.hash='#/preparos'; }},{label:'Continuar editando',kind:'quiet'}]}); },
   repeat(el){ const b=brewById(el.dataset.id); const go=()=>{ DN=draftFrom(b,'new'); D=DN; saveDraft(); location.hash='#/novo'; }; if(hasProgress(DN)) sheet({title:'Substituir o rascunho atual?',body:'Há um preparo em andamento não salvo.',actions:[{label:'Substituir',fn:go},{label:'Cancelar',kind:'quiet'}]}); else go(); },
   brewThis(el){ const go=()=>{ DN=newDraft(); DN.beanId=el.dataset.id; D=DN; saveDraft(); location.hash='#/novo'; }; if(hasProgress(DN)) sheet({title:'Substituir o rascunho atual?',body:'Há um preparo em andamento não salvo.',actions:[{label:'Substituir',fn:go},{label:'Cancelar',kind:'quiet'}]}); else go(); },
-  delBrew(el){ const id=el.dataset.id; sheet({title:'Excluir este preparo?',body:'O preparo e as avaliações dele serão apagados. Não dá para desfazer.',actions:[{label:'Excluir',fn:()=>{ db.brews=db.brews.filter(b=>b.id!==id); db.evals=db.evals.filter(e=>e.brewId!==id); save(); toast('Preparo excluído'); location.replace('#/preparos'); }},{label:'Cancelar',kind:'quiet'}]}); },
+  delBrew(el){
+    const id=el.dataset.id, b=brewById(id); if(!b) return;
+    const bi=db.brews.indexOf(b), evs=db.evals.filter(e=>e.brewId===id), cells=db.exps.flatMap(x=>(x.cells||[]).filter(c=>c.brewId===id));
+    db.brews.splice(bi,1); db.evals=db.evals.filter(e=>e.brewId!==id); cells.forEach(c=>c.brewId=null); dropReminders(r=>r.brewId===id); save();
+    location.replace('#/preparos');
+    undoable('Preparo excluído',()=>{ db.brews.splice(Math.min(bi,db.brews.length),0,b); db.evals.push(...evs); cells.forEach(c=>c.brewId=id); save(); toast('Preparo restaurado'); location.hash='#/preparo/'+id; });
+  },
+  tagCat(el){ tagCat=+el.dataset.i; $('#tagPick').innerHTML=tagPickHTML(); },
+  tagTog(el){ const v=el.dataset.v; E.tags=E.tags||[]; const i=E.tags.indexOf(v); if(i>=0) E.tags.splice(i,1); else E.tags.push(v); $('#tagPick').innerHTML=tagPickHTML(); },
+  tagAdd(){ const inp=$('#tagNew'); addTag(inp.value); inp.value=''; inp.focus(); },
   quickAj(el){ const inp=$('#ajIn'); const v=el.dataset.v; inp.value=inp.value.trim()?inp.value.trim().replace(/[.;,]$/,'')+'; '+v.toLowerCase():v; E.ajuste=inp.value; },
   saveEval(){ saveEval(); },
-  delEval(el){ const id=el.dataset.id; const ev=db.evals.find(x=>x.id===id); sheet({title:'Excluir esta avaliação?',actions:[{label:'Excluir',fn:()=>{ db.evals=db.evals.filter(x=>x.id!==id); save(); E=null; toast('Avaliação excluída'); location.replace('#/preparo/'+ev.brewId); }},{label:'Cancelar',kind:'quiet'}]}); },
-  delBean(el){ const id=el.dataset.id, n=brewsOf(id).length; sheet({title:'Excluir este café?',body:n?`${n} ${plural(n,'preparo')} ${n===1?'usa':'usam'} este café. Eles continuam no histórico com os dados do café copiados.`:'O cadastro será apagado.',actions:[{label:'Excluir',fn:()=>{ db.beans=db.beans.filter(b=>b.id!==id); save(); toast('Café excluído'); location.replace('#/cafes'); }},{label:'Cancelar',kind:'quiet'}]}); },
+  delEval(el){
+    const id=el.dataset.id, ev=db.evals.find(x=>x.id===id); if(!ev) return; const i=db.evals.indexOf(ev);
+    db.evals.splice(i,1); save(); E=null; location.replace('#/preparo/'+ev.brewId);
+    undoable('Avaliação excluída',()=>{ db.evals.splice(Math.min(i,db.evals.length),0,ev); save(); toast('Avaliação restaurada'); render(); });
+  },
+  delBean(el){
+    const id=el.dataset.id, b=beanById(id); if(!b) return;
+    const bi=db.beans.indexOf(b), qi=db.queue.findIndex(q=>q.beanId===id), qItem=qi>=0?db.queue[qi]:null;
+    db.beans.splice(bi,1); if(qi>=0) db.queue.splice(qi,1); save();
+    location.replace('#/cafes');
+    undoable('Café excluído',()=>{ db.beans.splice(Math.min(bi,db.beans.length),0,b); if(qItem) db.queue.splice(Math.min(qi,db.queue.length),0,qItem); save(); toast('Café restaurado'); location.hash='#/cafe/'+id; });
+  },
   addList(el){ const k=el.dataset.k, inp=$('#add_'+k), v=inp.value.trim(); if(!v) return; if(!db.lists[k].includes(v)) db.lists[k].push(v); save(); render(); },
   rmList(el){ db.lists[el.dataset.k].splice(+el.dataset.i,1); save(); render(); },
   exportJSON(){ exportJSON(false); },
+  resetJan(){ db.prefs.janelas=null; save(true); toast('Janelas padrão restauradas'); render(); },
   shareJSON(){ exportJSON(true); },
   importJSON(){ $('#fileIn').value=''; $('#fileIn').click(); },
   exportCSV(el){ exportCSV(el.dataset.k); },
@@ -1039,6 +1964,12 @@ document.addEventListener('click',e=>{
 document.addEventListener('input',e=>{
   const el=e.target, sc=el.closest('[data-scope]'); if(!sc) return;
   const scope=sc.dataset.scope;
+  if(scope==='L'&&el.dataset.lf){ LF[el.dataset.lf]=el.value; const bl=$('#blist'); if(bl) bl.innerHTML=listBody(); const nF=['cafe','moedor','metodo','sessao'].filter(k=>LF[k]).length, n=$('#nF'); if(n) n.textContent=nF?` (${nF})`:''; const c=$('#clrLF'); if(c) c.hidden=!(nF||LF.q); return; }
+  if(scope==='R'){ recipeInput(el); return; }
+  if(scope==='X'){ expInput(el); return; }
+  if(scope==='G'){ chartInput(el); return; }
+  if(scope==='Q'){ queueInput(el); return; }
+  if(scope==='P'&&el.dataset.pf){ prefInput(el); return; }
   if(scope==='E'){ const f=el.dataset.f; if(!f) return; E[f]=el.type==='range'?Number(el.value):el.value; if(f==='nota') $('#notaOut').textContent=fmt(E.nota); return; }
   if(scope!=='D'||!D) return;
   if(el.dataset.pi!=null){ const k=el.dataset.pk; if(k==='g'||k==='temp'){ D.pours[+el.dataset.pi][k]=num(el.value); saveDraft(); updPourCalc(); const s=$('#tSub'); if(s&&D.timer.start&&!D.timer.end) s.innerHTML=lcdSub(); } return; }
@@ -1050,14 +1981,23 @@ document.addEventListener('input',e=>{
   if(f==='temp') updPourCalc();
   saveDraft();
 });
+document.addEventListener('keydown',e=>{ if(e.key==='Enter'&&e.target.id==='tagNew'){ e.preventDefault(); ACT.tagAdd(); } });
 document.addEventListener('change',e=>{
   const el=e.target, sc=el.closest('[data-scope]');
   if(el.id==='fileIn') return importFile(el.files[0]);
+  if(sc&&sc.dataset.scope==='R') return recipeChange(el);
+  if(sc&&sc.dataset.scope==='Q') return queueChange(el);
   if(!sc||sc.dataset.scope!=='D'||!D) return;
   if(el.dataset.pi!=null&&(el.dataset.pk==='t'||el.dataset.pk==='te')){ const t=parseT(el.value); D.pours[+el.dataset.pi][el.dataset.pk]=t; el.value=t!=null?fmtT(t):''; saveDraft(); updPourCalc(); return; }
   const f=el.dataset.f;
   if(f==='tempoTotal'){ const t=parseT(el.value); D.tempoTotal=t; el.value=t!=null?fmtT(t):''; saveDraft(); updPourCalc(); return; }
   if(f==='enxague'){ D.enxague=el.checked; saveDraft(); return; }
+  if(f==='recipeId'){
+    const rc=recipeById(el.value), y=scrollY;
+    const apply=()=>{ if(rc) applyRecipe(D,rc); else { D.recipeId=''; D.plan=null; D.tempoAlvo=null; } saveDraft(); render(); scrollTo(0,y); };
+    if(rc&&D.pours.some(p=>p.t!=null)) sheet({title:'Aplicar a receita?',body:'Os tempos já marcados nos despejos serão apagados.',actions:[{label:'Aplicar',fn:apply},{label:'Cancelar',kind:'quiet',fn:()=>{ el.value=D.recipeId||''; }}]});
+    else apply();
+    return; }
   if(f==='beanId'){ D.beanId=el.value; const at=D.when?new Date(D.when).getTime():Date.now(), ae=autoEstado(beanById(D.beanId),at); if(ae){ D.estadoGrao=ae; $('#estadoSeg').innerHTML=segHTML('estadoGrao',ESTADOS,D.estadoGrao); } saveDraft(); $('#beanCard').innerHTML=beanCard(beanById(D.beanId),at); return; }
   if(f==='filtro'||f==='when'){ D[f]=el.value; saveDraft(); if(f==='when') $('#beanCard').innerHTML=beanCard(beanById(D.beanId),D.when?new Date(D.when).getTime():Date.now()); }
 });
@@ -1069,34 +2009,42 @@ function saveBrew(){
   if(D.timer.start&&!D.timer.end) ACT.tStop();
   const bean=beanById(D.beanId);
   const when=D.when?new Date(D.when).getTime():(D.timer.start||Date.now());
-  const fields=['beanId','estadoGrao','sessao','codigo','moedor','clique','orientacao','metodo','filtro','enxague','agua','ppm','temp','cafe','aguaG','agitacao','tempoTotal','bebida','tds','notas'];
-  const rec={}; fields.forEach(k=>rec[k]=D[k]);
+  const fields=['beanId','estadoGrao','sessao','codigo','moedor','clique','orientacao','metodo','filtro','enxague','agua','ppm','temp','cafe','aguaG','agitacao','tempoTotal','bebida','tds','notas','recipeId','tempoAlvo','expId','cellId'];
+  const rec={}; fields.forEach(k=>rec[k]=D[k]??null);
+  rec.plan=D.recipeId&&D.plan?clone(D.plan):null;
   rec.pours=(D.pours||[]).filter(p=>p.t!=null||p.te!=null||p.g!=null).map(p=>({t:p.t??null,te:p.te??null,g:p.g??null,temp:p.temp??null}));
   rec.bean=snap(bean);
   let id;
   if(D.mode==='edit'){ const ex=brewById(D.editId); Object.assign(ex,rec,{criadoEm:when,editadoEm:Date.now()}); id=ex.id; }
-  else { id=uid(); db.brews.push(Object.assign({id,criadoEm:when},rec)); if(bean&&bean.status!=='Acabou'&&bean.status!=='Em uso') bean.status='Em uso'; }
+  else { id=uid(); db.brews.push(Object.assign({id,criadoEm:when},rec)); if(bean&&bean.status!=='Acabou'&&bean.status!=='Em uso') bean.status='Em uso';
+    RM.forEach(r=>{ if(!r.brewId&&!r.expId) r.brewId=id; }); saveRM();
+    if(D.expId){ const xc=expCell(D.expId,D.cellId); if(xc){ xc.cell.brewId=id; if(xc.exp.cells.every(c=>c.brewId)&&!pendingRM(r=>r.expId===xc.exp.id).length) scheduleTasting(D.timer.end||Date.now(),{expId:xc.exp.id}); } } }
   ['moedor','metodo','filtro'].forEach(k=>{ const L=db.lists[k==='moedor'?'moedores':k==='metodo'?'metodos':'filtros']; if(rec[k]&&!L.includes(rec[k])) L.push(rec[k]); });
   if(rec.agua&&!db.lists.aguas.includes(rec.agua)) db.lists.aguas.push(rec.agua);
   if(rec.sessao&&!db.lists.sessoes.includes(rec.sessao)) db.lists.sessoes.push(rec.sessao);
-  const msg=D.mode==='edit'?'Alterações salvas':'Preparo salvo';
-  save(); keepAwake(false); clearDraft();
+  const msg=D.mode==='edit'?'Alterações salvas':'Preparo salvo', xid=D.mode==='new'&&D.expId?D.expId:null;
+  save(); clearDraft(); syncAwake();
   toast(msg);
-  location.replace('#/preparo/'+id);
+  location.replace(xid&&expById(xid)?'#/experimento/'+xid:'#/preparo/'+id);
 }
+function addTag(v){ parseTags(v).forEach(t=>{ E.tags=E.tags||[]; if(!E.tags.includes(t)) E.tags.push(t); }); const tp=$('#tagPick'); if(tp) tp.innerHTML=tagPickHTML(); }
 function saveEval(){
   if(!E) return;
-  const rec={}; ['momento','extracao','nota','percebidas','comentario','ajuste',...ATTR.map(a=>a[0])].forEach(k=>rec[k]=E[k]);
+  const nw=$('#tagNew'); if(nw&&nw.value.trim()) addTag(nw.value);
+  const rec={}; ['momento','extracao','nota','comentario','ajuste',...ATTR.map(a=>a[0])].forEach(k=>rec[k]=E[k]);
+  rec.tags=[...(E.tags||[])]; rec.percebidas=rec.tags.join(', ');
+  rec.tags.forEach(t=>{ if(tagCategory(t)==='Outras'&&!db.lists.notas.includes(t)) db.lists.notas.push(t); });
   if(E.id){ Object.assign(db.evals.find(x=>x.id===E.id),rec,{editadoEm:Date.now()}); }
   else db.evals.push(Object.assign({id:uid(),brewId:E.brewId,criadoEm:Date.now()},rec));
-  const bid=E.brewId; save(); E=null; toast('Avaliação salva'); location.replace('#/preparo/'+bid);
+  const bid=E.brewId, volta=E.volta; save(); E=null; toast('Avaliação salva'); location.replace(volta?'#/'+volta:'#/preparo/'+bid);
 }
 function saveBean(ev){
   ev.preventDefault();
   const f=ev.target, fd=new FormData(f), id=f.dataset.id, volta=f.dataset.volta;
   const o={}; for(const [k,v] of fd.entries()) o[k]=String(v).trim();
   if(!o.nome){ toast('Dê um nome ao café'); return; }
-  o.peso=num(o.peso);
+  o.peso=num(o.peso); o.janelaMin=num(o.janelaMin); o.janelaMax=num(o.janelaMax);
+  if(o.janelaMin!=null&&o.janelaMax!=null&&o.janelaMax<=o.janelaMin){ toast('O fim da janela precisa ser maior que o início'); f.janelaMax.focus(); return; }
   const F=parseISODate(o.dataCongelamento), T=parseISODate(o.dataDescongelamento), R=parseISODate(o.dataTorra);
   if(T&&!F){ toast('Informe também a data de congelamento'); f.dataCongelamento.focus(); return; }
   if(F&&T&&T<F){ toast('O descongelamento precisa ser depois do congelamento'); f.dataDescongelamento.focus(); return; }
@@ -1124,7 +2072,8 @@ async function deliver(name,mime,text,share){
   const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },1500); return true;
 }
 async function exportJSON(share){
-  const data={app:APP,versao:1,exportadoEm:new Date().toISOString(),beans:db.beans,brews:db.brews,evals:db.evals,lists:db.lists};
+  const P=db.prefs, data={app:APP,versao:2,exportadoEm:new Date().toISOString(),beans:db.beans,brews:db.brews,evals:db.evals,recipes:db.recipes,exps:db.exps,queue:db.queue,lists:db.lists,
+    prefs:{gDia:P.gDia,som:P.som,lembretes:P.lembretes,telaProvas:P.telaProvas,provas:P.provas,janelas:P.janelas}};
   const ok=await deliver(`${APP}-backup-${localISODate()}.json`,'application/json',JSON.stringify(data,null,1),share);
   if(ok){ db.prefs.lastBackup=Date.now(); db.prefs.changes=0; save(true); toast(share?'Backup compartilhado':'Backup salvo em Downloads'); if(curRoute==='list'||location.hash.includes('mais')) render(); }
 }
@@ -1132,19 +2081,19 @@ const csvCell=v=>{ if(v==null) return ''; const s=String(v); return /[",\n\r]/.t
 function exportCSV(kind){
   let rows;
   if(kind==='brews'){
-    const H=['id','data_hora','sessao','codigo_cego','cafe','torrefacao','produtor','regiao','variedade','processo','torra','data_torra','dias_descanso','data_congelamento','data_descongelamento','dias_congelados','dias_padronizados','estado_grao','moedor','clique','orientacao','metodo','filtro','filtro_enxaguado','agua','agua_ppm','temperatura_c','cafe_g','agua_g','proporcao','agitacao','n_despejos','bloom_g','bloom_s','despejos','tempo_despejando_s','tempo_espera_s','drenagem_final_s','vazao_media_mls','temperaturas_c','tempo_total_s','bebida_g','tds_pct','extracao_pct','extracao_estimada','obs_preparo','n_avaliacoes','nota_geral_media','nota_geral_ultima','extracao_ultima',...ATTR.map(a=>a[0]),'notas_percebidas','proximo_ajuste'];
+    const H=['id','data_hora','sessao','codigo_cego','cafe','torrefacao','produtor','regiao','variedade','processo','torra','data_torra','dias_descanso','data_congelamento','data_descongelamento','dias_congelados','dias_padronizados','estado_grao','moedor','clique','orientacao','metodo','filtro','filtro_enxaguado','agua','agua_ppm','temperatura_c','cafe_g','agua_g','proporcao','agitacao','n_despejos','bloom_g','bloom_s','despejos','tempo_despejando_s','tempo_espera_s','drenagem_final_s','vazao_media_mls','temperaturas_c','tempo_total_s','receita','tempo_alvo_s','desvio_medio_inicio_s','peso_final_alvo_g','experimento','bebida_g','tds_pct','extracao_pct','extracao_estimada','obs_preparo','n_avaliacoes','nota_geral_media','nota_geral_ultima','extracao_ultima',...ATTR.map(a=>a[0]),'notas_percebidas','proximo_ajuste'];
     rows=[H].concat([...db.brews].sort((a,b)=>a.criadoEm-b.criadoEm).map(b=>{
       const bean=beanOf(b), evs=evalsOf(b.id), le=evs[evs.length-1]||{}, P=b.pours||[], e=ey(b), notas=evs.filter(x=>x.nota!=null).map(x=>x.nota), ri=restInfo(bean,b.criadoEm)||{}, st=pourStats(b), r2=v=>v==null?null:Math.round(v*100)/100;
-      return [b.id,toLocalInput(b.criadoEm).replace('T',' '),b.sessao,b.codigo,bean.nome,bean.torrefacao,bean.produtor,bean.regiao,bean.variedade,bean.processo,bean.torra,bean.dataTorra,ri.total,bean.dataCongelamento||'',bean.dataDescongelamento||'',ri.total!=null?ri.frozen:null,r2(ri.pad),b.estadoGrao,b.moedor,b.clique,b.orientacao,b.metodo,b.filtro,b.enxague?1:0,b.agua,num(b.ppm),num(b.temp),num(b.cafe),num(b.aguaG),(()=>{const r=ratioOf(num(b.cafe),num(b.aguaG));return r?Math.round(r*100)/100:null;})(),b.agitacao,P.length,P[0]?P[0].g:null,P[1]?P[1].t:null,st.rows.map(p=>`${p.t!=null?fmtT(p.t):''}-${p.te!=null?fmtT(p.te):''}@${p.g!=null?p.g:''}g@${p.temp!=null?p.temp:''}C`).join('|'),r2(st.pourTime),r2(st.waitTime),r2(st.drain),r2(st.avgFlow),st.temps.join('|'),b.tempoTotal,num(b.bebida),num(b.tds),e?Math.round(e.v*100)/100:null,e?(e.est?1:0):null,b.notas,evs.length,notas.length?Math.round(notas.reduce((s,x)=>s+x,0)/notas.length*100)/100:null,le.nota,le.extracao,...ATTR.map(a=>le[a[0]]),le.percebidas,le.ajuste];
+      return [b.id,toLocalInput(b.criadoEm).replace('T',' '),b.sessao,b.codigo,bean.nome,bean.torrefacao,bean.produtor,bean.regiao,bean.variedade,bean.processo,bean.torra,bean.dataTorra,ri.total,bean.dataCongelamento||'',bean.dataDescongelamento||'',ri.total!=null?ri.frozen:null,r2(ri.pad),b.estadoGrao,b.moedor,b.clique,b.orientacao,b.metodo,b.filtro,b.enxague?1:0,b.agua,num(b.ppm),num(b.temp),num(b.cafe),num(b.aguaG),(()=>{const r=ratioOf(num(b.cafe),num(b.aguaG));return r?Math.round(r*100)/100:null;})(),b.agitacao,P.length,P[0]?P[0].g:null,P[1]?P[1].t:null,st.rows.map(p=>`${p.t!=null?fmtT(p.t):''}-${p.te!=null?fmtT(p.te):''}@${p.g!=null?p.g:''}g@${p.temp!=null?p.temp:''}C`).join('|'),r2(st.pourTime),r2(st.waitTime),r2(st.drain),r2(st.avgFlow),st.temps.join('|'),b.tempoTotal,(recipeById(b.recipeId)||{}).nome||'',b.tempoAlvo??null,(()=>{ const pi=planInfo(b); return pi?r2(pi.meanStart):null; })(),(()=>{ const pi=planInfo(b); return pi?pi.gPlan:null; })(),(expOf(b)||{}).nome||'',num(b.bebida),num(b.tds),e?Math.round(e.v*100)/100:null,e?(e.est?1:0):null,b.notas,evs.length,notas.length?Math.round(notas.reduce((s,x)=>s+x,0)/notas.length*100)/100:null,le.nota,le.extracao,...ATTR.map(a=>le[a[0]]),evs.length?tagsOf(le).join('|'):'',le.ajuste];
     }));
   } else if(kind==='pours'){
-    const H=['preparo_id','data_hora','sessao','codigo_cego','cafe','moedor','clique','metodo','despejo','inicio_s','fim_s','duracao_s','peso_acumulado_g','agua_despejo_g','vazao_mls','espera_ate_proximo_s','drenagem_final_s','temperatura_c','temperatura_propria'];
+    const H=['preparo_id','data_hora','sessao','codigo_cego','cafe','moedor','clique','metodo','despejo','inicio_s','fim_s','duracao_s','peso_acumulado_g','agua_despejo_g','vazao_mls','espera_ate_proximo_s','drenagem_final_s','temperatura_c','temperatura_propria','inicio_alvo_s','fim_alvo_s','peso_alvo_g'];
     const r2=v=>v==null?null:Math.round(v*100)/100;
     rows=[H];
-    [...db.brews].sort((a,b)=>a.criadoEm-b.criadoEm).forEach(b=>{ const bean=beanOf(b); pourStats(b).rows.forEach((r,i)=>rows.push([b.id,toLocalInput(b.criadoEm).replace('T',' '),b.sessao,b.codigo,bean.nome,b.moedor,b.clique,b.metodo,i+1,r.t,r.te,r2(r.dur),r.g,r2(r.water),r2(r.flow),r2(r.wait),r2(r.drain),r.temp,r.own?1:0])); });
+    [...db.brews].sort((a,b)=>a.criadoEm-b.criadoEm).forEach(b=>{ const bean=beanOf(b); pourStats(b).rows.forEach((r,i)=>rows.push([b.id,toLocalInput(b.criadoEm).replace('T',' '),b.sessao,b.codigo,bean.nome,b.moedor,b.clique,b.metodo,i+1,r.t,r.te,r2(r.dur),r.g,r2(r.water),r2(r.flow),r2(r.wait),r2(r.drain),r.temp,r.own?1:0,((b.plan||[])[i]||{}).t??null,((b.plan||[])[i]||{}).te??null,((b.plan||[])[i]||{}).g??null])); });
   } else {
-    const H=['id','preparo_id','data_hora','cafe','momento','extracao','extracao_rotulo','nota_geral',...ATTR.map(a=>a[0]),'notas_percebidas','comentario','proximo_ajuste'];
-    rows=[H].concat([...db.evals].sort((a,b)=>a.criadoEm-b.criadoEm).map(x=>{ const b=brewById(x.brewId)||{}; return [x.id,x.brewId,toLocalInput(x.criadoEm).replace('T',' '),b.beanId?beanOf(b).nome:'',x.momento,x.extracao,x.extracao!=null?XLAB[x.extracao]:'',x.nota,...ATTR.map(a=>x[a[0]]),x.percebidas,x.comentario,x.ajuste]; }));
+    const H=['id','preparo_id','data_hora','cafe','momento','extracao','extracao_rotulo','nota_geral',...ATTR.map(a=>a[0]),'notas_percebidas','familias','comentario','proximo_ajuste'];
+    rows=[H].concat([...db.evals].sort((a,b)=>a.criadoEm-b.criadoEm).map(x=>{ const b=brewById(x.brewId)||{}; return [x.id,x.brewId,toLocalInput(x.criadoEm).replace('T',' '),b.beanId?beanOf(b).nome:'',x.momento,x.extracao,x.extracao!=null?XLAB[x.extracao]:'',x.nota,...ATTR.map(a=>x[a[0]]),tagsOf(x).join('|'),[...new Set(tagsOf(x).map(tagCategory))].join('|'),x.comentario,x.ajuste]; }));
   }
   const text='﻿'+rows.map(r=>r.map(csvCell).join(',')).join('\r\n');
   deliver(`${APP}-${({brews:'preparos',pours:'despejos',evals:'avaliacoes'})[kind]}-${localISODate()}.csv`,'text/csv',text,false).then(ok=>ok&&toast('Planilha salva em Downloads'));
@@ -1155,13 +2104,14 @@ function importFile(file){
   rd.onload=()=>{
     let d; try{ d=JSON.parse(rd.result); }catch(e){ toast('Arquivo inválido: não é um backup .json'); return; }
     if(!d||!Array.isArray(d.brews)||!Array.isArray(d.beans)){ toast('Este arquivo não é um backup do Caderno de Preparos'); return; }
-    const info=`Backup ${d.exportadoEm?'de '+new Date(d.exportadoEm).toLocaleDateString('pt-BR'):''} com ${d.beans.length} cafés, ${d.brews.length} preparos e ${(d.evals||[]).length} avaliações.`;
+    const info=`Backup ${d.exportadoEm?'de '+new Date(d.exportadoEm).toLocaleDateString('pt-BR'):''} com ${d.beans.length} cafés, ${d.brews.length} preparos, ${(d.evals||[]).length} avaliações${(d.recipes||[]).length?', '+d.recipes.length+' receitas':''}${(d.exps||[]).length?', '+d.exps.length+' experimentos':''}.`;
     sheet({title:'Importar backup',body:esc(info)+' Mesclar mantém o que já está aqui e acrescenta o que falta. Substituir apaga os dados atuais.',actions:[
       {label:'Mesclar com os dados atuais',fn:()=>{ const m=(a,b)=>{ const map=new Map(a.map(x=>[x.id,x])); (b||[]).forEach(x=>map.set(x.id,x)); return [...map.values()]; };
         const key=b=>((b.nome||'')+'|'+(b.torrefacao||'')).trim().toLowerCase(), byId=new Map(db.beans.map(b=>[b.id,b])), byKey=new Map(db.beans.map(b=>[key(b),b])), remap={};
         d.beans.forEach(b=>{ if(byId.has(b.id)) Object.assign(byId.get(b.id),b); else if(byKey.has(key(b))) remap[b.id]=byKey.get(key(b)).id; else { db.beans.push(b); byId.set(b.id,b); byKey.set(key(b),b); } });
-        db.brews=m(db.brews,d.brews.map(x=>remap[x.beanId]?Object.assign({},x,{beanId:remap[x.beanId]}):x)); db.evals=m(db.evals,d.evals); if(d.lists) Object.keys(d.lists).forEach(k=>{ db.lists[k]=[...new Set([...(db.lists[k]||[]),...d.lists[k]])]; }); save(); toast('Backup mesclado'); render(); }},
-      {label:'Substituir tudo',kind:'ghost',fn:()=>{ db=migrate({beans:d.beans,brews:d.brews,evals:d.evals||[],lists:d.lists,prefs:db.prefs}); save(); toast('Backup restaurado'); render(); }},
+        db.brews=m(db.brews,d.brews.map(x=>remap[x.beanId]?Object.assign({},x,{beanId:remap[x.beanId]}):x)); db.evals=m(db.evals,d.evals); db.recipes=m(db.recipes,d.recipes); db.exps=m(db.exps,(d.exps||[]).map(x=>Object.assign({},x,{cells:(x.cells||[]).map(c=>c)})));
+        (d.queue||[]).forEach(q=>{ const id=remap[q.beanId]||q.beanId; if(!db.queue.some(y=>y.beanId===id)) db.queue.push(Object.assign({},q,{beanId:id})); }); if(d.lists) Object.keys(d.lists).forEach(k=>{ db.lists[k]=[...new Set([...(db.lists[k]||[]),...d.lists[k]])]; }); save(); toast('Backup mesclado'); render(); }},
+      {label:'Substituir tudo',kind:'ghost',fn:()=>{ db=migrate({beans:d.beans,brews:d.brews,evals:d.evals||[],recipes:d.recipes||[],exps:d.exps||[],queue:d.queue||[],lists:d.lists,prefs:Object.assign({},db.prefs,d.prefs||{})}); save(); toast('Backup restaurado'); render(); }},
       {label:'Cancelar',kind:'quiet'}]});
   };
   rd.readAsText(file);
