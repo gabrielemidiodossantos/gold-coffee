@@ -1,5 +1,5 @@
 // Caderno de Preparos: guarda o app no aparelho para funcionar sem internet.
-const CACHE = 'caderno-preparos-v3';
+const CACHE = 'caderno-preparos-v4';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png'];
 
 self.addEventListener('install', e => {
@@ -25,4 +25,14 @@ self.addEventListener('fetch', e => {
       }).catch(() => caches.match('index.html'))
     )
   );
+});
+
+// Toque na notificação de prova: abre o app na avaliação certa.
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  const hash = (e.notification.data && e.notification.data.hash) || '#/preparos';
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(list => {
+    for (const c of list) { if ('focus' in c) { c.postMessage({ hash }); return c.focus(); } }
+    return self.clients.openWindow('./index.html' + hash);
+  }));
 });
