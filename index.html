@@ -128,6 +128,11 @@ input::placeholder,textarea::placeholder{color:var(--ink3)}
 .lcd .t .dec{font-size:.5em;color:var(--lcd-dim);letter-spacing:0}
 .lcd .sub{text-align:center;min-height:44px;font-size:16px}
 .lcd .sub small{display:block;color:var(--lcd-dim);font-size:14px;margin-top:2px}
+.lcd .ph{display:inline-flex;align-items:center;gap:7px}
+.lcd .ph::before{content:"";width:9px;height:9px;border-radius:50%;border:2px solid var(--lcd-dim)}
+.lcd .ph.pour::before{background:var(--cherry);border-color:var(--cherry)}
+.lcd .ph-t{margin-left:8px;background:var(--lcd-btn);border-radius:7px;padding:1px 7px;font-variant-numeric:tabular-nums}
+.lcd:has(.ph.pour){box-shadow:inset 0 0 0 2px var(--cherry)}
 .lcd .acts{display:grid;grid-template-columns:1fr;gap:8px;margin-top:12px}
 .lcd .acts.two{grid-template-columns:3fr 2fr}
 .lcd button{border:0;border-radius:14px;min-height:60px;font-size:18px;font-weight:650;cursor:pointer}
@@ -137,15 +142,17 @@ input::placeholder,textarea::placeholder{color:var(--ink3)}
 
 /* pours editor */
 .pours{border:1px solid var(--line);border-radius:14px;background:var(--sheet);padding:4px 10px 10px}
-.pr{display:grid;grid-template-columns:62px 1fr 1fr 40px;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line2)}
+.pr{display:grid;grid-template-columns:36px minmax(0,1fr) minmax(0,1fr) minmax(0,1.15fr) minmax(0,.85fr) 28px;gap:6px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line2)}
+.pr .pc{grid-column:2 / -1;font-size:12.5px;color:var(--ink2);font-variant-numeric:tabular-nums;margin-top:-2px;min-height:0}
+.pr .pc:empty{display:none}
 .pr:last-of-type{border-bottom:0}
 .pr.head{font-size:12px;color:var(--ink3);padding:8px 0 2px;border-bottom:0}
 .pr .pn{font-variant-numeric:tabular-nums;font-weight:600}
 .pr .pn small{display:block;font-weight:400;font-size:11px;color:var(--ink3)}
-.pr input{min-height:42px;padding:8px 10px;text-align:center}
-.pr .unit input{padding-right:24px}
-.pr .unit > span{right:9px}
-.pr .x{border:0;background:none;color:var(--ink3);font-size:22px;cursor:pointer;min-height:42px}
+.pr input{min-height:42px;padding:8px 4px;text-align:center}
+.pr .unit input{padding-right:18px}
+.pr .unit > span{right:6px;font-size:13px}
+.pr .x{border:0;background:none;color:var(--ink3);font-size:22px;cursor:pointer;min-height:42px;padding:0}
 .pours .add{margin-top:6px;border:1px dashed var(--line);background:none;border-radius:10px;width:100%;min-height:44px;color:var(--ink2);cursor:pointer}
 
 /* bean card inside form */
@@ -205,7 +212,11 @@ input::placeholder,textarea::placeholder{color:var(--ink3)}
 .big3 span{font-size:13px;color:var(--ink2)}
 .ptable{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px;margin:4px 0 6px}
 .ptable th{font-weight:500;color:var(--ink3);font-size:12px;text-align:left;padding:4px 0}
-.ptable td{padding:7px 0;border-top:1px solid var(--line2)}
+.ptable td{padding:7px 0;border-top:1px solid var(--line2);vertical-align:top}
+.ptable th+th,.ptable td+td{padding-left:8px}
+.ptable td small{display:block;font-size:12px;color:var(--ink3)}
+.ptable tr.wait td{border-top:0;padding:0 0 6px;font-size:12.5px;color:var(--ink3)}
+.ptable tr.wait td+td{padding-left:8px}
 
 /* evaluations */
 .ev{border:1px solid var(--line);border-radius:16px;padding:14px;margin:0 0 12px;background:var(--sheet)}
@@ -356,6 +367,20 @@ function localISODate(d=new Date()){ return d.getFullYear()+'-'+pad(d.getMonth()
 function toLocalInput(ms){ const d=new Date(ms); return localISODate(d)+'T'+pad(d.getHours())+':'+pad(d.getMinutes()); }
 function parseISODate(s){ if(!s) return null; const [y,m,d]=s.split('-').map(Number); return new Date(y,m-1,d); }
 function daysOff(roast, at){ const r=parseISODate(roast); if(!r) return null; const a=new Date(at); a.setHours(0,0,0,0); return Math.round((a-r)/DAY); }
+/* Descanso com congelamento: 14 dias no freezer contam como 1 dia fora dele. */
+const FREEZE_RATIO=14;
+function restInfo(b, at){
+  const R=parseISODate(b&&b.dataTorra); if(!R) return null;
+  const A=new Date(at); A.setHours(0,0,0,0);
+  const total=Math.round((A-R)/DAY);
+  const F=parseISODate(b.dataCongelamento), T=parseISODate(b.dataDescongelamento);
+  let frozen=0;
+  if(F){ const s=Math.max(F.getTime(),R.getTime()), e=Math.min(T?T.getTime():A.getTime(), A.getTime()); frozen=Math.max(0,Math.round((e-s)/DAY)); }
+  frozen=Math.min(frozen,Math.max(total,0));
+  const amb=total-frozen;
+  return {total, frozen, amb, pad:amb+frozen/FREEZE_RATIO, frozenNow:!!F && F<=A && (!T || T>A), thawed:!!T && T<=A};
+}
+function restShort(ri){ if(!ri) return ''; return ri.frozen>0?`${fmt(ri.pad,1)} dias padr.`:`${ri.total} ${plural(ri.total,'dia')}`; }
 function dateBR(s){ const d=parseISODate(s); return d?d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit',year:'2-digit'}):''; }
 function dtBR(ms){ const d=new Date(ms); return d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})+' às '+d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}); }
 function hm(ms){ return new Date(ms).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}); }
@@ -414,7 +439,35 @@ const brewById=id=>db.brews.find(b=>b.id===id);
 const evalsOf=id=>db.evals.filter(e=>e.brewId===id).sort((a,b)=>a.criadoEm-b.criadoEm);
 const lastEval=id=>{ const e=evalsOf(id); return e[e.length-1]||null; };
 const brewsOf=beanId=>db.brews.filter(b=>b.beanId===beanId).sort((a,b)=>b.criadoEm-a.criadoEm);
-const snap=b=>b?{nome:b.nome,torrefacao:b.torrefacao,produtor:b.produtor,fazenda:b.fazenda,regiao:b.regiao,variedade:b.variedade,processo:b.processo,torra:b.torra,dataTorra:b.dataTorra}:{};
+const snap=b=>b?{nome:b.nome,torrefacao:b.torrefacao,produtor:b.produtor,fazenda:b.fazenda,regiao:b.regiao,variedade:b.variedade,processo:b.processo,torra:b.torra,dataTorra:b.dataTorra,dataCongelamento:b.dataCongelamento||'',dataDescongelamento:b.dataDescongelamento||''}:{};
+function syncSnaps(b){ db.brews.filter(x=>x.beanId===b.id).forEach(x=>x.bean=snap(b)); }
+/* Estado sugerido pelo cadastro do café; null quando não há data de congelamento (mantém a escolha manual). */
+function autoEstado(b, at=Date.now()){
+  if(!b||!parseISODate(b.dataCongelamento)) return null;
+  const A=new Date(at); A.setHours(0,0,0,0);
+  const F=parseISODate(b.dataCongelamento), T=parseISODate(b.dataDescongelamento);
+  if(F>A) return null; if(T&&T<=A) return 'Descongelado'; return 'Congelado';
+}
+/* Despejos: t = início, te = fim (s), g = peso acumulado ao fim (g), temp = °C (vazio = a da receita). */
+function pourStats(br){
+  const P=br.pours||[], T=br.tempoTotal!=null?num(br.tempoTotal):null, base=num(br.temp);
+  const rows=P.map((p,i)=>{
+    const prevG=i?P[i-1].g:0, water=(p.g!=null&&prevG!=null)?p.g-prevG:null;
+    const dur=(p.t!=null&&p.te!=null&&p.te>p.t)?p.te-p.t:null;
+    const flow=(water!=null&&water>0&&dur)?water/dur:null;
+    const nx=P[i+1], wait=(p.te!=null&&nx&&nx.t!=null)?Math.max(0,nx.t-p.te):null;
+    const drain=(!nx&&p.te!=null&&T!=null&&T>=p.te)?T-p.te:null;
+    return {t:p.t,te:p.te,g:p.g,water,dur,flow,wait,drain,temp:p.temp!=null?p.temp:base,own:p.temp!=null};
+  });
+  const withDur=rows.filter(r=>r.dur!=null), withFlow=rows.filter(r=>r.flow!=null), withWait=rows.filter(r=>r.wait!=null);
+  const sum=(a,k)=>a.reduce((s,r)=>s+r[k],0);
+  const temps=rows.map(r=>r.temp).filter(v=>v!=null);
+  return {rows, pourTime:withDur.length?sum(withDur,'dur'):null, waitTime:withWait.length?sum(withWait,'wait'):null,
+    avgFlow:withFlow.length?sum(withFlow,'water')/sum(withFlow,'dur'):null, drain:rows.length?rows[rows.length-1].drain:null,
+    temps, tempsVary:new Set(temps).size>1};
+}
+const fmtFlow=v=>v==null||!isFinite(v)?'':Number(v).toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1})+' ml/s';
+const tempsText=st=>st.tempsVary?st.temps.map(v=>fmt(v)).join(' → ')+' °C':'';
 const beanOf=br=>beanById(br.beanId)||br.bean||{};
 function usedBy(beanId){ return db.brews.filter(b=>b.beanId===beanId).reduce((s,b)=>s+(num(b.cafe)||0),0); }
 function suggest(list,field){ const s=new Set(db.lists[list]||[]); db.brews.forEach(b=>{ if(b[field]) s.add(b[field]); }); return [...s]; }
@@ -427,13 +480,13 @@ function saveDraft(){ if(D&&D.mode==='new'){ DN=D; lsSet(DKEY,JSON.stringify(DN)
 function clearDraft(){ if(D&&D.mode==='new'){ DN=null; lsDel(DKEY); } else { DE=null; } D=null; }
 function blankDraft(){
   const inUse=db.beans.find(b=>b.status==='Em uso');
-  return {mode:'new',beanId:inUse?inUse.id:'',estadoGrao:'Ambiente',sessao:'',codigo:'',moedor:db.lists.moedores[0]||'',clique:'',orientacao:'Vertical',
+  return {mode:'new',beanId:inUse?inUse.id:'',estadoGrao:autoEstado(inUse)||'Ambiente',sessao:'',codigo:'',moedor:db.lists.moedores[0]||'',clique:'',orientacao:'Vertical',
     metodo:db.lists.metodos[0]||'',filtro:db.lists.filtros[0]||'',enxague:true,agua:'',ppm:'',temp:'93',cafe:'15',aguaG:'250',agitacao:'Swirl',
-    pours:[{t:null,g:50},{t:null,g:150},{t:null,g:250}],tempoTotal:null,bebida:'',tds:'',notas:'',when:'',timer:{start:null,end:null}};
+    pours:[50,150,250].map(g=>({t:null,te:null,g,temp:null})),tempoTotal:null,bebida:'',tds:'',notas:'',when:'',timer:{start:null,end:null}};
 }
 function draftFrom(b,mode){
   const d=clone(b); d.mode=mode; d.timer={start:null,end:null};
-  if(mode==='new'){ delete d.id; delete d.criadoEm; delete d.bean; d.editId=null; d.pours=(b.pours||[]).map(p=>({t:null,g:p.g})); d.tempoTotal=null; d.bebida=''; d.tds=''; d.notas=''; d.codigo=''; d.when=''; }
+  if(mode==='new'){ delete d.id; delete d.criadoEm; delete d.bean; d.editId=null; d.pours=(b.pours||[]).map(p=>({t:null,te:null,g:p.g??null,temp:p.temp??null})); { const ae=autoEstado(beanById(d.beanId)); if(ae) d.estadoGrao=ae; } d.tempoTotal=null; d.bebida=''; d.tds=''; d.notas=''; d.codigo=''; d.when=''; }
   else { d.editId=b.id; d.when=toLocalInput(b.criadoEm); if(b.tempoTotal!=null) d.timer={start:1,end:1}; }
   return d;
 }
@@ -530,10 +583,10 @@ function vList(){
   html+=`<div class="${cmpMode?'cmp':''}" id="blist">`;
   shown.forEach(b=>{
     const dl_=dayLabel(b.criadoEm); if(dl_!==lastDay){ html+=`<div class="day">${dl_}</div>`; lastDay=dl_; }
-    const bean=beanOf(b), le=lastEval(b.id), r=ratioOf(num(b.cafe),num(b.aguaG)), rest=daysOff(bean.dataTorra||(b.bean||{}).dataTorra,b.criadoEm);
+    const bean=beanOf(b), le=lastEval(b.id), r=ratioOf(num(b.cafe),num(b.aguaG)), ri=restInfo(bean,b.criadoEm);
     const meta=[ `${esc(short(b.moedor))} ${esc(b.clique||'')}${b.orientacao==='Horizontal'?' (horiz.)':''}`.trim(),
       esc([short(b.metodo),b.filtro].filter(Boolean).join(', ')),
-      (b.cafe&&b.aguaG)?`${fmt(num(b.cafe))} g para ${fmt(num(b.aguaG),0)} g`:'', r?`1:${fmt(r)}`:'', b.tempoTotal!=null?fmtT(b.tempoTotal):'', rest!=null?`${rest} ${plural(rest,'dia')}`:'' ].filter(Boolean);
+      (b.cafe&&b.aguaG)?`${fmt(num(b.cafe))} g para ${fmt(num(b.aguaG),0)} g`:'', r?`1:${fmt(r)}`:'', b.tempoTotal!=null?fmtT(b.tempoTotal):'', restShort(ri) ].filter(Boolean);
     const sel=cmpSel.includes(b.id);
     html+=`<a class="brew" href="#/preparo/${b.id}" data-act="row" data-id="${b.id}" aria-selected="${sel}">
       <span class="sel" aria-hidden="true"></span>
@@ -558,10 +611,13 @@ function beanOptions(sel){
 }
 function beanCard(bean,at){
   if(!bean) return `<div class="beancard">Nenhum café escolhido. <a href="#/cafe/novo?volta=novo">Cadastrar café</a></div>`;
-  const rest=daysOff(bean.dataTorra,at||Date.now());
+  const ri=restInfo(bean,at||Date.now());
   const parts=[bean.torrefacao,bean.produtor,bean.processo,bean.torra?('torra '+bean.torra.toLowerCase()):''].filter(Boolean).map(esc);
+  const restTxt=!ri?'Sem data de torra':(ri.frozen>0
+    ?`Torrado em ${dateBR(bean.dataTorra)}: ${ri.total} ${plural(ri.total,'dia')} desde a torra, ${ri.frozen} no freezer, <span class="rest">${fmt(ri.pad,1)} dias padronizados</span>${ri.frozenNow?'. Ainda está congelado':''}`
+    :`Torrado em ${dateBR(bean.dataTorra)}, <span class="rest">${ri.total} ${plural(ri.total,'dia')} de descanso</span>`);
   return `<div class="beancard"><div>${parts.join(', ')||'Sem detalhes cadastrados'}</div>
-    <div>${bean.dataTorra?`Torrado em ${dateBR(bean.dataTorra)}, <span class="rest">${rest} ${plural(rest,'dia')} de descanso</span>`:'Sem data de torra'}. <a href="#/cafe/${bean.id}/editar?volta=${D&&D.mode==='edit'?'editar/'+D.editId:'novo'}">Editar café</a></div></div>`;
+    <div>${restTxt}. <a href="#/cafe/${bean.id}/editar?volta=${D&&D.mode==='edit'?'editar/'+D.editId:'novo'}">Editar café</a></div></div>`;
 }
 
 function vBrewForm(editId){
@@ -573,7 +629,7 @@ function vBrewForm(editId){
   <h2 class="sec-h"><span class="n">1</span>Café</h2>
   <label class="field"><span class="lab">Café</span><select data-f="beanId">${beanOptions(D.beanId)}</select></label>
   <div id="beanCard">${beanCard(bean, D.when?new Date(D.when).getTime():Date.now())}</div>
-  <div class="field"><span class="lab">Estado do grão</span>${segHTML('estadoGrao',ESTADOS,D.estadoGrao)}</div>
+  <div class="field"><span class="lab">Estado do grão</span><div id="estadoSeg">${segHTML('estadoGrao',ESTADOS,D.estadoGrao)}</div></div>
   <div class="row2">
     <label class="field"><span class="lab">Sessão de teste <em>opcional</em></span><input type="text" data-f="sessao" list="dlSes" value="${esc(D.sessao)}" placeholder="ex.: Fase 1"></label>
     <label class="field"><span class="lab">Código cego <em>opcional</em></span><input type="text" data-f="codigo" value="${esc(D.codigo)}" placeholder="ex.: A"></label>
@@ -598,7 +654,7 @@ function vBrewForm(editId){
     <label class="field"><span class="lab">Água utilizada</span><input type="text" data-f="agua" list="dlAgua" value="${esc(D.agua)}" placeholder="marca ou tipo"></label>
     <label class="field"><span class="lab">Dureza/TDS <em>opcional</em></span><div class="unit"><input type="text" inputmode="decimal" data-f="ppm" value="${esc(D.ppm)}" placeholder="—"><span>ppm</span></div></label>
   </div>
-  <div class="field"><span class="lab">Temperatura da água</span><div class="stepper"><button type="button" data-act="step" data-f="temp" data-d="-1" aria-label="Diminuir temperatura">−</button><div class="unit"><input type="text" inputmode="decimal" data-f="temp" value="${esc(D.temp)}"><span>°C</span></div><button type="button" data-act="step" data-f="temp" data-d="1" aria-label="Aumentar temperatura">+</button></div></div>
+  <div class="field"><span class="lab">Temperatura da água <em>padrão dos despejos</em></span><div class="stepper"><button type="button" data-act="step" data-f="temp" data-d="-1" aria-label="Diminuir temperatura">−</button><div class="unit"><input type="text" inputmode="decimal" data-f="temp" value="${esc(D.temp)}"><span>°C</span></div><button type="button" data-act="step" data-f="temp" data-d="1" aria-label="Aumentar temperatura">+</button></div></div>
   <div class="row3">
     <label class="field"><span class="lab">Café</span><div class="unit"><input type="text" inputmode="decimal" data-f="cafe" value="${esc(D.cafe)}"><span>g</span></div></label>
     <label class="field"><span class="lab">Água</span><div class="unit"><input type="text" inputmode="decimal" data-f="aguaG" value="${esc(D.aguaG)}"><span>g</span></div></label>
@@ -630,43 +686,71 @@ function vBrewForm(editId){
 function eyLine(d){ const e=ey(d); return e?`<span>Extração</span><b>${fmt(e.v,1)}%</b><span>${e.est?'estimada pela água (retenção de 2 g por g de café)':''}</span>`:''; }
 function elapsed(){ const t=D&&D.timer; if(!t||!t.start) return 0; return ((t.end||Date.now())-t.start)/1000; }
 function lcdTime(s){ const m=Math.floor(s/60), r=s-m*60, sec=Math.floor(r), dec=Math.floor((r-sec)*10); return `${m}:${pad(sec)}<span class="dec">,${dec}</span>`; }
+const blankPour=()=>({t:null,te:null,g:null,temp:null});
+const curPour=()=>D.pours.findIndex(p=>p.t!=null&&p.te==null);
+const nextPour=()=>D.pours.findIndex(p=>p.t==null);
+function phase(){ if(!D.timer.start) return 'idle'; if(D.timer.end) return 'end'; return curPour()>=0?'pour':'wait'; }
+function phaseStart(){ const i=curPour(); if(i>=0) return D.pours[i].t; const ends=D.pours.map(p=>p.te).filter(v=>v!=null); return ends.length?Math.max(...ends):0; }
+const pourTemp=p=>p&&p.temp!=null?p.temp:num(D.temp);
+const tgt=(p)=>[p&&p.g!=null?`até ${fmt(p.g)} g`:'', pourTemp(p)!=null?`${fmt(pourTemp(p))} °C`:''].filter(Boolean).join(', ');
 function lcdSub(){
-  const P=D.pours, done=P.filter(p=>p.t!=null).length, N=P.length;
-  if(!D.timer.start) return N?`${N} ${plural(N,'despejo')} planejado${N===1?'':'s'}${P[0]&&P[0].g?`<small>Bloom até ${fmt(P[0].g)} g</small>`:''}`:'Sem despejos planejados<small>Eles são criados a cada toque</small>';
-  if(D.timer.end) return `Tempo total ${fmtT(D.tempoTotal)}<small>${done} ${plural(done,'despejo')} registrado${done===1?'':'s'}</small>`;
-  const cur=P[done-1], nxt=P[done];
-  return `Despejo ${done} de ${Math.max(N,done)}${cur&&cur.g?`, até ${fmt(cur.g)} g`:''}<small>${nxt?`Próximo: ${nxt.g?'até '+fmt(nxt.g)+' g':'sem alvo'}`:'Toque em fim da drenagem quando a cama secar'}</small>`;
+  const P=D.pours, N=P.length, ph=phase();
+  if(ph==='idle') return N?`${N} ${plural(N,'despejo')} planejado${N===1?'':'s'}<small>Toque ao começar e ao parar cada despejo; a espera entre eles é calculada</small>`:'Sem despejos planejados<small>Eles são criados a cada toque</small>';
+  if(ph==='end'){ const st=pourStats(D), n=P.filter(p=>p.t!=null).length; return `Tempo total ${fmtT(D.tempoTotal)}<small>${n} ${plural(n,'despejo')}${st.pourTime!=null?`, ${fmtT(st.pourTime)} despejando`:''}${st.avgFlow!=null?`, ${fmtFlow(st.avgFlow)} em média`:''}</small>`; }
+  const since=`<span class="ph-t" id="tPhase">${fmtT(Math.max(0,elapsed()-phaseStart()))}</span>`;
+  if(ph==='pour'){ const i=curPour(); return `<span class="ph pour">Despejando ${i+1} de ${Math.max(N,i+1)}</span>${since}<small>${tgt(P[i])||'Sem alvo de peso'}</small>`; }
+  const k=nextPour();
+  return k>=0?`<span class="ph">Esperando</span>${since}<small>Próximo: despejo ${k+1}${tgt(P[k])?', '+tgt(P[k]):''}</small>`
+    :`<span class="ph">Drenagem</span>${since}<small>Toque em fim da drenagem quando a cama secar</small>`;
 }
 function lcdHTML(){
-  const st=!D.timer.start?'idle':(D.timer.end?'end':'run');
-  const btns= st==='idle' ? `<div class="acts"><button class="go" data-act="tStart">Iniciar no primeiro despejo</button></div>`
-    : st==='run' ? `<div class="acts two"><button class="go" data-act="tLap">Próximo despejo</button><button class="alt" data-act="tStop">Fim da drenagem</button></div>`
+  const ph=phase(), k=nextPour(), nNext=(k>=0?k:D.pours.length)+1;
+  const btns= ph==='idle' ? `<div class="acts"><button class="go" data-act="tStart">Começar despejo 1</button></div>`
+    : ph==='pour' ? `<div class="acts"><button class="go" data-act="tPourEnd">Parar despejo ${curPour()+1}</button></div>`
+    : ph==='wait' ? (k>=0
+        ? `<div class="acts two"><button class="go" data-act="tPourStart">Começar despejo ${nNext}</button><button class="alt" data-act="tStop">Fim da drenagem</button></div>`
+        : `<div class="acts two"><button class="go" data-act="tStop">Fim da drenagem</button><button class="alt" data-act="tPourStart">Despejo extra</button></div>`)
     : `<div class="acts"><button class="reset" data-act="tReset">Zerar cronômetro</button></div>`;
-  return `<div class="t" id="tDisp" aria-live="off">${lcdTime(st==='end'?(D.tempoTotal||0):elapsed())}</div><div class="sub" id="tSub">${lcdSub()}</div>${btns}`;
+  return `<div class="t" id="tDisp" aria-live="off">${lcdTime(ph==='end'?(D.tempoTotal||0):elapsed())}</div><div class="sub" id="tSub">${lcdSub()}</div>${btns}`;
+}
+function pourCalc(i){
+  const st=pourStats(D), r=st.rows[i]; if(!r) return '';
+  const a=[];
+  if(r.water!=null&&r.water>0) a.push(r.dur?`${fmt(r.water,0)} g em ${fmtT(r.dur)}${r.flow!=null?` (${fmtFlow(r.flow)})`:''}`:`${fmt(r.water,0)} g neste despejo`);
+  else if(r.dur) a.push(`despejo de ${fmtT(r.dur)}`);
+  if(r.wait!=null) a.push(`espera de ${fmtT(r.wait)}`);
+  if(r.drain!=null) a.push(`drenagem final de ${fmtT(r.drain)}`);
+  return a.join(', ');
 }
 function poursHTML(){
-  return `<div class="pours"><div class="pr head"><span>Despejo</span><span>Início</span><span>Peso acumulado</span><span></span></div>
+  const base=num(D.temp);
+  return `<div class="pours"><div class="pr head"><span>Nº</span><span>Início</span><span>Fim</span><span>Peso acum.</span><span>°C</span><span></span></div>
   ${D.pours.map((p,i)=>`<div class="pr"><span class="pn">${i+1}${i===0?'<small>bloom</small>':''}</span>
     <input type="text" inputmode="numeric" data-pi="${i}" data-pk="t" value="${p.t!=null?fmtT(p.t):''}" placeholder="m:ss" aria-label="Início do despejo ${i+1}">
-    <div class="unit"><input type="text" inputmode="decimal" data-pi="${i}" data-pk="g" value="${p.g!=null?fmt(p.g):''}" placeholder="—" aria-label="Peso acumulado no despejo ${i+1}"><span>g</span></div>
-    <button type="button" class="x" data-act="rmPour" data-i="${i}" aria-label="Remover despejo ${i+1}">×</button></div>`).join('')}
-  <button type="button" class="add" data-act="addPour">Adicionar despejo</button></div>`;
+    <input type="text" inputmode="numeric" data-pi="${i}" data-pk="te" value="${p.te!=null?fmtT(p.te):''}" placeholder="m:ss" aria-label="Fim do despejo ${i+1}">
+    <div class="unit"><input type="text" inputmode="decimal" data-pi="${i}" data-pk="g" value="${p.g!=null?fmt(p.g):''}" placeholder="—" aria-label="Peso acumulado ao fim do despejo ${i+1}"><span>g</span></div>
+    <input type="text" inputmode="decimal" data-pi="${i}" data-pk="temp" value="${p.temp!=null?fmt(p.temp):''}" placeholder="${base!=null?fmt(base):'—'}" aria-label="Temperatura do despejo ${i+1}">
+    <button type="button" class="x" data-act="rmPour" data-i="${i}" aria-label="Remover despejo ${i+1}">×</button>
+    <div class="pc" id="pc${i}">${pourCalc(i)}</div></div>`).join('')}
+  <button type="button" class="add" data-act="addPour">Adicionar despejo</button>
+  <p class="hint" style="margin:8px 0 0">Peso acumulado é o total na balança ao parar o despejo. Temperatura em branco usa a da receita. A vazão considera 1 g de água igual a 1 ml.</p></div>`;
 }
+function updPourCalc(){ D.pours.forEach((p,i)=>{ const el=$('#pc'+i); if(el) el.innerHTML=pourCalc(i); }); const base=num(D.temp); $$('#pours input[data-pk="temp"]').forEach(inp=>inp.placeholder=base!=null?fmt(base):'—'); }
 function refreshTimer(){ const l=$('#lcd'); if(l) l.innerHTML=lcdHTML(); const p=$('#pours'); if(p) p.innerHTML=poursHTML(); const tt=$('[data-f="tempoTotal"]'); if(tt&&document.activeElement!==tt) tt.value=D.tempoTotal!=null?fmtT(D.tempoTotal):''; }
-function startLoop(){ cancelAnimationFrame(rafId); const tick=()=>{ const el=$('#tDisp'); if(!el||!D||!D.timer.start||D.timer.end) return; el.innerHTML=lcdTime(elapsed()); rafId=requestAnimationFrame(tick); }; rafId=requestAnimationFrame(tick); }
+function startLoop(){ cancelAnimationFrame(rafId); const tick=()=>{ const el=$('#tDisp'); if(!el||!D||!D.timer.start||D.timer.end) return; const s=elapsed(); el.innerHTML=lcdTime(s); const ph=$('#tPhase'); if(ph) ph.textContent=fmtT(Math.max(0,s-phaseStart())); rafId=requestAnimationFrame(tick); }; rafId=requestAnimationFrame(tick); }
 async function keepAwake(on){ try{ if(on&&'wakeLock' in navigator){ wakeLock=await navigator.wakeLock.request('screen'); } else if(!on&&wakeLock){ await wakeLock.release(); wakeLock=null; } }catch(e){} }
 document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible'&&D&&D.timer&&D.timer.start&&!D.timer.end) keepAwake(true); });
 const buzz=ms=>{ try{ navigator.vibrate&&navigator.vibrate(ms); }catch(e){} };
 
 function vBrew(id){
   const b=brewById(id); if(!b) return vNotFound();
-  const bean=beanOf(b), snapB=b.bean||{}, r=ratioOf(num(b.cafe),num(b.aguaG)), rest=daysOff(bean.dataTorra||snapB.dataTorra,b.criadoEm), e=ey(b);
+  const bean=beanOf(b), r=ratioOf(num(b.cafe),num(b.aguaG)), ri=restInfo(bean,b.criadoEm), e=ey(b), st=pourStats(b);
   const evs=evalsOf(id);
   const row=(k,v)=>v===''||v==null?'':`<dt>${k}</dt><dd>${v}</dd>`;
   const P=b.pours||[];
-  const bloom=P.length>1&&P[0].g!=null&&P[1].t!=null?`${fmt(P[0].g)} g por ${fmtT(P[1].t)}`:'';
+  const bloom=P.length>1&&P[0].g!=null&&P[1].t!=null?`${fmt(P[0].g)} g, próximo despejo em ${fmtT(P[1].t)}`:'';
   const html=`<p class="muted" style="margin-top:6px">${dtBR(b.criadoEm)}${b.sessao?`, <span class="tag">${esc(b.sessao)}</span>`:''}${b.codigo?` <span class="tag">Código ${esc(b.codigo)}</span>`:''}</p>
-  <div class="big3"><div><b>${r?'1:'+fmt(r):'—'}</b><span>proporção</span></div><div><b>${b.tempoTotal!=null?fmtT(b.tempoTotal):'—'}</b><span>tempo total</span></div><div><b>${rest!=null?rest:'—'}</b><span>${rest!=null?plural(rest,'dia')+' de descanso':'descanso'}</span></div></div>
+  <div class="big3"><div><b>${r?'1:'+fmt(r):'—'}</b><span>proporção</span></div><div><b>${b.tempoTotal!=null?fmtT(b.tempoTotal):'—'}</b><span>tempo total</span></div><div><b>${!ri?'—':ri.frozen>0?fmt(ri.pad,1):ri.total}</b><span>${!ri?'descanso':ri.frozen>0?'dias padronizados':plural(ri.total,'dia')+' de descanso'}</span></div></div>
   <h3>Avaliações</h3>
   ${(()=>{ const all=evs.filter(x=>ATTR.some(([k])=>x[k]!=null)), rs=all.slice(-3); if(!rs.length) return '';
     const lab=x=>rs.filter(y=>y.momento===x.momento).length>1?`${x.momento||'Avaliação'} ${hm(x.criadoEm)}`:(x.momento||'Avaliação');
@@ -674,16 +758,31 @@ function vBrew(id){
   ${evs.length?evs.map(evHTML).join(''):`<p class="muted">Ainda sem avaliação. Prove quente e, se puder, de novo morno e frio: a acidez e a doçura mudam conforme esfria.</p>`}
   <div class="btns"><a class="btn" href="#/avaliar/${b.id}">${evs.length?'Adicionar avaliação':'Avaliar este preparo'}</a></div>
   <h3>Café</h3>
-  <dl class="kv">${row('Café',esc(bean.nome))}${row('Torrefação',esc(bean.torrefacao))}${row('Produtor',esc(bean.produtor))}${row('Região',esc(bean.regiao))}${row('Variedade',esc(bean.variedade))}${row('Processo',esc(bean.processo))}${row('Nível de torra',esc(bean.torra))}${row('Data de torra',dateBR(bean.dataTorra))}${row('Estado do grão',esc(b.estadoGrao))}</dl>
+  <dl class="kv">${row('Café',esc(bean.nome))}${row('Torrefação',esc(bean.torrefacao))}${row('Produtor',esc(bean.produtor))}${row('Região',esc(bean.regiao))}${row('Variedade',esc(bean.variedade))}${row('Processo',esc(bean.processo))}${row('Nível de torra',esc(bean.torra))}${row('Data de torra',dateBR(bean.dataTorra))}${row('Congelado em',dateBR(bean.dataCongelamento))}${row('Descongelado em',dateBR(bean.dataDescongelamento))}${row('Descanso',restLong(ri))}${row('Estado do grão',esc(b.estadoGrao))}</dl>
   <h3>Moagem e receita</h3>
   <dl class="kv">${row('Moedor',esc(b.moedor))}${row('Clique',esc(b.clique))}${row('Orientação',esc(b.orientacao))}${row('Método',esc(b.metodo))}${row('Filtro',esc(b.filtro)+(b.filtro?(b.enxague?', enxaguado':', sem enxágue'):''))}${row('Água',esc(b.agua))}${row('Dureza/TDS da água',b.ppm?fmt(num(b.ppm),0)+' ppm':'')}${row('Temperatura',b.temp?fmt(num(b.temp))+' °C':'')}${row('Café',b.cafe?fmt(num(b.cafe))+' g':'')}${row('Água',b.aguaG?fmt(num(b.aguaG),0)+' g':'')}${row('Agitação',esc(b.agitacao))}</dl>
   <h3>Extração</h3>
-  ${P.length?`<table class="ptable"><thead><tr><th>Despejo</th><th>Início</th><th>Peso acumulado</th></tr></thead><tbody>${P.map((p,i)=>`<tr><td>${i+1}${i===0?' (bloom)':''}</td><td>${p.t!=null?fmtT(p.t):'—'}</td><td>${p.g!=null?fmt(p.g)+' g':'—'}</td></tr>`).join('')}</tbody></table>`:''}
-  <dl class="kv">${row('Despejos',P.length||'')}${row('Bloom',bloom)}${row('Tempo total',b.tempoTotal!=null?fmtT(b.tempoTotal):'')}${row('Bebida',b.bebida?fmt(num(b.bebida))+' g':'')}${row('TDS',b.tds?fmt(num(b.tds),2)+'%':'')}${row('Extração',e?fmt(e.v,1)+'%'+(e.est?' (estimada)':''):'')}</dl>
+  ${pourTable(st)}
+  <dl class="kv">${row('Despejos',P.length||'')}${row('Bloom',bloom)}${row('Tempo despejando',st.pourTime!=null?fmtT(st.pourTime):'')}${row('Tempo de espera',st.waitTime!=null?fmtT(st.waitTime):'')}${row('Drenagem final',st.drain!=null?fmtT(st.drain):'')}${row('Vazão média',fmtFlow(st.avgFlow))}${row('Temperaturas',tempsText(st))}${row('Tempo total',b.tempoTotal!=null?fmtT(b.tempoTotal):'')}${row('Bebida',b.bebida?fmt(num(b.bebida))+' g':'')}${row('TDS',b.tds?fmt(num(b.tds),2)+'%':'')}${row('Extração',e?fmt(e.v,1)+'%'+(e.est?' (estimada)':''):'')}</dl>
   ${b.notas?`<h3>Observações</h3><p>${esc(b.notas).replace(/\n/g,'<br>')}</p>`:''}
   <div class="btns" style="margin-top:22px"><button class="btn ghost" data-act="repeat" data-id="${b.id}">Repetir com ajustes</button><a class="btn quiet" href="#/editar/${b.id}">Editar</a></div>
   <div class="btns"><button class="btn danger" data-act="delBrew" data-id="${b.id}">Excluir preparo</button></div>`;
   return {title:bean.nome||'Preparo',back:'#/preparos',action:{label:'Editar',act:'go',href:'#/editar/'+b.id},html};
+}
+function restLong(ri){
+  if(!ri) return '';
+  if(ri.frozen<=0) return `${ri.total} ${plural(ri.total,'dia')}`;
+  return `${ri.total} ${plural(ri.total,'dia')} desde a torra, ${ri.frozen} no freezer: ${fmt(ri.pad,1)} dias padronizados`;
+}
+function pourTable(st){
+  const R=st.rows; if(!R.length) return '';
+  const hasTe=R.some(r=>r.te!=null), hasT=st.tempsVary;
+  const name=i=>`${i+1}${i===0?'<small>bloom</small>':''}`;
+  if(!hasTe) return `<table class="ptable"><thead><tr><th>Despejo</th><th>Início</th><th>Peso acumulado</th>${hasT?'<th>Temp.</th>':''}</tr></thead><tbody>${R.map((r,i)=>`<tr><td>${name(i)}</td><td>${r.t!=null?fmtT(r.t):'—'}</td><td>${r.g!=null?fmt(r.g)+' g':'—'}</td>${hasT?`<td>${r.temp!=null?fmt(r.temp)+' °C':'—'}</td>`:''}</tr>`).join('')}</tbody></table>`;
+  const n=3+(hasT?1:0)+1;
+  return `<table class="ptable"><thead><tr><th>Despejo</th><th>Tempo</th><th>Água</th><th>Vazão</th>${hasT?'<th>Temp.</th>':''}</tr></thead><tbody>${R.map((r,i)=>{
+    const gap=r.wait!=null?`Espera de ${fmtT(r.wait)}`:r.drain!=null?`Drenagem final de ${fmtT(r.drain)}`:'';
+    return `<tr><td>${name(i)}</td><td>${r.t!=null?fmtT(r.t):'—'}–${r.te!=null?fmtT(r.te):'—'}${r.dur?`<small>${fmtT(r.dur)}</small>`:''}</td><td>${r.water!=null?fmt(r.water,0)+' g':'—'}${r.g!=null?`<small>${fmt(r.g)} g no total</small>`:''}</td><td>${r.flow!=null?fmtFlow(r.flow):'—'}</td>${hasT?`<td>${r.temp!=null?fmt(r.temp)+' °C':'—'}</td>`:''}</tr>${gap?`<tr class="wait"><td></td><td colspan="${n-1}">${gap}</td></tr>`:''}`; }).join('')}</tbody></table>`;
 }
 function evHTML(e){
   const attrs=ATTR.filter(([k])=>e[k]!=null);
@@ -727,30 +826,30 @@ function vBeans(){
   if(!db.beans.length) html=`<div class="empty"><h2>Nenhum café cadastrado</h2><p class="muted">Cadastre o pacote uma vez; os preparos herdam torrefação, produtor, processo e data de torra.</p><div class="btns"><a class="btn" href="#/cafe/novo">Cadastrar café</a><a class="btn quiet" href="#/mais">Importar um backup</a></div></div>`;
   groups.forEach(([s,bs])=>{
     html+=`<div class="day">${esc(s)}</div>`;
-    bs.forEach(b=>{ const rest=daysOff(b.dataTorra,Date.now()); const n=brewsOf(b.id).length; const left=b.peso?Math.max(0,num(b.peso)-usedBy(b.id)):null;
-      html+=`<a class="bean" href="#/cafe/${b.id}"><div class="bn">${esc(b.nome)}<span>${rest!=null?rest+' '+plural(rest,'dia'):'sem data'}</span></div>
+    bs.forEach(b=>{ const ri=restInfo(b,Date.now()); const n=brewsOf(b.id).length; const left=b.peso?Math.max(0,num(b.peso)-usedBy(b.id)):null;
+      html+=`<a class="bean" href="#/cafe/${b.id}"><div class="bn">${esc(b.nome)}<span>${ri?restShort(ri):'sem data'}</span></div>
       <div class="bm">${[b.torrefacao,b.processo,b.torra].filter(Boolean).map(esc).join(', ')}</div>
-      <div class="bm small">${n} ${plural(n,'preparo')}${left!=null?`, restam cerca de ${fmt(left,0)} g`:''}</div></a>`; });
+      <div class="bm small">${n} ${plural(n,'preparo')}${left!=null?`, restam cerca de ${fmt(left,0)} g`:''}${ri&&ri.frozen>0?`, ${ri.frozen} ${plural(ri.frozen,'dia')} no freezer${ri.frozenNow?' até agora':''}`:''}</div></a>`; });
   });
   return {title:'Cafés',tab:'cafes',action:{label:'Novo café',act:'go',href:'#/cafe/novo'},html};
 }
 function vBean(id){
   const b=beanById(id); if(!b) return vNotFound();
-  const brews=brewsOf(id), rest=daysOff(b.dataTorra,Date.now()), used=usedBy(id), left=b.peso?Math.max(0,num(b.peso)-used):null;
+  const brews=brewsOf(id), ri=restInfo(b,Date.now()), used=usedBy(id), left=b.peso?Math.max(0,num(b.peso)-used):null;
   const row=(k,v)=>!v?'':`<dt>${k}</dt><dd>${v}</dd>`;
   const html=`<p style="margin-top:6px"><span class="status ${statusCls(b.status)}">${esc(b.status||'Fechado')}</span></p>
-  <div class="big3"><div><b>${rest!=null?rest:'—'}</b><span>${rest!=null?plural(rest,'dia')+' de descanso':'sem data de torra'}</span></div><div><b>${brews.length}</b><span>${plural(brews.length,'preparo')}</span></div><div><b>${left!=null?fmt(left,0)+' g':fmt(used,0)+' g'}</b><span>${left!=null?'restantes (aprox.)':'usados'}</span></div></div>
-  <dl class="kv">${row('Torrefação',esc(b.torrefacao))}${row('Produtor',esc(b.produtor))}${row('Fazenda',esc(b.fazenda))}${row('Região',esc(b.regiao))}${row('Variedade',esc(b.variedade))}${row('Processo',esc(b.processo))}${row('Nível de torra',esc(b.torra))}${row('Altitude',esc(b.altitude))}${row('Data de torra',dateBR(b.dataTorra))}${row('Peso do pacote',b.peso?fmt(num(b.peso),0)+' g':'')}${row('Notas da torrefação',esc(b.notas))}${row('Observações',esc(b.obs))}</dl>
+  <div class="big3"><div><b>${!ri?'—':ri.frozen>0?fmt(ri.pad,1):ri.total}</b><span>${!ri?'sem data de torra':ri.frozen>0?'dias padronizados':plural(ri.total,'dia')+' de descanso'}</span></div><div><b>${brews.length}</b><span>${plural(brews.length,'preparo')}</span></div><div><b>${left!=null?fmt(left,0)+' g':fmt(used,0)+' g'}</b><span>${left!=null?'restantes (aprox.)':'usados'}</span></div></div>
+  <dl class="kv">${row('Torrefação',esc(b.torrefacao))}${row('Produtor',esc(b.produtor))}${row('Fazenda',esc(b.fazenda))}${row('Região',esc(b.regiao))}${row('Variedade',esc(b.variedade))}${row('Processo',esc(b.processo))}${row('Nível de torra',esc(b.torra))}${row('Altitude',esc(b.altitude))}${row('Data de torra',dateBR(b.dataTorra))}${row('Congelado em',dateBR(b.dataCongelamento))}${row('Descongelado em',dateBR(b.dataDescongelamento))}${row('Descanso hoje',ri&&ri.frozen>0?restLong(ri)+(ri.frozenNow?', ainda no freezer':''):'')}${row('Peso do pacote',b.peso?fmt(num(b.peso),0)+' g':'')}${row('Notas da torrefação',esc(b.notas))}${row('Observações',esc(b.obs))}</dl>
   <div class="btns" style="margin-top:16px"><button class="btn" data-act="brewThis" data-id="${b.id}">Novo preparo com este café</button></div>
   <h3>Histórico de regulagem</h3>
   ${brews.length?`<div class="cwrap"><table class="ctable"><thead><tr><th>Data</th><th>Moagem</th><th>Receita</th><th>Tempo</th><th>Nota</th></tr></thead><tbody>${brews.map(x=>{ const le=lastEval(x.id), r=ratioOf(num(x.cafe),num(x.aguaG));
     return `<tr data-act="go" data-href="#/preparo/${x.id}" style="cursor:pointer"><td>${new Date(x.criadoEm).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})}</td><td>${esc(short(x.moedor))} ${esc(x.clique||'')}</td><td>${esc(short(x.metodo))}${r?' 1:'+fmt(r):''}${x.temp?', '+fmt(num(x.temp))+'°':''}</td><td>${x.tempoTotal!=null?fmtT(x.tempoTotal):'—'}</td><td>${le&&le.nota!=null?fmt(le.nota):'—'}${le&&le.extracao!=null?' '+xbar(le.extracao):''}</td></tr>`; }).join('')}</tbody></table></div>`:`<p class="muted">Nenhum preparo com este café ainda.</p>`}
-  <div class="btns" style="margin-top:20px"><a class="btn quiet" href="#/cafe/${b.id}/editar">Editar café</a></div>
+  <div class="btns" style="margin-top:20px">${!b.dataCongelamento?`<button class="btn quiet" data-act="freezeToday" data-id="${b.id}">Congelei hoje</button>`:!b.dataDescongelamento?`<button class="btn quiet" data-act="thawToday" data-id="${b.id}">Descongelei hoje</button>`:''}<a class="btn quiet" href="#/cafe/${b.id}/editar">Editar café</a></div>
   <div class="btns"><button class="btn danger" data-act="delBean" data-id="${b.id}">Excluir café</button></div>`;
   return {title:b.nome,back:'#/cafes',action:{label:'Editar',act:'go',href:'#/cafe/'+b.id+'/editar'},html};
 }
 function vBeanForm(id,q){
-  const b=id?beanById(id):{nome:'',torrefacao:'',produtor:'',fazenda:'',regiao:'',variedade:'',processo:'',torra:'',altitude:'',dataTorra:'',notas:'',peso:'',status:'Fechado',obs:''};
+  const b=id?beanById(id):{nome:'',torrefacao:'',produtor:'',fazenda:'',regiao:'',variedade:'',processo:'',torra:'',altitude:'',dataTorra:'',dataCongelamento:'',dataDescongelamento:'',notas:'',peso:'',status:'Fechado',obs:''};
   if(id&&!b) return vNotFound();
   const volta=q.get('volta')||'';
   const torrs=[...new Set(db.beans.map(x=>x.torrefacao).filter(Boolean))];
@@ -764,6 +863,9 @@ function vBeanForm(id,q){
     <label class="field"><span class="lab">Nível de torra</span><select name="torra"><option value="">—</option>${TORRAS.map(t=>`<option ${t===b.torra?'selected':''}>${t}</option>`).join('')}</select></label></div>
     <div class="row2"><label class="field"><span class="lab">Data de torra</span><input type="date" name="dataTorra" value="${esc(b.dataTorra)}"></label>
     <label class="field"><span class="lab">Peso do pacote</span><div class="unit"><input type="text" inputmode="decimal" name="peso" value="${b.peso!=null?esc(b.peso):''}"><span>g</span></div></label></div>
+    <div class="row2"><label class="field"><span class="lab">Congelado em</span><input type="date" name="dataCongelamento" value="${esc(b.dataCongelamento||'')}"></label>
+    <label class="field"><span class="lab">Descongelado em</span><input type="date" name="dataDescongelamento" value="${esc(b.dataDescongelamento||'')}"></label></div>
+    <p class="hint" style="margin-top:-8px">Deixe em branco se não congelou. No descanso padronizado, 14 dias no freezer contam como 1 dia fora dele.</p>
     <label class="field"><span class="lab">Situação</span><select name="status">${STATUS.map(s=>`<option ${s===(b.status||'Fechado')?'selected':''}>${s}</option>`).join('')}</select></label>
     ${inp('notas','Notas da torrefação','pêssego, mel…')}
     <label class="field"><span class="lab">Observações</span><textarea name="obs">${esc(b.obs)}</textarea></label>
@@ -780,11 +882,15 @@ function vCompare(ids){
   const R=(label,f,hide)=>({label,f,hide});
   const rows=[ sec('Café'),
     R('Café',x=>esc(x.bean.nome)), R('Torrefação',x=>esc(x.bean.torrefacao)), R('Processo',x=>esc(x.bean.processo)), R('Torra',x=>esc(x.bean.torra)),
-    R('Descanso',x=>{ const r=daysOff(x.bean.dataTorra,x.b.criadoEm); return r!=null?r+' '+plural(r,'dia'):''; }), R('Estado do grão',x=>esc(x.b.estadoGrao)),
+    R('Dias desde a torra',x=>{ const ri=restInfo(x.bean,x.b.criadoEm); return ri?ri.total+' '+plural(ri.total,'dia'):''; }),
+    R('Dias no freezer',x=>{ const ri=restInfo(x.bean,x.b.criadoEm); return ri&&ri.frozen>0?String(ri.frozen):''; }),
+    R('Dias padronizados',x=>{ const ri=restInfo(x.bean,x.b.criadoEm); return ri&&ri.frozen>0?fmt(ri.pad,1):''; }),
+    R('Estado do grão',x=>esc(x.b.estadoGrao)),
     sec('Moagem'), R('Moedor',x=>esc(x.b.moedor),1), R('Clique',x=>esc(x.b.clique),1), R('Orientação',x=>esc(x.b.orientacao),1),
     sec('Receita'), R('Método',x=>esc(x.b.metodo)), R('Filtro',x=>esc(x.b.filtro)), R('Água',x=>esc(x.b.agua)), R('Temperatura',x=>x.b.temp?fmt(num(x.b.temp))+' °C':''),
     R('Café',x=>x.b.cafe?fmt(num(x.b.cafe))+' g':''), R('Água',x=>x.b.aguaG?fmt(num(x.b.aguaG),0)+' g':''), R('Proporção',x=>{ const r=ratioOf(num(x.b.cafe),num(x.b.aguaG)); return r?'1:'+fmt(r):''; }), R('Agitação',x=>esc(x.b.agitacao)),
-    sec('Extração'), R('Despejos',x=>(x.b.pours||[]).length||''), R('Bloom',x=>{ const P=x.b.pours||[]; return P.length>1&&P[1].t!=null?fmtT(P[1].t):''; }), R('Tempo total',x=>x.b.tempoTotal!=null?fmtT(x.b.tempoTotal):''),
+    sec('Extração'), R('Despejos',x=>(x.b.pours||[]).length||''), R('Bloom',x=>{ const P=x.b.pours||[]; return P.length>1&&P[1].t!=null?fmtT(P[1].t):''; }), R('Tempo despejando',x=>{ const v=pourStats(x.b).pourTime; return v!=null?fmtT(v):''; }), R('Tempo de espera',x=>{ const v=pourStats(x.b).waitTime; return v!=null?fmtT(v):''; }),
+    R('Vazão média',x=>fmtFlow(pourStats(x.b).avgFlow)), R('Temperaturas',x=>tempsText(pourStats(x.b))), R('Tempo total',x=>x.b.tempoTotal!=null?fmtT(x.b.tempoTotal):''),
     R('TDS',x=>x.b.tds?fmt(num(x.b.tds),2)+'%':''), R('Rendimento (EY)',x=>{ const e=ey(x.b); return e?fmt(e.v,1)+'%':''; }),
     sec('Última avaliação'), R('Nota geral',x=>x.e&&x.e.nota!=null?fmt(x.e.nota):''), R('Ponto de extração',x=>x.e&&x.e.extracao!=null?XLAB[x.e.extracao]:''),
     ...ATTR.map(([k,l])=>R(l,x=>x.e&&x.e[k]!=null?String(x.e[k]):'')), R('Notas percebidas',x=>x.e?esc(x.e.percebidas):''), R('Comentário',x=>x.e?esc(x.e.comentario):'') ];
@@ -818,8 +924,8 @@ function vMore(){
   <div class="btns"><button class="btn" data-act="exportJSON">Baixar backup</button>${canShareFiles()?'<button class="btn ghost" data-act="shareJSON">Enviar backup</button>':''}<button class="btn quiet" data-act="importJSON">Importar backup</button></div>
   <p class="muted small">O backup é um arquivo .json com cafés, preparos e avaliações. Baixar salva em Downloads; enviar abre o compartilhamento do Android (Drive, WhatsApp, e-mail).</p>
   <h3>Planilhas</h3>
-  <div class="btns"><button class="btn quiet" data-act="exportCSV" data-k="brews">Preparos em CSV</button><button class="btn quiet" data-act="exportCSV" data-k="evals">Avaliações em CSV</button></div>
-  <p class="muted small">Uma linha por preparo (com a última avaliação e a média das notas) e uma linha por avaliação. Separador vírgula, decimal com ponto.</p>
+  <div class="btns"><button class="btn quiet" data-act="exportCSV" data-k="brews">Preparos em CSV</button><button class="btn quiet" data-act="exportCSV" data-k="pours">Despejos em CSV</button><button class="btn quiet" data-act="exportCSV" data-k="evals">Avaliações em CSV</button></div>
+  <p class="muted small">Uma linha por preparo (com a última avaliação e a média das notas), uma por despejo (início, fim, vazão, espera e temperatura) e uma por avaliação. Separador vírgula, decimal com ponto.</p>
   <hr>
   ${listEd('moedores','Moedores')}${listEd('metodos','Métodos')}${listEd('filtros','Filtros')}${listEd('aguas','Águas')}${listEd('sessoes','Sessões de teste')}
   <hr>
@@ -897,13 +1003,17 @@ const ACT={
       saveDraft();
     }
   },
-  step(el){ const f=el.dataset.f, inp=$(`[data-scope="D"] input[data-f="${f}"]`); const n=(num(inp.value)||0)+Number(el.dataset.d); inp.value=fmt(n); D[f]=String(n); saveDraft(); },
-  addPour(){ const P=D.pours, last=P[P.length-1]; P.push({t:null,g:null}); saveDraft(); $('#pours').innerHTML=poursHTML(); $('#tSub')&&($('#tSub').innerHTML=lcdSub()); const ins=$$('#pours input[data-pk="g"]'); ins[ins.length-1].focus(); },
+  step(el){ const f=el.dataset.f, inp=$(`[data-scope="D"] input[data-f="${f}"]`); const n=(num(inp.value)||0)+Number(el.dataset.d); inp.value=fmt(n); D[f]=String(n); saveDraft(); if(f==='temp') updPourCalc(); },
+  addPour(){ D.pours.push(blankPour()); saveDraft(); $('#pours').innerHTML=poursHTML(); $('#tSub')&&($('#tSub').innerHTML=lcdSub()); const ins=$$('#pours input[data-pk="g"]'); ins[ins.length-1].focus(); },
   rmPour(el){ D.pours.splice(+el.dataset.i,1); saveDraft(); refreshTimer(); },
-  tStart(){ D.timer={start:Date.now(),end:null}; if(!D.pours.length) D.pours.push({t:0,g:null}); else { D.pours.forEach(p=>p.t=null); D.pours[0].t=0; } D.tempoTotal=null; saveDraft(); buzz(40); keepAwake(true); refreshTimer(); startLoop(); },
-  tLap(){ const t=Math.round(elapsed()*10)/10; const i=D.pours.findIndex(p=>p.t==null); if(i>=0) D.pours[i].t=t; else D.pours.push({t,g:null}); saveDraft(); buzz(30); refreshTimer(); startLoop(); },
-  tStop(){ D.timer.end=Date.now(); D.tempoTotal=Math.round(elapsed()); D.pours=D.pours.filter(p=>p.t!=null); saveDraft(); buzz([30,60,30]); keepAwake(false); cancelAnimationFrame(rafId); refreshTimer(); },
-  tReset(){ sheet({title:'Zerar o cronômetro?',body:'Os tempos de cada despejo e o tempo total serão apagados. Os pesos ficam.',actions:[{label:'Zerar',fn:()=>{ D.timer={start:null,end:null}; D.pours.forEach(p=>p.t=null); D.tempoTotal=null; saveDraft(); refreshTimer(); }},{label:'Manter',kind:'quiet'}]}); },
+  freezeToday(el){ const b=beanById(el.dataset.id); if(!b) return; b.dataCongelamento=localISODate(); b.dataDescongelamento=''; if(b.status!=='Acabou') b.status='Congelado'; syncSnaps(b); save(); toast('Congelamento registrado'); render(); },
+  thawToday(el){ const b=beanById(el.dataset.id); if(!b) return; b.dataDescongelamento=localISODate(); if(b.status==='Congelado') b.status='Fechado'; syncSnaps(b); save(); toast('Descongelamento registrado'); render(); },
+  tStart(){ D.timer={start:Date.now(),end:null}; if(!D.pours.length) D.pours.push(blankPour()); D.pours.forEach(p=>{p.t=null;p.te=null;}); D.pours[0].t=0; D.tempoTotal=null; saveDraft(); buzz(40); keepAwake(true); refreshTimer(); startLoop(); },
+  tPourEnd(){ const i=curPour(); if(i<0) return; D.pours[i].te=Math.max(D.pours[i].t,Math.round(elapsed()*10)/10); saveDraft(); buzz(20); refreshTimer(); startLoop(); },
+  tPourStart(){ const t=Math.round(elapsed()*10)/10, i=nextPour(); if(i>=0) D.pours[i].t=t; else D.pours.push(Object.assign(blankPour(),{t})); saveDraft(); buzz(30); refreshTimer(); startLoop(); },
+  tLap(){ ACT.tPourStart(); },
+  tStop(){ const s=Math.round(elapsed()*10)/10, i=curPour(); if(i>=0) D.pours[i].te=s; D.timer.end=Date.now(); D.tempoTotal=Math.round(s); D.pours=D.pours.filter(p=>p.t!=null); saveDraft(); buzz([30,60,30]); keepAwake(false); cancelAnimationFrame(rafId); refreshTimer(); },
+  tReset(){ sheet({title:'Zerar o cronômetro?',body:'Os tempos de cada despejo e o tempo total serão apagados. Pesos e temperaturas ficam.',actions:[{label:'Zerar',fn:()=>{ D.timer={start:null,end:null}; D.pours.forEach(p=>{p.t=null;p.te=null;}); D.tempoTotal=null; saveDraft(); refreshTimer(); }},{label:'Manter',kind:'quiet'}]}); },
   saveBrew(){ saveBrew(); },
   discardDraft(){ sheet({title:'Descartar o rascunho?',body:'A receita e os tempos deste preparo não salvo serão apagados.',actions:[{label:'Descartar',fn:()=>{ D.timer.start&&keepAwake(false); DN=null; lsDel(DKEY); D=null; location.hash='#/preparos'; }},{label:'Continuar editando',kind:'quiet'}]}); },
   repeat(el){ const b=brewById(el.dataset.id); const go=()=>{ DN=draftFrom(b,'new'); D=DN; saveDraft(); location.hash='#/novo'; }; if(hasProgress(DN)) sheet({title:'Substituir o rascunho atual?',body:'Há um preparo em andamento não salvo.',actions:[{label:'Substituir',fn:go},{label:'Cancelar',kind:'quiet'}]}); else go(); },
@@ -931,23 +1041,24 @@ document.addEventListener('input',e=>{
   const scope=sc.dataset.scope;
   if(scope==='E'){ const f=el.dataset.f; if(!f) return; E[f]=el.type==='range'?Number(el.value):el.value; if(f==='nota') $('#notaOut').textContent=fmt(E.nota); return; }
   if(scope!=='D'||!D) return;
-  if(el.dataset.pi!=null){ if(el.dataset.pk==='g'){ D.pours[+el.dataset.pi].g=num(el.value); saveDraft(); const s=$('#tSub'); if(s&&D.timer.start&&!D.timer.end) s.innerHTML=lcdSub(); } return; }
+  if(el.dataset.pi!=null){ const k=el.dataset.pk; if(k==='g'||k==='temp'){ D.pours[+el.dataset.pi][k]=num(el.value); saveDraft(); updPourCalc(); const s=$('#tSub'); if(s&&D.timer.start&&!D.timer.end) s.innerHTML=lcdSub(); } return; }
   const f=el.dataset.f; if(!f||el.dataset.time) return;
   if(f==='ratio'){ const r=num(el.value), c=num(D.cafe); if(r&&c){ D.aguaG=String(Math.round(c*r)); const a=$('[data-scope="D"] input[data-f="aguaG"]'); a.value=D.aguaG; } saveDraft(); return; }
   D[f]=el.type==='checkbox'?el.checked:el.value;
   if(f==='cafe'||f==='aguaG'){ const r=ratioOf(num(D.cafe),num(D.aguaG)); const ri=$('[data-scope="D"] input[data-f="ratio"]'); if(ri&&document.activeElement!==ri) ri.value=r?fmt(r):''; }
   if(['tds','bebida','cafe','aguaG'].includes(f)) $('#eyLine').innerHTML=eyLine(D);
+  if(f==='temp') updPourCalc();
   saveDraft();
 });
 document.addEventListener('change',e=>{
   const el=e.target, sc=el.closest('[data-scope]');
   if(el.id==='fileIn') return importFile(el.files[0]);
   if(!sc||sc.dataset.scope!=='D'||!D) return;
-  if(el.dataset.pi!=null&&el.dataset.pk==='t'){ const t=parseT(el.value); D.pours[+el.dataset.pi].t=t; el.value=t!=null?fmtT(t):''; saveDraft(); return; }
+  if(el.dataset.pi!=null&&(el.dataset.pk==='t'||el.dataset.pk==='te')){ const t=parseT(el.value); D.pours[+el.dataset.pi][el.dataset.pk]=t; el.value=t!=null?fmtT(t):''; saveDraft(); updPourCalc(); return; }
   const f=el.dataset.f;
-  if(f==='tempoTotal'){ const t=parseT(el.value); D.tempoTotal=t; el.value=t!=null?fmtT(t):''; saveDraft(); return; }
+  if(f==='tempoTotal'){ const t=parseT(el.value); D.tempoTotal=t; el.value=t!=null?fmtT(t):''; saveDraft(); updPourCalc(); return; }
   if(f==='enxague'){ D.enxague=el.checked; saveDraft(); return; }
-  if(f==='beanId'){ D.beanId=el.value; saveDraft(); $('#beanCard').innerHTML=beanCard(beanById(D.beanId),D.when?new Date(D.when).getTime():Date.now()); return; }
+  if(f==='beanId'){ D.beanId=el.value; const at=D.when?new Date(D.when).getTime():Date.now(), ae=autoEstado(beanById(D.beanId),at); if(ae){ D.estadoGrao=ae; $('#estadoSeg').innerHTML=segHTML('estadoGrao',ESTADOS,D.estadoGrao); } saveDraft(); $('#beanCard').innerHTML=beanCard(beanById(D.beanId),at); return; }
   if(f==='filtro'||f==='when'){ D[f]=el.value; saveDraft(); if(f==='when') $('#beanCard').innerHTML=beanCard(beanById(D.beanId),D.when?new Date(D.when).getTime():Date.now()); }
 });
 
@@ -960,7 +1071,7 @@ function saveBrew(){
   const when=D.when?new Date(D.when).getTime():(D.timer.start||Date.now());
   const fields=['beanId','estadoGrao','sessao','codigo','moedor','clique','orientacao','metodo','filtro','enxague','agua','ppm','temp','cafe','aguaG','agitacao','tempoTotal','bebida','tds','notas'];
   const rec={}; fields.forEach(k=>rec[k]=D[k]);
-  rec.pours=(D.pours||[]).filter(p=>p.t!=null||p.g!=null).map(p=>({t:p.t,g:p.g}));
+  rec.pours=(D.pours||[]).filter(p=>p.t!=null||p.te!=null||p.g!=null).map(p=>({t:p.t??null,te:p.te??null,g:p.g??null,temp:p.temp??null}));
   rec.bean=snap(bean);
   let id;
   if(D.mode==='edit'){ const ex=brewById(D.editId); Object.assign(ex,rec,{criadoEm:when,editadoEm:Date.now()}); id=ex.id; }
@@ -986,8 +1097,17 @@ function saveBean(ev){
   const o={}; for(const [k,v] of fd.entries()) o[k]=String(v).trim();
   if(!o.nome){ toast('Dê um nome ao café'); return; }
   o.peso=num(o.peso);
+  const F=parseISODate(o.dataCongelamento), T=parseISODate(o.dataDescongelamento), R=parseISODate(o.dataTorra);
+  if(T&&!F){ toast('Informe também a data de congelamento'); f.dataCongelamento.focus(); return; }
+  if(F&&T&&T<F){ toast('O descongelamento precisa ser depois do congelamento'); f.dataDescongelamento.focus(); return; }
+  if(F&&R&&F<R){ toast('O congelamento precisa ser depois da torra'); f.dataCongelamento.focus(); return; }
+  const prev=id?beanById(id):{};
+  if(o.status!=='Acabou'){
+    if(F&&!T&&!prev.dataCongelamento) o.status='Congelado';
+    if(T&&!prev.dataDescongelamento&&o.status==='Congelado') o.status='Fechado';
+  }
   let b;
-  if(id){ b=beanById(id); Object.assign(b,o); db.brews.filter(x=>x.beanId===id).forEach(x=>x.bean=snap(b)); }
+  if(id){ b=beanById(id); Object.assign(b,o); syncSnaps(b); }
   else { b=Object.assign({id:uid(),criadoEm:Date.now()},o); db.beans.push(b); }
   save();
   if(volta==='novo'&&DN){ DN.beanId=b.id; lsSet(DKEY,JSON.stringify(DN)); }
@@ -1012,17 +1132,22 @@ const csvCell=v=>{ if(v==null) return ''; const s=String(v); return /[",\n\r]/.t
 function exportCSV(kind){
   let rows;
   if(kind==='brews'){
-    const H=['id','data_hora','sessao','codigo_cego','cafe','torrefacao','produtor','regiao','variedade','processo','torra','data_torra','dias_descanso','estado_grao','moedor','clique','orientacao','metodo','filtro','filtro_enxaguado','agua','agua_ppm','temperatura_c','cafe_g','agua_g','proporcao','agitacao','n_despejos','bloom_g','bloom_s','despejos','tempo_total_s','bebida_g','tds_pct','extracao_pct','extracao_estimada','obs_preparo','n_avaliacoes','nota_geral_media','nota_geral_ultima','extracao_ultima',...ATTR.map(a=>a[0]),'notas_percebidas','proximo_ajuste'];
+    const H=['id','data_hora','sessao','codigo_cego','cafe','torrefacao','produtor','regiao','variedade','processo','torra','data_torra','dias_descanso','data_congelamento','data_descongelamento','dias_congelados','dias_padronizados','estado_grao','moedor','clique','orientacao','metodo','filtro','filtro_enxaguado','agua','agua_ppm','temperatura_c','cafe_g','agua_g','proporcao','agitacao','n_despejos','bloom_g','bloom_s','despejos','tempo_despejando_s','tempo_espera_s','drenagem_final_s','vazao_media_mls','temperaturas_c','tempo_total_s','bebida_g','tds_pct','extracao_pct','extracao_estimada','obs_preparo','n_avaliacoes','nota_geral_media','nota_geral_ultima','extracao_ultima',...ATTR.map(a=>a[0]),'notas_percebidas','proximo_ajuste'];
     rows=[H].concat([...db.brews].sort((a,b)=>a.criadoEm-b.criadoEm).map(b=>{
-      const bean=beanOf(b), evs=evalsOf(b.id), le=evs[evs.length-1]||{}, P=b.pours||[], e=ey(b), notas=evs.filter(x=>x.nota!=null).map(x=>x.nota);
-      return [b.id,toLocalInput(b.criadoEm).replace('T',' '),b.sessao,b.codigo,bean.nome,bean.torrefacao,bean.produtor,bean.regiao,bean.variedade,bean.processo,bean.torra,bean.dataTorra,daysOff(bean.dataTorra,b.criadoEm),b.estadoGrao,b.moedor,b.clique,b.orientacao,b.metodo,b.filtro,b.enxague?1:0,b.agua,num(b.ppm),num(b.temp),num(b.cafe),num(b.aguaG),(()=>{const r=ratioOf(num(b.cafe),num(b.aguaG));return r?Math.round(r*100)/100:null;})(),b.agitacao,P.length,P[0]?P[0].g:null,P[1]?P[1].t:null,P.map(p=>`${p.t!=null?fmtT(p.t):''}@${p.g!=null?p.g:''}`).join('|'),b.tempoTotal,num(b.bebida),num(b.tds),e?Math.round(e.v*100)/100:null,e?(e.est?1:0):null,b.notas,evs.length,notas.length?Math.round(notas.reduce((s,x)=>s+x,0)/notas.length*100)/100:null,le.nota,le.extracao,...ATTR.map(a=>le[a[0]]),le.percebidas,le.ajuste];
+      const bean=beanOf(b), evs=evalsOf(b.id), le=evs[evs.length-1]||{}, P=b.pours||[], e=ey(b), notas=evs.filter(x=>x.nota!=null).map(x=>x.nota), ri=restInfo(bean,b.criadoEm)||{}, st=pourStats(b), r2=v=>v==null?null:Math.round(v*100)/100;
+      return [b.id,toLocalInput(b.criadoEm).replace('T',' '),b.sessao,b.codigo,bean.nome,bean.torrefacao,bean.produtor,bean.regiao,bean.variedade,bean.processo,bean.torra,bean.dataTorra,ri.total,bean.dataCongelamento||'',bean.dataDescongelamento||'',ri.total!=null?ri.frozen:null,r2(ri.pad),b.estadoGrao,b.moedor,b.clique,b.orientacao,b.metodo,b.filtro,b.enxague?1:0,b.agua,num(b.ppm),num(b.temp),num(b.cafe),num(b.aguaG),(()=>{const r=ratioOf(num(b.cafe),num(b.aguaG));return r?Math.round(r*100)/100:null;})(),b.agitacao,P.length,P[0]?P[0].g:null,P[1]?P[1].t:null,st.rows.map(p=>`${p.t!=null?fmtT(p.t):''}-${p.te!=null?fmtT(p.te):''}@${p.g!=null?p.g:''}g@${p.temp!=null?p.temp:''}C`).join('|'),r2(st.pourTime),r2(st.waitTime),r2(st.drain),r2(st.avgFlow),st.temps.join('|'),b.tempoTotal,num(b.bebida),num(b.tds),e?Math.round(e.v*100)/100:null,e?(e.est?1:0):null,b.notas,evs.length,notas.length?Math.round(notas.reduce((s,x)=>s+x,0)/notas.length*100)/100:null,le.nota,le.extracao,...ATTR.map(a=>le[a[0]]),le.percebidas,le.ajuste];
     }));
+  } else if(kind==='pours'){
+    const H=['preparo_id','data_hora','sessao','codigo_cego','cafe','moedor','clique','metodo','despejo','inicio_s','fim_s','duracao_s','peso_acumulado_g','agua_despejo_g','vazao_mls','espera_ate_proximo_s','drenagem_final_s','temperatura_c','temperatura_propria'];
+    const r2=v=>v==null?null:Math.round(v*100)/100;
+    rows=[H];
+    [...db.brews].sort((a,b)=>a.criadoEm-b.criadoEm).forEach(b=>{ const bean=beanOf(b); pourStats(b).rows.forEach((r,i)=>rows.push([b.id,toLocalInput(b.criadoEm).replace('T',' '),b.sessao,b.codigo,bean.nome,b.moedor,b.clique,b.metodo,i+1,r.t,r.te,r2(r.dur),r.g,r2(r.water),r2(r.flow),r2(r.wait),r2(r.drain),r.temp,r.own?1:0])); });
   } else {
     const H=['id','preparo_id','data_hora','cafe','momento','extracao','extracao_rotulo','nota_geral',...ATTR.map(a=>a[0]),'notas_percebidas','comentario','proximo_ajuste'];
     rows=[H].concat([...db.evals].sort((a,b)=>a.criadoEm-b.criadoEm).map(x=>{ const b=brewById(x.brewId)||{}; return [x.id,x.brewId,toLocalInput(x.criadoEm).replace('T',' '),b.beanId?beanOf(b).nome:'',x.momento,x.extracao,x.extracao!=null?XLAB[x.extracao]:'',x.nota,...ATTR.map(a=>x[a[0]]),x.percebidas,x.comentario,x.ajuste]; }));
   }
   const text='﻿'+rows.map(r=>r.map(csvCell).join(',')).join('\r\n');
-  deliver(`${APP}-${kind==='brews'?'preparos':'avaliacoes'}-${localISODate()}.csv`,'text/csv',text,false).then(ok=>ok&&toast('Planilha salva em Downloads'));
+  deliver(`${APP}-${({brews:'preparos',pours:'despejos',evals:'avaliacoes'})[kind]}-${localISODate()}.csv`,'text/csv',text,false).then(ok=>ok&&toast('Planilha salva em Downloads'));
 }
 function importFile(file){
   if(!file) return;
